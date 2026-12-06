@@ -2643,7 +2643,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-03T15:19:03.290Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -5064,8 +5064,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "0152e705-2d88-48ec-88f1-638f3b4ff4c5",
-        "name": "Relace | amazon/ergo-1.0-20261201",
+        "id": "23e6388d-8b09-4c96-b498-e12ff71f2fc2",
+        "name": "Chutes | amazon/ergo-1.0-20261201",
         "context_length": 1048576,
         "model": {
           "slug": "amazon/ergo-1.0",
@@ -5131,32 +5131,31 @@
         },
         "model_variant_slug": "amazon/ergo-1.0",
         "model_variant_permaslug": "amazon/ergo-1.0-20261201",
-        "adapter_name": "VLLMOpenAIAdapter",
-        "provider_name": "Relace",
+        "adapter_name": "ChutesAdapter",
+        "provider_name": "Chutes",
         "provider_info": {
-          "name": "Relace",
-          "displayName": "Relace",
-          "slug": "relace",
-          "baseUrl": "https://models.relace.ai/v1",
+          "name": "Chutes",
+          "displayName": "Chutes",
+          "slug": "chutes",
+          "baseUrl": "https://llm.chutes.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": false,
+            "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-            "privacyPolicyURL": "https://relace.ai/legal/privacy-policy",
+            "termsOfServiceURL": "https://chutes.ai/tos",
+            "privacyPolicyURL": "https://chutes.ai/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
-          "datacenters": [],
           "hasChatCompletions": true,
-          "hasCompletions": false,
+          "hasCompletions": true,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "VLLMOpenAIAdapter",
-          "statusPageUrl": "https://status.relace.ai/",
+          "adapterName": "ChutesAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
@@ -5164,17 +5163,17 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://relace.ai&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://models.relace.ai/v1"
+          "genericBaseUrl": "https://llm.chutes.ai/v1"
         },
-        "provider_permaslug": "relace",
-        "provider_display_name": "Relace",
-        "provider_slug": "relace/mxfp4",
+        "provider_permaslug": "chutes",
+        "provider_display_name": "Chutes",
+        "provider_slug": "chutes/mxfp4",
         "derived_service_tier": null,
-        "provider_model_id": "amazon/ergo-1.0",
+        "provider_model_id": "Amazon-FMR/Ergo-TEE",
         "quantization": "mxfp4",
         "variant": "standard",
         "is_free": false,
@@ -5185,20 +5184,18 @@
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
+          "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
           "stop",
-          "max_tokens",
-          "logit_bias",
           "frequency_penalty",
           "presence_penalty",
+          "seed",
+          "top_k",
           "repetition_penalty",
           "response_format",
           "structured_outputs",
           "tools",
-          "logprobs",
-          "top_logprobs",
           "tool_choice"
         ],
         "excluded_parameters": [],
@@ -5207,36 +5204,36 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": false,
+          "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-          "privacyPolicyURL": "https://relace.ai/legal/privacy-policy"
+          "termsOfServiceURL": "https://chutes.ai/tos",
+          "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.0000008",
-          "completion": "0.0000025",
-          "input_cache_read": "0.00000003",
-          "discount": 0,
+          "prompt": "0.000000595",
+          "completion": "0.000001855",
+          "input_cache_read": "0.0000000299999",
+          "discount": 0.3,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000008",
+              "price": "0.000000595",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000025",
+              "price": "0.000001855",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000003",
+              "price": "0.0000000299999",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -5247,31 +5244,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000008",
+            "price": "0.000000595",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000025",
+            "price": "0.000001855",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000003",
+            "price": "0.0000000299999",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.0000008",
-          "openai:completion_tokens": "0.0000025",
-          "openai:cached_prompt_tokens": "0.00000003"
+          "openai:prompt_tokens": "0.00000085",
+          "openai:completion_tokens": "0.00000265",
+          "openai:cached_prompt_tokens": "0.000000042857"
         },
-        "pricing_version_id": "9d8289b1-56f8-4cb0-8dcf-140cf037b340",
+        "pricing_version_id": "e60947d5-495c-4c6c-98c0-038018587085",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -5285,7 +5282,7 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
@@ -5302,10 +5299,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0,
+        "discount_to_user": 0.3,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-05T03:21:25.084Z",
+        "created_at": "2026-12-03T09:26:11.233Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -7678,7 +7675,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-18T13:03:04.323Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -8642,7 +8639,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-26T17:15:22.147Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -11151,9 +11148,9 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "38496bf2-cd9b-44a3-a49d-fdc850780cef",
-        "name": "Darkbloom | thinkingmachines/inkling-2-mini-20261120",
-        "context_length": 1048576,
+        "id": "27f17c92-766a-49a3-bfec-a40f14343689",
+        "name": "Chutes | thinkingmachines/inkling-2-mini-20261120",
+        "context_length": 262144,
         "model": {
           "slug": "thinkingmachines/inkling-2-mini",
           "hf_slug": "thinkingmachines/Inkling-2-Mini",
@@ -11243,70 +11240,68 @@
         },
         "model_variant_slug": "thinkingmachines/inkling-2-mini",
         "model_variant_permaslug": "thinkingmachines/inkling-2-mini-20261120",
-        "adapter_name": "DarkbloomAdapter",
-        "provider_name": "Darkbloom",
+        "adapter_name": "ChutesAdapter",
+        "provider_name": "Chutes",
         "provider_info": {
-          "name": "Darkbloom",
-          "displayName": "Darkbloom",
-          "slug": "darkbloom",
-          "baseUrl": "https://api.darkbloom.dev/v1",
+          "name": "Chutes",
+          "displayName": "Chutes",
+          "slug": "chutes",
+          "baseUrl": "https://llm.chutes.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
             "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
-            "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html",
+            "termsOfServiceURL": "https://chutes.ai/tos",
+            "privacyPolicyURL": "https://chutes.ai/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
-          "datacenters": [],
           "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
+          "hasCompletions": true,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "DarkbloomAdapter",
+          "adapterName": "ChutesAdapter",
           "statusPageUrl": null,
-          "byokEnabled": false,
+          "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
+            "kind": "favicon",
             "treatment": "color",
-            "url": "/images/icons/brands/darkbloom.svg?v=8a29f154",
-            "monoUrl": "/images/icons/brands/darkbloom-mono.svg?v=f3a6036b"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.darkbloom.dev/v1"
+          "genericBaseUrl": "https://llm.chutes.ai/v1"
         },
-        "provider_permaslug": "darkbloom",
-        "provider_display_name": "Darkbloom",
-        "provider_slug": "darkbloom/nvfp4",
+        "provider_permaslug": "chutes",
+        "provider_display_name": "Chutes",
+        "provider_slug": "chutes/fp4",
         "derived_service_tier": null,
-        "provider_model_id": "thinkingmachines/Inkling-2-Mini",
-        "quantization": "nvfp4",
+        "provider_model_id": "thinkingmachines/Inkling-2-Mini-TEE",
+        "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
         "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
+          "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
+          "stop",
           "frequency_penalty",
           "presence_penalty",
-          "repetition_penalty",
-          "stop",
           "seed",
-          "max_tokens",
+          "top_k",
+          "repetition_penalty",
           "response_format",
           "structured_outputs",
           "tools",
@@ -11321,33 +11316,33 @@
           "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
-          "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html"
+          "termsOfServiceURL": "https://chutes.ai/tos",
+          "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.00000002625",
-          "completion": "0.000000105",
-          "input_cache_read": "0.00000001176",
+          "prompt": "0.000000025",
+          "completion": "0.0000001",
+          "input_cache_read": "0.0000000025",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000002625",
+              "price": "0.000000025",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000105",
+              "price": "0.0000001",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000001176",
+              "price": "0.0000000025",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -11358,31 +11353,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000002625",
+            "price": "0.000000025",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000105",
+            "price": "0.0000001",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000001176",
+            "price": "0.0000000025",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.00000002625",
-          "openai:completion_tokens": "0.000000105",
-          "openai:cached_prompt_tokens": "0.00000001176"
+          "openai:prompt_tokens": "0.000000025",
+          "openai:completion_tokens": "0.0000001",
+          "openai:cached_prompt_tokens": "0.0000000025"
         },
-        "pricing_version_id": "7208b55f-20c8-44ca-86cb-ecba85c7a64a",
+        "pricing_version_id": "8c810599-8cea-422d-b194-1860eed77513",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -11396,7 +11391,7 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
@@ -11416,7 +11411,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-11-24T18:01:18.710Z",
+        "created_at": "2026-12-05T22:15:01.968Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -14349,7 +14344,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-18T13:03:04.323Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -38454,7 +38449,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-29T22:36:12.520Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -55365,7 +55360,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-12T21:05:13.676Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -56129,7 +56124,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-28T18:15:02.752Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -62948,7 +62943,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-12T19:23:44.571Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -80937,7 +80932,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-30T05:01:48.568Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -98466,7 +98461,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -100189,7 +100184,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -102088,7 +102083,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-08-24T20:42:38.104Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -105326,8 +105321,8 @@
       "limit_rpm": 0,
       "limit_rpd": 0,
       "endpoint": {
-        "id": "c02dc976-15cf-47bb-9d26-bd5250f94b8d",
-        "name": "Darkbloom | qwen/qwen3.8-27b-20260814",
+        "id": "864c5d5b-af7f-4dda-a797-eb7d1e566f2f",
+        "name": "Chutes | qwen/qwen3.8-27b-20260814",
         "context_length": 262144,
         "model": {
           "slug": "qwen/qwen3.8-27b",
@@ -105419,76 +105414,72 @@
         },
         "model_variant_slug": "qwen/qwen3.8-27b",
         "model_variant_permaslug": "qwen/qwen3.8-27b-20260814",
-        "adapter_name": "DarkbloomAdapter",
-        "provider_name": "Darkbloom",
+        "adapter_name": "ChutesAdapter",
+        "provider_name": "Chutes",
         "provider_info": {
-          "name": "Darkbloom",
-          "displayName": "Darkbloom",
-          "slug": "darkbloom",
-          "baseUrl": "https://api.darkbloom.dev/v1",
+          "name": "Chutes",
+          "displayName": "Chutes",
+          "slug": "chutes",
+          "baseUrl": "https://llm.chutes.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
             "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
-            "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html",
+            "termsOfServiceURL": "https://chutes.ai/tos",
+            "privacyPolicyURL": "https://chutes.ai/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
-          "datacenters": [],
           "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
+          "hasCompletions": true,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "DarkbloomAdapter",
+          "adapterName": "ChutesAdapter",
           "statusPageUrl": null,
-          "byokEnabled": false,
+          "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
+            "kind": "favicon",
             "treatment": "color",
-            "url": "/images/icons/brands/darkbloom.svg?v=8a29f154",
-            "monoUrl": "/images/icons/brands/darkbloom-mono.svg?v=f3a6036b"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.darkbloom.dev/v1"
+          "genericBaseUrl": "https://llm.chutes.ai/v1"
         },
-        "provider_permaslug": "darkbloom",
-        "provider_display_name": "Darkbloom",
-        "provider_slug": "darkbloom/fp4",
+        "provider_permaslug": "chutes",
+        "provider_display_name": "Chutes",
+        "provider_slug": "chutes/fp8",
         "derived_service_tier": null,
-        "provider_model_id": "EigenLabs/Qwen3.8-27B-4bit-mtp",
-        "quantization": "fp4",
+        "provider_model_id": "Qwen/Qwen3.8-27B-TEE",
+        "quantization": "fp8",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 131072,
+        "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
+          "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
+          "stop",
           "frequency_penalty",
           "presence_penalty",
-          "repetition_penalty",
-          "stop",
           "seed",
-          "max_tokens",
+          "top_k",
+          "repetition_penalty",
           "response_format",
           "structured_outputs",
           "tools",
           "tool_choice",
-          "logprobs",
-          "top_logprobs",
           "strict_tool_schemas"
         ],
         "excluded_parameters": [],
@@ -105500,33 +105491,33 @@
           "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
-          "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html"
+          "termsOfServiceURL": "https://chutes.ai/tos",
+          "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.000000035",
-          "completion": "0.0000015",
-          "input_cache_read": "0.0000000175",
-          "discount": 0,
+          "prompt": "0.0000000234",
+          "completion": "0.00000075",
+          "input_cache_read": "0.00000000234",
+          "discount": 0.4,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000035",
+              "price": "0.0000000234",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000015",
+              "price": "0.00000075",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.0000000175",
+              "price": "0.00000000234",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -105537,31 +105528,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000035",
+            "price": "0.0000000234",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000015",
+            "price": "0.00000075",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.0000000175",
+            "price": "0.00000000234",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.000000035",
-          "openai:completion_tokens": "0.0000015",
-          "openai:cached_prompt_tokens": "0.0000000175"
+          "openai:prompt_tokens": "0.000000039",
+          "openai:completion_tokens": "0.00000125",
+          "openai:cached_prompt_tokens": "0.0000000039"
         },
-        "pricing_version_id": "aaef9cbc-ffd2-4b0e-b088-7023a8a9b353",
+        "pricing_version_id": "feb4c229-4dcc-43a6-8652-df515d820ad9",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -105575,14 +105566,14 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": false,
-            "type_function": false
+            "literal_required": true,
+            "type_function": true
           }
         },
         "supported_video_parameters": null,
@@ -105592,10 +105583,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0,
+        "discount_to_user": 0.4,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-09-03T22:17:07.864Z",
+        "created_at": "2026-08-16T12:01:32.058Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -142276,7 +142267,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-06-18T03:41:22.084Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -166165,8 +166156,8 @@
       "limit_rpm": 0,
       "limit_rpd": 0,
       "endpoint": {
-        "id": "2ea81970-3427-4ca6-a707-824832e58904",
-        "name": "Relace | deepseek/deepseek-v4-pro-20260423",
+        "id": "48f7c1a9-3b0c-4f31-a55b-4650d37e35f3",
+        "name": "Baidu | deepseek/deepseek-v4-pro-20260423",
         "context_length": 1048576,
         "model": {
           "slug": "deepseek/deepseek-v4-pro",
@@ -166247,32 +166238,32 @@
         },
         "model_variant_slug": "deepseek/deepseek-v4-pro",
         "model_variant_permaslug": "deepseek/deepseek-v4-pro-20260423",
-        "adapter_name": "VLLMOpenAIAdapter",
-        "provider_name": "Relace",
+        "adapter_name": "BaiduAdapter",
+        "provider_name": "Baidu",
         "provider_info": {
-          "name": "Relace",
-          "displayName": "Relace",
-          "slug": "relace",
-          "baseUrl": "https://models.relace.ai/v1",
+          "name": "Baidu",
+          "displayName": "Baidu Qianfan",
+          "slug": "baidu",
+          "baseUrl": "https://api.baiduqianfan.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": false,
+            "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-            "privacyPolicyURL": "https://relace.ai/legal/privacy-policy",
+            "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+            "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
             "requiresUserIDs": false
           },
-          "headquarters": "US",
+          "headquarters": "CN",
           "datacenters": [],
           "hasChatCompletions": true,
           "hasCompletions": false,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "VLLMOpenAIAdapter",
-          "statusPageUrl": "https://status.relace.ai/",
+          "adapterName": "BaiduAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
@@ -166280,18 +166271,18 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://relace.ai&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://intl.cloud.baidu.com&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://models.relace.ai/v1"
+          "genericBaseUrl": "https://api.baiduqianfan.ai/v1"
         },
-        "provider_permaslug": "relace",
-        "provider_display_name": "Relace",
-        "provider_slug": "relace/fp4",
+        "provider_permaslug": "baidu",
+        "provider_display_name": "Baidu Qianfan",
+        "provider_slug": "baidu/fp8",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek-ai/DeepSeek-V4-Pro",
-        "quantization": "fp4",
+        "provider_model_id": "deepseek-v4-pro",
+        "quantization": "fp8",
         "variant": "standard",
         "is_free": false,
         "can_abort": true,
@@ -166303,54 +166294,51 @@
           "include_reasoning",
           "temperature",
           "top_p",
-          "top_k",
-          "min_p",
-          "stop",
           "max_tokens",
-          "logit_bias",
-          "frequency_penalty",
-          "presence_penalty",
-          "repetition_penalty",
+          "stop",
+          "response_format",
+          "structured_outputs",
           "tools",
-          "tool_choice",
-          "response_format"
+          "tool_choice"
         ],
-        "excluded_parameters": [],
+        "excluded_parameters": [
+          "max_completion_tokens"
+        ],
         "is_byok": false,
         "moderation_required": false,
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": false,
+          "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-          "privacyPolicyURL": "https://relace.ai/legal/privacy-policy"
+          "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+          "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
         },
         "pricing": {
-          "prompt": "0.00000029082",
-          "completion": "0.0000015497",
-          "input_cache_read": "0.00000024",
-          "discount": 0,
+          "prompt": "0.00000025012",
+          "completion": "0.00000050024",
+          "input_cache_read": "0.00000002072",
+          "discount": 0.852,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000029082",
+              "price": "0.00000025012",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000015497",
+              "price": "0.00000050024",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000024",
+              "price": "0.00000002072",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -166361,31 +166349,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000029082",
+            "price": "0.00000025012",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000015497",
+            "price": "0.00000050024",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000024",
+            "price": "0.00000002072",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.00000029082",
-          "openai:completion_tokens": "0.0000015497",
-          "openai:cached_prompt_tokens": "0.00000024"
+          "openai:prompt_tokens": "0.00000169",
+          "openai:completion_tokens": "0.00000338",
+          "openai:cached_prompt_tokens": "0.00000014"
         },
-        "pricing_version_id": "15602cc8-1470-450f-9acc-f5fc9009d371",
+        "pricing_version_id": "a60e16b6-e596-4a60-b617-255d342fd943",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -166403,7 +166391,7 @@
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
-            "literal_none": false,
+            "literal_none": true,
             "literal_auto": true,
             "literal_required": false,
             "type_function": false
@@ -166416,10 +166404,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0,
+        "discount_to_user": 0.852,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-09-28T09:10:57.629Z",
+        "created_at": "2026-04-29T11:41:27.715Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -166656,29 +166644,29 @@
           "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
         },
         "pricing": {
-          "prompt": "0.00000005138",
-          "completion": "0.00000010276",
-          "input_cache_read": "0.000000010276",
-          "discount": 0.633,
+          "prompt": "0.00000002954",
+          "completion": "0.00000005908",
+          "input_cache_read": "0.000000005908",
+          "discount": 0.789,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000005138",
+              "price": "0.00000002954",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000010276",
+              "price": "0.00000005908",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000010276",
+              "price": "0.000000005908",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -166689,21 +166677,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000005138",
+            "price": "0.00000002954",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000010276",
+            "price": "0.00000005908",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000010276",
+            "price": "0.000000005908",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -166744,7 +166732,7 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.633,
+        "discount_to_user": 0.789,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-05-11T09:35:35.608Z",
@@ -168622,7 +168610,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-04-23T16:01:36.956Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -174840,9 +174828,9 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "affb6c5e-a6d0-4e46-ba38-bbd6483335bf",
-        "name": "OpenInference | google/gemma-4-31b-it-20260402",
-        "context_length": 65536,
+        "id": "5a7d69c8-0cb3-4b4b-995d-c711e42bd42e",
+        "name": "Chutes | google/gemma-4-31b-it-20260402",
+        "context_length": 131072,
         "model": {
           "slug": "google/gemma-4-31b-it",
           "hf_slug": "google/gemma-4-31B-it",
@@ -174918,21 +174906,21 @@
         },
         "model_variant_slug": "google/gemma-4-31b-it",
         "model_variant_permaslug": "google/gemma-4-31b-it-20260402",
-        "adapter_name": "OpenInferenceAdapter",
-        "provider_name": "OpenInference",
+        "adapter_name": "ChutesAdapter",
+        "provider_name": "Chutes",
         "provider_info": {
-          "name": "OpenInference",
-          "displayName": "Open Inference",
-          "slug": "open-inference",
-          "baseUrl": "https://api.openinference.ai/v1",
+          "name": "Chutes",
+          "displayName": "Chutes",
+          "slug": "chutes",
+          "baseUrl": "https://llm.chutes.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": false,
+            "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://www.openinference.ai/terms",
-            "privacyPolicyURL": "https://www.openinference.ai/privacy",
+            "termsOfServiceURL": "https://chutes.ai/tos",
+            "privacyPolicyURL": "https://chutes.ai/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
@@ -174941,7 +174929,7 @@
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "OpenInferenceAdapter",
+          "adapterName": "ChutesAdapter",
           "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
@@ -174950,74 +174938,77 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://openinference.xyz&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.openinference.ai/v1"
+          "genericBaseUrl": "https://llm.chutes.ai/v1"
         },
-        "provider_permaslug": "open-inference",
-        "provider_display_name": "Open Inference",
-        "provider_slug": "open-inference/bf16",
+        "provider_permaslug": "chutes",
+        "provider_display_name": "Chutes",
+        "provider_slug": "chutes/fp4",
         "derived_service_tier": null,
-        "provider_model_id": "google/gemma-4-31B-it",
-        "quantization": "bf16",
+        "provider_model_id": "google/gemma-4-31B-turbo-TEE",
+        "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
         "can_abort": true,
-        "max_prompt_tokens": 65023,
-        "max_completion_tokens": 65024,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
-          "temperature",
           "max_tokens",
+          "temperature",
+          "top_p",
           "stop",
+          "frequency_penalty",
+          "presence_penalty",
           "seed",
-          "top_p"
-        ],
-        "excluded_parameters": [
+          "top_k",
+          "repetition_penalty",
           "response_format",
-          "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "structured_outputs"
         ],
+        "excluded_parameters": [],
         "is_byok": false,
         "moderation_required": false,
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": false,
+          "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://www.openinference.ai/terms",
-          "privacyPolicyURL": "https://www.openinference.ai/privacy"
+          "termsOfServiceURL": "https://chutes.ai/tos",
+          "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.0000001",
-          "completion": "0.00000034",
-          "input_cache_read": "0.0000001",
-          "discount": 0,
+          "prompt": "0.000000072",
+          "completion": "0.000000222",
+          "input_cache_read": "0.0000000072",
+          "discount": 0.4,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000001",
+              "price": "0.000000072",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000034",
+              "price": "0.000000222",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.0000001",
+              "price": "0.0000000072",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -175028,31 +175019,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000001",
+            "price": "0.000000072",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000034",
+            "price": "0.000000222",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.0000001",
+            "price": "0.0000000072",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.0000001",
-          "openai:completion_tokens": "0.00000034",
-          "openai:cached_prompt_tokens": "0.0000001"
+          "openai:prompt_tokens": "0.00000012",
+          "openai:completion_tokens": "0.00000037",
+          "openai:cached_prompt_tokens": "0.000000012"
         },
-        "pricing_version_id": "9313fe23-c23c-4842-8d7b-56fdc66b9351",
+        "pricing_version_id": "729350f8-8873-48cf-ad1f-bfae2905df95",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -175061,7 +175052,7 @@
         "is_deranked": false,
         "is_disabled": false,
         "is_hipaa_eligible": false,
-        "supports_tool_parameters": false,
+        "supports_tool_parameters": true,
         "supports_reasoning": true,
         "supports_multipart": true,
         "limit_rpm": null,
@@ -175069,13 +175060,11 @@
         "has_completions": true,
         "has_chat_completions": true,
         "features": {
-          "supports_base64_video_input": false,
-          "supports_video_urls": false,
           "supports_tool_choice": {
-            "literal_none": false,
-            "literal_auto": false,
-            "literal_required": false,
-            "type_function": false
+            "literal_none": true,
+            "literal_auto": true,
+            "literal_required": true,
+            "type_function": true
           }
         },
         "supported_video_parameters": null,
@@ -175085,10 +175074,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0,
+        "discount_to_user": 0.4,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-01T05:11:13.345Z",
+        "created_at": "2026-04-24T15:55:49.153Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -177016,7 +177005,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-03-30T20:55:17.376Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -187780,7 +187769,7 @@
         "features": {
           "supports_tool_choice": {
             "literal_none": false,
-            "literal_auto": false,
+            "literal_auto": true,
             "literal_required": false,
             "type_function": false
           }
@@ -190275,7 +190264,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-02-16T06:42:50.609Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -199115,315 +199104,6 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-07-07T17:08:52.389Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "mistralai/devstral-2512",
-      "hf_slug": "mistralai/Devstral-2-123B-Instruct-2512",
-      "updated_at": "2026-05-14T22:39:37.042Z",
-      "created_at": "2025-12-09T13:03:39.000Z",
-      "hf_updated_at": null,
-      "name": "Mistral: Devstral 2 2512",
-      "short_name": "Devstral 2 2512",
-      "author": "mistralai",
-      "author_display_name": "Mistral",
-      "author_icon_uri": null,
-      "description": "Devstral 2 is a state-of-the-art open-source model by Mistral AI specializing in agentic coding. It is a 123B-parameter dense transformer model supporting a 256K context window.\n\nDevstral 2 supports exploring codebases and orchestrating changes across multiple files while maintaining architecture-level context. It tracks framework dependencies, detects failures, and retries with corrections—solving challenges like bug fixing and modernizing legacy systems. The model can be fine-tuned to prioritize specific languages or optimize for large enterprise codebases. It is available under a modified MIT license.",
-      "model_version_group_id": null,
-      "context_length": 262144,
-      "input_modalities": [
-        "text",
-        "file"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Mistral",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": "",
-      "promotion_message": "",
-      "routing_error_message": "The free Devstral 2 2512 period has ended. To continue using this model, please migrate to the paid slug: mistralai/devstral-2512",
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "mistralai/devstral-2512",
-      "supports_reasoning": false,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "system_prompt": null
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "system_prompt": null
-        },
-        "chat_template_config": {}
-      },
-      "default_parameters": {
-        "temperature": 0.3,
-        "top_p": null,
-        "frequency_penalty": null
-      },
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": true,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "4c36e65e-bcbc-4015-93a3-016865d9c861",
-        "name": "Mistral | mistralai/devstral-2512",
-        "context_length": 262144,
-        "model": {
-          "slug": "mistralai/devstral-2512",
-          "hf_slug": "mistralai/Devstral-2-123B-Instruct-2512",
-          "updated_at": "2026-05-14T22:39:37.042733+00:00",
-          "created_at": "2025-12-09T13:03:39+00:00",
-          "hf_updated_at": null,
-          "name": "Mistral: Devstral 2 2512",
-          "short_name": "Devstral 2 2512",
-          "author": "mistralai",
-          "author_display_name": "Mistral",
-          "author_icon_uri": null,
-          "description": "Devstral 2 is a state-of-the-art open-source model by Mistral AI specializing in agentic coding. It is a 123B-parameter dense transformer model supporting a 256K context window.\n\nDevstral 2 supports exploring codebases and orchestrating changes across multiple files while maintaining architecture-level context. It tracks framework dependencies, detects failures, and retries with corrections—solving challenges like bug fixing and modernizing legacy systems. The model can be fine-tuned to prioritize specific languages or optimize for large enterprise codebases. It is available under a modified MIT license.",
-          "model_version_group_id": null,
-          "context_length": 262144,
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Mistral",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": "",
-          "promotion_message": "",
-          "routing_error_message": "The free Devstral 2 2512 period has ended. To continue using this model, please migrate to the paid slug: mistralai/devstral-2512",
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "mistralai/devstral-2512",
-          "supports_reasoning": false,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "system_prompt": null
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "system_prompt": null
-            },
-            "chat_template_config": {}
-          },
-          "default_parameters": {
-            "temperature": 0.3,
-            "top_p": null,
-            "frequency_penalty": null
-          },
-          "default_order": [],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": true,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "mistralai/devstral-2512",
-        "model_variant_permaslug": "mistralai/devstral-2512",
-        "adapter_name": "MistralAdapter",
-        "provider_name": "Mistral",
-        "provider_info": {
-          "name": "Mistral",
-          "displayName": "Mistral",
-          "slug": "mistral",
-          "baseUrl": "https://api.eu.mistral.ai/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-            "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "FR",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "MistralAdapter",
-          "statusPageUrl": "https://status.mistral.ai/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/mistral.svg?v=cc39e69a",
-            "monoUrl": "/images/icons/brands/mistral-mono.svg?v=b9593eb9"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "mistral",
-          "genericBaseUrl": "https://api.mistral.ai/v1"
-        },
-        "provider_permaslug": "mistral",
-        "provider_display_name": "Mistral",
-        "provider_slug": "mistral/eu",
-        "derived_service_tier": null,
-        "provider_model_id": "devstral-2512",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 262144,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "response_format",
-          "structured_outputs",
-          "tools",
-          "tool_choice"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-          "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy"
-        },
-        "pricing": {
-          "prompt": "0.0000004",
-          "completion": "0.000002",
-          "input_cache_read": "0.00000004",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.0000004",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.00000004",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.0000004",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.00000004",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "mistral:prompt_tokens": "0.0000004",
-          "mistral:completion_tokens": "0.000002",
-          "mistral:cached_prompt_tokens": "0.00000004"
-        },
-        "pricing_version_id": "28056024-169b-47a8-af47-f3092134604f",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "provider_region": "eu",
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-08-19T19:49:09.303Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -210303,7 +209983,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2025-10-31T22:42:55.586Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -227151,7 +226831,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2025-09-15T17:36:01.876Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -236988,7 +236668,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-15T00:02:15.497Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -239307,290 +238987,6 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2025-03-06T04:47:48.021Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "mistralai/mistral-saba",
-      "hf_slug": "",
-      "updated_at": "2026-05-14T22:39:42.152Z",
-      "created_at": "2025-02-17T14:40:39.116Z",
-      "hf_updated_at": null,
-      "name": "Mistral: Saba",
-      "short_name": "Saba",
-      "author": "mistralai",
-      "author_display_name": "Mistral",
-      "author_icon_uri": null,
-      "description": "Mistral Saba is a 24B-parameter language model specifically designed for the Middle East and South Asia, delivering accurate and contextually relevant responses while maintaining efficient performance. Trained on curated regional datasets, it supports multiple Indian-origin languages—including Tamil and Malayalam—alongside Arabic. This makes it a versatile option for a range of regional and multilingual applications. Read more at the blog post [here](https://mistral.ai/en/news/mistral-saba)",
-      "model_version_group_id": null,
-      "context_length": 32768,
-      "input_modalities": [
-        "text",
-        "file"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Mistral",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "mistralai/mistral-saba-2502",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {
-        "temperature": 0.3
-      },
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": true,
-      "is_trainable_image": null,
-      "knowledge_cutoff": "2024-09-30T23:59:59.000Z",
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "b86f6347-ac74-4160-9bfe-561894a7ef93",
-        "name": "Mistral | mistralai/mistral-saba-2502",
-        "context_length": 32768,
-        "model": {
-          "slug": "mistralai/mistral-saba",
-          "hf_slug": "",
-          "updated_at": "2026-05-14T22:39:42.152651+00:00",
-          "created_at": "2025-02-17T14:40:39.116446+00:00",
-          "hf_updated_at": null,
-          "name": "Mistral: Saba",
-          "short_name": "Saba",
-          "author": "mistralai",
-          "author_display_name": "Mistral",
-          "author_icon_uri": null,
-          "description": "Mistral Saba is a 24B-parameter language model specifically designed for the Middle East and South Asia, delivering accurate and contextually relevant responses while maintaining efficient performance. Trained on curated regional datasets, it supports multiple Indian-origin languages—including Tamil and Malayalam—alongside Arabic. This makes it a versatile option for a range of regional and multilingual applications. Read more at the blog post [here](https://mistral.ai/en/news/mistral-saba)",
-          "model_version_group_id": null,
-          "context_length": 32000,
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Mistral",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "mistralai/mistral-saba-2502",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {
-            "temperature": 0.3
-          },
-          "default_order": [],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": true,
-          "is_trainable_image": null,
-          "knowledge_cutoff": "2024-09-30T23:59:59+00:00",
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "mistralai/mistral-saba",
-        "model_variant_permaslug": "mistralai/mistral-saba-2502",
-        "adapter_name": "MistralAdapter",
-        "provider_name": "Mistral",
-        "provider_info": {
-          "name": "Mistral",
-          "displayName": "Mistral",
-          "slug": "mistral/zdr",
-          "baseUrl": "https://api.mistral.ai/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-            "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "FR",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "MistralAdapter",
-          "statusPageUrl": "https://status.mistral.ai/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/mistral.svg?v=cc39e69a",
-            "monoUrl": "/images/icons/brands/mistral-mono.svg?v=b9593eb9"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "mistral",
-          "genericBaseUrl": "https://api.mistral.ai/v1"
-        },
-        "provider_permaslug": "mistral",
-        "provider_display_name": "Mistral",
-        "provider_slug": "mistral/zdr",
-        "derived_service_tier": null,
-        "provider_model_id": "mistral-saba-2502",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": null,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "response_format",
-          "structured_outputs",
-          "tools",
-          "tool_choice"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-          "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy"
-        },
-        "pricing": {
-          "prompt": "0.0000002",
-          "completion": "0.0000006",
-          "input_cache_read": "0.00000002",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "2e-7",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "6e-7",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.00000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "2e-7",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "6e-7",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.00000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "mistral:prompt_tokens": 2e-07,
-          "mistral:completion_tokens": 6e-07,
-          "mistral:cached_prompt_tokens": "0.00000002"
-        },
-        "pricing_version_id": "e2155b7d-d576-46c8-b7d3-b3392090887e",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          },
-          "supported_parameters": {}
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-08-18T16:05:11.735Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -243256,290 +242652,6 @@
       "variant_deprecation_date": null
     },
     {
-      "slug": "mistralai/mistral-large-2407",
-      "hf_slug": "mistralai/Mistral-Large-Instruct-2407",
-      "updated_at": "2026-11-11T07:01:27.466Z",
-      "created_at": "2024-11-19T01:06:55.274Z",
-      "hf_updated_at": null,
-      "name": "Mistral Large 2407",
-      "short_name": "Mistral Large 2407",
-      "author": "mistralai",
-      "author_display_name": "Mistral",
-      "author_icon_uri": null,
-      "description": "This is Mistral AI's flagship model, Mistral Large 2 (version mistral-large-2407). It's a proprietary weights-available model and excels at reasoning, code, JSON, chat, and more. Read the launch announcement [here](https://mistral.ai/news/mistral-large-2407/).\n\nIt supports dozens of languages including French, German, Spanish, Italian, Portuguese, Arabic, Hindi, Russian, Chinese, Japanese, and Korean, along with 80+ coding languages including Python, Java, C, C++, JavaScript, and Bash. Its long context window allows precise information recall from large documents.\n",
-      "model_version_group_id": "83129748-0564-4485-982a-d7a37a1ef3ec",
-      "context_length": 131072,
-      "input_modalities": [
-        "text",
-        "file"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Mistral",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "mistralai/mistral-large-2407",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {
-        "temperature": 0.3
-      },
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": true,
-      "is_trainable_image": null,
-      "knowledge_cutoff": "2024-03-31T23:59:59.000Z",
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "5155ea3c-d700-416c-879d-89a8e266f470",
-        "name": "Mistral | mistralai/mistral-large-2407",
-        "context_length": 131072,
-        "model": {
-          "slug": "mistralai/mistral-large-2407",
-          "hf_slug": "mistralai/Mistral-Large-Instruct-2407",
-          "updated_at": "2026-11-11T07:01:27.466142+00:00",
-          "created_at": "2024-11-19T01:06:55.27469+00:00",
-          "hf_updated_at": null,
-          "name": "Mistral Large 2407",
-          "short_name": "Mistral Large 2407",
-          "author": "mistralai",
-          "author_display_name": "Mistral",
-          "author_icon_uri": null,
-          "description": "This is Mistral AI's flagship model, Mistral Large 2 (version mistral-large-2407). It's a proprietary weights-available model and excels at reasoning, code, JSON, chat, and more. Read the launch announcement [here](https://mistral.ai/news/mistral-large-2407/).\n\nIt supports dozens of languages including French, German, Spanish, Italian, Portuguese, Arabic, Hindi, Russian, Chinese, Japanese, and Korean, along with 80+ coding languages including Python, Java, C, C++, JavaScript, and Bash. Its long context window allows precise information recall from large documents.\n",
-          "model_version_group_id": "83129748-0564-4485-982a-d7a37a1ef3ec",
-          "context_length": 128000,
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Mistral",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "mistralai/mistral-large-2407",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {
-            "temperature": 0.3
-          },
-          "default_order": [],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": true,
-          "is_trainable_image": null,
-          "knowledge_cutoff": "2024-03-31T23:59:59+00:00",
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "mistralai/mistral-large-2407",
-        "model_variant_permaslug": "mistralai/mistral-large-2407",
-        "adapter_name": "MistralAdapter",
-        "provider_name": "Mistral",
-        "provider_info": {
-          "name": "Mistral",
-          "displayName": "Mistral",
-          "slug": "mistral/zdr",
-          "baseUrl": "https://api.mistral.ai/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-            "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "FR",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "MistralAdapter",
-          "statusPageUrl": "https://status.mistral.ai/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/mistral.svg?v=cc39e69a",
-            "monoUrl": "/images/icons/brands/mistral-mono.svg?v=b9593eb9"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "mistral",
-          "genericBaseUrl": "https://api.mistral.ai/v1"
-        },
-        "provider_permaslug": "mistral",
-        "provider_display_name": "Mistral",
-        "provider_slug": "mistral/zdr",
-        "derived_service_tier": null,
-        "provider_model_id": "mistral-large-2407",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": null,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "response_format",
-          "structured_outputs",
-          "tools",
-          "tool_choice"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-          "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy"
-        },
-        "pricing": {
-          "prompt": "0.000002",
-          "completion": "0.000006",
-          "input_cache_read": "0.0000002",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.000006",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.0000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.000006",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.0000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "mistral:prompt_tokens": "0.000002",
-          "mistral:completion_tokens": 6e-06,
-          "mistral:cached_prompt_tokens": "0.0000002"
-        },
-        "pricing_version_id": "013351f0-36fa-44bd-a687-9ffffaacf5f1",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          },
-          "supported_parameters": {}
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-08-18T16:05:07.255Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
       "slug": "qwen/qwen-2.5-coder-32b-instruct",
       "hf_slug": "Qwen/Qwen2.5-Coder-32B-Instruct",
       "updated_at": "2026-03-24T19:43:16.801Z",
@@ -245143,7 +244255,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2024-11-07T21:18:58.219Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -248553,1111 +247665,6 @@
       "variant_deprecation_date": null
     },
     {
-      "slug": "mistralai/mixtral-8x22b-instruct",
-      "hf_slug": "mistralai/Mixtral-8x22B-Instruct-v0.1",
-      "updated_at": "2026-05-14T22:39:44.559Z",
-      "created_at": "2024-04-17T00:00:00.000Z",
-      "hf_updated_at": null,
-      "name": "Mistral: Mixtral 8x22B Instruct",
-      "short_name": "Mixtral 8x22B Instruct",
-      "author": "mistralai",
-      "author_display_name": "Mistral",
-      "author_icon_uri": null,
-      "description": "Mistral's official instruct fine-tuned version of [Mixtral 8x22B](/models/mistralai/mixtral-8x22b). It uses 39B active parameters out of 141B, offering unparalleled cost efficiency for its size. Its strengths include:\n- strong math, coding, and reasoning\n- large context length (64k)\n- fluency in English, French, Italian, German, and Spanish\n\nSee benchmarks on the launch announcement [here](https://mistral.ai/news/mixtral-8x22b/).\n#moe",
-      "model_version_group_id": null,
-      "context_length": 65536,
-      "input_modalities": [
-        "text",
-        "file"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Mistral",
-      "instruct_type": "mistral",
-      "default_system": null,
-      "default_stops": [
-        "[INST]",
-        "</s>"
-      ],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "mistralai/mixtral-8x22b-instruct",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {
-        "temperature": 0.3
-      },
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": true,
-      "is_trainable_image": null,
-      "knowledge_cutoff": "2024-01-31T23:59:59.000Z",
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "424c1412-9232-4520-ba87-dd7c985b328f",
-        "name": "Mistral | mistralai/mixtral-8x22b-instruct",
-        "context_length": 65536,
-        "model": {
-          "slug": "mistralai/mixtral-8x22b-instruct",
-          "hf_slug": "mistralai/Mixtral-8x22B-Instruct-v0.1",
-          "updated_at": "2026-05-14T22:39:44.559021+00:00",
-          "created_at": "2024-04-17T00:00:00+00:00",
-          "hf_updated_at": null,
-          "name": "Mistral: Mixtral 8x22B Instruct",
-          "short_name": "Mixtral 8x22B Instruct",
-          "author": "mistralai",
-          "author_display_name": "Mistral",
-          "author_icon_uri": null,
-          "description": "Mistral's official instruct fine-tuned version of [Mixtral 8x22B](/models/mistralai/mixtral-8x22b). It uses 39B active parameters out of 141B, offering unparalleled cost efficiency for its size. Its strengths include:\n- strong math, coding, and reasoning\n- large context length (64k)\n- fluency in English, French, Italian, German, and Spanish\n\nSee benchmarks on the launch announcement [here](https://mistral.ai/news/mixtral-8x22b/).\n#moe",
-          "model_version_group_id": null,
-          "context_length": 65536,
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Mistral",
-          "instruct_type": "mistral",
-          "default_system": null,
-          "default_stops": [
-            "[INST]",
-            "</s>"
-          ],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "mistralai/mixtral-8x22b-instruct",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {
-            "temperature": 0.3
-          },
-          "default_order": [],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": true,
-          "is_trainable_image": null,
-          "knowledge_cutoff": "2024-01-31T23:59:59+00:00",
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "mistralai/mixtral-8x22b-instruct",
-        "model_variant_permaslug": "mistralai/mixtral-8x22b-instruct",
-        "adapter_name": "MistralAdapter",
-        "provider_name": "Mistral",
-        "provider_info": {
-          "name": "Mistral",
-          "displayName": "Mistral",
-          "slug": "mistral/zdr",
-          "baseUrl": "https://api.mistral.ai/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-            "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "FR",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "MistralAdapter",
-          "statusPageUrl": "https://status.mistral.ai/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/mistral.svg?v=cc39e69a",
-            "monoUrl": "/images/icons/brands/mistral-mono.svg?v=b9593eb9"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "mistral",
-          "genericBaseUrl": "https://api.mistral.ai/v1"
-        },
-        "provider_permaslug": "mistral",
-        "provider_display_name": "Mistral",
-        "provider_slug": "mistral/zdr",
-        "derived_service_tier": null,
-        "provider_model_id": "open-mixtral-8x22b",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": null,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "response_format",
-          "structured_outputs",
-          "tools",
-          "tool_choice"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-          "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy"
-        },
-        "pricing": {
-          "prompt": "0.000002",
-          "completion": "0.000006",
-          "input_cache_read": "0.0000002",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.000006",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.0000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.000006",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.0000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "mistral:prompt_tokens": "0.000002",
-          "mistral:completion_tokens": 6e-06,
-          "mistral:cached_prompt_tokens": "0.0000002"
-        },
-        "pricing_version_id": "ee1ffc07-59d6-4963-93c9-a21be356484b",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-08-18T16:05:14.389Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "mistralai/mistral-large",
-      "hf_slug": null,
-      "updated_at": "2026-05-14T22:39:45.131Z",
-      "created_at": "2024-02-26T00:00:00.000Z",
-      "hf_updated_at": null,
-      "name": "Mistral Large",
-      "short_name": "Mistral Large",
-      "author": "mistralai",
-      "author_display_name": "Mistral",
-      "author_icon_uri": null,
-      "description": "This is Mistral AI's flagship model, Mistral Large 2 (version `mistral-large-2407`). It's a proprietary weights-available model and excels at reasoning, code, JSON, chat, and more. Read the launch announcement [here](https://mistral.ai/news/mistral-large-2407/).\n\nIt supports dozens of languages including French, German, Spanish, Italian, Portuguese, Arabic, Hindi, Russian, Chinese, Japanese, and Korean, along with 80+ coding languages including Python, Java, C, C++, JavaScript, and Bash. Its long context window allows precise information recall from large documents.",
-      "model_version_group_id": "83129748-0564-4485-982a-d7a37a1ef3ec",
-      "context_length": 128000,
-      "input_modalities": [
-        "text",
-        "file"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Mistral",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "mistralai/mistral-large",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {
-        "temperature": 0.3
-      },
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": true,
-      "is_trainable_image": null,
-      "knowledge_cutoff": "2024-11-30T23:59:59.000Z",
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "f1a57233-f872-4fa0-ad37-66c9a6b00469",
-        "name": "Mistral | mistralai/mistral-large",
-        "context_length": 128000,
-        "model": {
-          "slug": "mistralai/mistral-large",
-          "hf_slug": null,
-          "updated_at": "2026-05-14T22:39:45.131702+00:00",
-          "created_at": "2024-02-26T00:00:00+00:00",
-          "hf_updated_at": null,
-          "name": "Mistral Large",
-          "short_name": "Mistral Large",
-          "author": "mistralai",
-          "author_display_name": "Mistral",
-          "author_icon_uri": null,
-          "description": "This is Mistral AI's flagship model, Mistral Large 2 (version `mistral-large-2407`). It's a proprietary weights-available model and excels at reasoning, code, JSON, chat, and more. Read the launch announcement [here](https://mistral.ai/news/mistral-large-2407/).\n\nIt supports dozens of languages including French, German, Spanish, Italian, Portuguese, Arabic, Hindi, Russian, Chinese, Japanese, and Korean, along with 80+ coding languages including Python, Java, C, C++, JavaScript, and Bash. Its long context window allows precise information recall from large documents.",
-          "model_version_group_id": "83129748-0564-4485-982a-d7a37a1ef3ec",
-          "context_length": 128000,
-          "input_modalities": [
-            "text",
-            "file"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Mistral",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "mistralai/mistral-large",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {
-            "temperature": 0.3
-          },
-          "default_order": [],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": true,
-          "is_trainable_image": null,
-          "knowledge_cutoff": "2024-11-30T23:59:59+00:00",
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "mistralai/mistral-large",
-        "model_variant_permaslug": "mistralai/mistral-large",
-        "adapter_name": "MistralAdapter",
-        "provider_name": "Mistral",
-        "provider_info": {
-          "name": "Mistral",
-          "displayName": "Mistral",
-          "slug": "mistral",
-          "baseUrl": "https://api.mistral.ai/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-            "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "FR",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "MistralAdapter",
-          "statusPageUrl": "https://status.mistral.ai/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/mistral.svg?v=cc39e69a",
-            "monoUrl": "/images/icons/brands/mistral-mono.svg?v=b9593eb9"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "mistral",
-          "genericBaseUrl": "https://api.mistral.ai/v1"
-        },
-        "provider_permaslug": "mistral",
-        "provider_display_name": "Mistral",
-        "provider_slug": "mistral",
-        "derived_service_tier": null,
-        "provider_model_id": "mistral-large-2407",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": null,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "response_format",
-          "structured_outputs",
-          "tools",
-          "tool_choice"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": true,
-          "retentionDays": 30,
-          "canPublish": false,
-          "safetyRetention": false,
-          "termsOfServiceURL": "https://mistral.ai/terms/#terms-of-use",
-          "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy"
-        },
-        "pricing": {
-          "prompt": "0.000002",
-          "completion": "0.000006",
-          "input_cache_read": "0.0000002",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.000006",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.0000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.000006",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.0000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "mistral:prompt_tokens": "0.000002",
-          "mistral:completion_tokens": 6e-06,
-          "mistral:cached_prompt_tokens": "0.0000002"
-        },
-        "pricing_version_id": "d385f70a-db15-4927-a6b8-d92fe6093c68",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2024-11-07T21:18:58.584Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "openai/gpt-3.5-turbo-0613",
-      "hf_slug": null,
-      "updated_at": "2026-03-24T19:43:16.801Z",
-      "created_at": "2024-01-25T00:00:00.000Z",
-      "hf_updated_at": null,
-      "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
-      "short_name": "GPT-3.5 Turbo (older v0613)",
-      "author": "openai",
-      "author_display_name": "OpenAI",
-      "author_icon_uri": null,
-      "description": "GPT-3.5 Turbo is OpenAI's fastest model. It can understand and generate natural language or code, and is optimized for chat and traditional completion tasks.\n\nTraining data up to Sep 2021.",
-      "model_version_group_id": null,
-      "context_length": 4095,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "GPT",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "openai/gpt-3.5-turbo-0613",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": "2021-09-30T23:59:59.000Z",
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "f29e5bba-56f3-408a-a036-185e3dc20be3",
-        "name": "Azure | openai/gpt-3.5-turbo-0613",
-        "context_length": 4095,
-        "model": {
-          "slug": "openai/gpt-3.5-turbo-0613",
-          "hf_slug": null,
-          "updated_at": "2026-03-24T19:43:16.801719+00:00",
-          "created_at": "2024-01-25T00:00:00+00:00",
-          "hf_updated_at": null,
-          "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
-          "short_name": "GPT-3.5 Turbo (older v0613)",
-          "author": "openai",
-          "author_display_name": "OpenAI",
-          "author_icon_uri": null,
-          "description": "GPT-3.5 Turbo is OpenAI's fastest model. It can understand and generate natural language or code, and is optimized for chat and traditional completion tasks.\n\nTraining data up to Sep 2021.",
-          "model_version_group_id": null,
-          "context_length": 4095,
-          "input_modalities": [
-            "text"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "GPT",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "openai/gpt-3.5-turbo-0613",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": "2021-09-30T23:59:59+00:00",
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "openai/gpt-3.5-turbo-0613",
-        "model_variant_permaslug": "openai/gpt-3.5-turbo-0613",
-        "adapter_name": "AzureOpenAIAdapter",
-        "provider_name": "Azure",
-        "provider_info": {
-          "name": "Azure",
-          "displayName": "Azure",
-          "slug": "azure",
-          "baseUrl": "https://openrouter-east-us-2.openai.azure.com/openai",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "termsOfServiceURL": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
-            "privacyPolicyURL": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/MCA",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": true,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "AzureOpenAIAdapter",
-          "statusPageUrl": "https://status.azure.com/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/azure.svg?v=b8a47543",
-            "monoUrl": "/images/icons/brands/azure-mono.svg?v=0f4924ad"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://openrouter-east-us-2.openai.azure.com/openai"
-        },
-        "provider_permaslug": "azure",
-        "provider_display_name": "Azure",
-        "provider_slug": "azure",
-        "derived_service_tier": null,
-        "provider_model_id": "gpt-35-turbo",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 4096,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "temperature",
-          "top_p",
-          "max_completion_tokens",
-          "tools",
-          "tool_choice",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "logit_bias",
-          "logprobs",
-          "top_logprobs",
-          "response_format",
-          "structured_outputs"
-        ],
-        "excluded_parameters": [
-          "max_tokens"
-        ],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "termsOfServiceURL": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
-          "privacyPolicyURL": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/MCA"
-        },
-        "pricing": {
-          "prompt": "0.000001",
-          "completion": "0.000002",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.000001",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.000001",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "openai:prompt_tokens": 1e-06,
-          "openai:completion_tokens": 2e-06
-        },
-        "pricing_version_id": "ae7dbbef-5731-4f96-ad57-c350851b9e31",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": false,
-        "supports_multipart": false,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2024-11-07T21:19:05.881Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "openai/gpt-3.5-turbo-16k",
-      "hf_slug": null,
-      "updated_at": "2026-03-24T19:43:16.801Z",
-      "created_at": "2023-08-28T00:00:00.000Z",
-      "hf_updated_at": null,
-      "name": "OpenAI: GPT-3.5 Turbo 16k",
-      "short_name": "GPT-3.5 Turbo 16k",
-      "author": "openai",
-      "author_display_name": "OpenAI",
-      "author_icon_uri": null,
-      "description": "This model offers four times the context length of gpt-3.5-turbo, allowing it to support approximately 20 pages of text in a single request at a higher cost. Training data: up to Sep 2021.",
-      "model_version_group_id": null,
-      "context_length": 16385,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "GPT",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "openai/gpt-3.5-turbo-16k",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": "2021-09-30T23:59:59.000Z",
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "8c793d52-3eea-429a-8524-bf4899ce050a",
-        "name": "Azure | openai/gpt-3.5-turbo-16k",
-        "context_length": 16385,
-        "model": {
-          "slug": "openai/gpt-3.5-turbo-16k",
-          "hf_slug": null,
-          "updated_at": "2026-03-24T19:43:16.801719+00:00",
-          "created_at": "2023-08-28T00:00:00+00:00",
-          "hf_updated_at": null,
-          "name": "OpenAI: GPT-3.5 Turbo 16k",
-          "short_name": "GPT-3.5 Turbo 16k",
-          "author": "openai",
-          "author_display_name": "OpenAI",
-          "author_icon_uri": null,
-          "description": "This model offers four times the context length of gpt-3.5-turbo, allowing it to support approximately 20 pages of text in a single request at a higher cost. Training data: up to Sep 2021.",
-          "model_version_group_id": null,
-          "context_length": 16385,
-          "input_modalities": [
-            "text"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "GPT",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "openai/gpt-3.5-turbo-16k",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": "2021-09-30T23:59:59+00:00",
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "openai/gpt-3.5-turbo-16k",
-        "model_variant_permaslug": "openai/gpt-3.5-turbo-16k",
-        "adapter_name": "AzureOpenAIAdapter",
-        "provider_name": "Azure",
-        "provider_info": {
-          "name": "Azure",
-          "displayName": "Azure",
-          "slug": "azure",
-          "baseUrl": "https://openrouter-east-us-2.openai.azure.com/openai",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "termsOfServiceURL": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
-            "privacyPolicyURL": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/MCA",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": true,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "AzureOpenAIAdapter",
-          "statusPageUrl": "https://status.azure.com/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/azure.svg?v=b8a47543",
-            "monoUrl": "/images/icons/brands/azure-mono.svg?v=0f4924ad"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://openrouter-east-us-2.openai.azure.com/openai"
-        },
-        "provider_permaslug": "azure",
-        "provider_display_name": "Azure",
-        "provider_slug": "azure",
-        "derived_service_tier": null,
-        "provider_model_id": "gpt-35-turbo-16k",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 4096,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "temperature",
-          "top_p",
-          "max_completion_tokens",
-          "tools",
-          "tool_choice",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "logit_bias",
-          "logprobs",
-          "top_logprobs",
-          "response_format",
-          "structured_outputs"
-        ],
-        "excluded_parameters": [
-          "max_tokens"
-        ],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "termsOfServiceURL": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
-          "privacyPolicyURL": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/MCA"
-        },
-        "pricing": {
-          "prompt": "0.000003",
-          "completion": "0.000004",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.000003",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.000004",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.000003",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.000004",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "openai:prompt_tokens": 3e-06,
-          "openai:completion_tokens": 4e-06
-        },
-        "pricing_version_id": "35300c7b-14bc-42d3-b3ea-81091aedd9e4",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2024-11-07T21:19:05.588Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
       "slug": "gryphe/mythomax-l2-13b",
       "hf_slug": "Gryphe/MythoMax-L2-13b",
       "updated_at": "2026-03-24T19:43:16.801Z",
@@ -249920,271 +247927,6 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-07-29T22:42:01.728Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "openai/gpt-4",
-      "hf_slug": null,
-      "updated_at": "2026-03-24T19:43:16.801Z",
-      "created_at": "2023-05-28T00:00:00.000Z",
-      "hf_updated_at": null,
-      "name": "OpenAI: GPT-4",
-      "short_name": "GPT-4",
-      "author": "openai",
-      "author_display_name": "OpenAI",
-      "author_icon_uri": null,
-      "description": "OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capable of solving difficult problems with greater accuracy than previous models due to its broader general knowledge and advanced reasoning capabilities. Training data: up to Sep 2021.",
-      "model_version_group_id": null,
-      "context_length": 8191,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "GPT",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "openai/gpt-4",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": "2021-09-30T23:59:59.000Z",
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "1fef5a78-ade5-4602-a137-509eec665653",
-        "name": "Azure | openai/gpt-4",
-        "context_length": 8191,
-        "model": {
-          "slug": "openai/gpt-4",
-          "hf_slug": null,
-          "updated_at": "2026-03-24T19:43:16.801719+00:00",
-          "created_at": "2023-05-28T00:00:00+00:00",
-          "hf_updated_at": null,
-          "name": "OpenAI: GPT-4",
-          "short_name": "GPT-4",
-          "author": "openai",
-          "author_display_name": "OpenAI",
-          "author_icon_uri": null,
-          "description": "OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capable of solving difficult problems with greater accuracy than previous models due to its broader general knowledge and advanced reasoning capabilities. Training data: up to Sep 2021.",
-          "model_version_group_id": null,
-          "context_length": 8191,
-          "input_modalities": [
-            "text"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "GPT",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "openai/gpt-4",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": "2021-09-30T23:59:59+00:00",
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "openai/gpt-4",
-        "model_variant_permaslug": "openai/gpt-4",
-        "adapter_name": "AzureOpenAIAdapter",
-        "provider_name": "Azure",
-        "provider_info": {
-          "name": "Azure",
-          "displayName": "Azure",
-          "slug": "azure",
-          "baseUrl": "https://openrouter-east-us-2.openai.azure.com/openai",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "termsOfServiceURL": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
-            "privacyPolicyURL": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/MCA",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": true,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "AzureOpenAIAdapter",
-          "statusPageUrl": "https://status.azure.com/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/azure.svg?v=b8a47543",
-            "monoUrl": "/images/icons/brands/azure-mono.svg?v=0f4924ad"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://openrouter-east-us-2.openai.azure.com/openai"
-        },
-        "provider_permaslug": "azure",
-        "provider_display_name": "Azure",
-        "provider_slug": "azure",
-        "derived_service_tier": null,
-        "provider_model_id": "gpt-4",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 4096,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "temperature",
-          "top_p",
-          "max_completion_tokens",
-          "tools",
-          "tool_choice",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "logit_bias",
-          "logprobs",
-          "top_logprobs",
-          "response_format"
-        ],
-        "excluded_parameters": [
-          "max_tokens"
-        ],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "termsOfServiceURL": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
-          "privacyPolicyURL": "https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/MCA"
-        },
-        "pricing": {
-          "prompt": "0.00003",
-          "completion": "0.00006",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.00003",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.00006",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.00003",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.00006",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "openai:prompt_tokens": 3e-05,
-          "openai:completion_tokens": 6e-05
-        },
-        "pricing_version_id": "45871658-f39c-4fa1-97f0-3f75e4d6881a",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2024-11-07T21:19:05.633Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -258207,6 +255949,74 @@
       "preview_audio": null,
       "author_flagship_modalities": [],
       "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "mistralai/devstral-2512",
+      "hf_slug": "mistralai/Devstral-2-123B-Instruct-2512",
+      "updated_at": "2026-05-14T22:39:37.042Z",
+      "created_at": "2025-12-09T13:03:39.000Z",
+      "hf_updated_at": null,
+      "name": "Mistral: Devstral 2 2512",
+      "short_name": "Devstral 2 2512",
+      "author": "mistralai",
+      "author_display_name": "Mistral",
+      "author_icon_uri": null,
+      "description": "Devstral 2 is a state-of-the-art open-source model by Mistral AI specializing in agentic coding. It is a 123B-parameter dense transformer model supporting a 256K context window.\n\nDevstral 2 supports exploring codebases and orchestrating changes across multiple files while maintaining architecture-level context. It tracks framework dependencies, detects failures, and retries with corrections—solving challenges like bug fixing and modernizing legacy systems. The model can be fine-tuned to prioritize specific languages or optimize for large enterprise codebases. It is available under a modified MIT license.",
+      "model_version_group_id": null,
+      "context_length": 262144,
+      "input_modalities": [
+        "text",
+        "file"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Mistral",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": "",
+      "promotion_message": "",
+      "routing_error_message": "The free Devstral 2 2512 period has ended. To continue using this model, please migrate to the paid slug: mistralai/devstral-2512",
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "mistralai/devstral-2512",
+      "supports_reasoning": false,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "system_prompt": null
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "system_prompt": null
+        },
+        "chat_template_config": {}
+      },
+      "default_parameters": {
+        "temperature": 0.3,
+        "top_p": null,
+        "frequency_penalty": null
+      },
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": true,
       "is_trainable_image": null,
       "knowledge_cutoff": null,
       "limit_rpm": null,
@@ -269674,6 +267484,61 @@
       "variant_deprecation_date": null
     },
     {
+      "slug": "mistralai/mistral-saba",
+      "hf_slug": "",
+      "updated_at": "2026-05-14T22:39:42.152Z",
+      "created_at": "2025-02-17T14:40:39.116Z",
+      "hf_updated_at": null,
+      "name": "Mistral: Saba",
+      "short_name": "Saba",
+      "author": "mistralai",
+      "author_display_name": "Mistral",
+      "author_icon_uri": null,
+      "description": "Mistral Saba is a 24B-parameter language model specifically designed for the Middle East and South Asia, delivering accurate and contextually relevant responses while maintaining efficient performance. Trained on curated regional datasets, it supports multiple Indian-origin languages—including Tamil and Malayalam—alongside Arabic. This makes it a versatile option for a range of regional and multilingual applications. Read more at the blog post [here](https://mistral.ai/en/news/mistral-saba)",
+      "model_version_group_id": null,
+      "context_length": 32000,
+      "input_modalities": [
+        "text",
+        "file"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Mistral",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "mistralai/mistral-saba-2502",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {
+        "temperature": 0.3
+      },
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": true,
+      "is_trainable_image": null,
+      "knowledge_cutoff": "2024-09-30T23:59:59.000Z",
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "cognitivecomputations/dolphin3.0-r1-mistral-24b",
       "hf_slug": "cognitivecomputations/Dolphin3.0-R1-Mistral-24B",
       "updated_at": "2026-03-24T19:43:16.801Z",
@@ -271837,6 +269702,61 @@
       "is_trainable_text": true,
       "is_trainable_image": null,
       "knowledge_cutoff": "2024-07-31T23:59:59.000Z",
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "mistralai/mistral-large-2407",
+      "hf_slug": "mistralai/Mistral-Large-Instruct-2407",
+      "updated_at": "2026-11-11T07:01:27.466Z",
+      "created_at": "2024-11-19T01:06:55.274Z",
+      "hf_updated_at": null,
+      "name": "Mistral Large 2407",
+      "short_name": "Mistral Large 2407",
+      "author": "mistralai",
+      "author_display_name": "Mistral",
+      "author_icon_uri": null,
+      "description": "This is Mistral AI's flagship model, Mistral Large 2 (version mistral-large-2407). It's a proprietary weights-available model and excels at reasoning, code, JSON, chat, and more. Read the launch announcement [here](https://mistral.ai/news/mistral-large-2407/).\n\nIt supports dozens of languages including French, German, Spanish, Italian, Portuguese, Arabic, Hindi, Russian, Chinese, Japanese, and Korean, along with 80+ coding languages including Python, Java, C, C++, JavaScript, and Bash. Its long context window allows precise information recall from large documents.\n",
+      "model_version_group_id": "83129748-0564-4485-982a-d7a37a1ef3ec",
+      "context_length": 128000,
+      "input_modalities": [
+        "text",
+        "file"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Mistral",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "mistralai/mistral-large-2407",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {
+        "temperature": 0.3
+      },
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": true,
+      "is_trainable_image": null,
+      "knowledge_cutoff": "2024-03-31T23:59:59.000Z",
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": null,
@@ -277512,6 +275432,64 @@
       "variant_deprecation_date": null
     },
     {
+      "slug": "mistralai/mixtral-8x22b-instruct",
+      "hf_slug": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+      "updated_at": "2026-05-14T22:39:44.559Z",
+      "created_at": "2024-04-17T00:00:00.000Z",
+      "hf_updated_at": null,
+      "name": "Mistral: Mixtral 8x22B Instruct",
+      "short_name": "Mixtral 8x22B Instruct",
+      "author": "mistralai",
+      "author_display_name": "Mistral",
+      "author_icon_uri": null,
+      "description": "Mistral's official instruct fine-tuned version of [Mixtral 8x22B](/models/mistralai/mixtral-8x22b). It uses 39B active parameters out of 141B, offering unparalleled cost efficiency for its size. Its strengths include:\n- strong math, coding, and reasoning\n- large context length (64k)\n- fluency in English, French, Italian, German, and Spanish\n\nSee benchmarks on the launch announcement [here](https://mistral.ai/news/mixtral-8x22b/).\n#moe",
+      "model_version_group_id": null,
+      "context_length": 65536,
+      "input_modalities": [
+        "text",
+        "file"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Mistral",
+      "instruct_type": "mistral",
+      "default_system": null,
+      "default_stops": [
+        "[INST]",
+        "</s>"
+      ],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "mistralai/mixtral-8x22b-instruct",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {
+        "temperature": 0.3
+      },
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": true,
+      "is_trainable_image": null,
+      "knowledge_cutoff": "2024-01-31T23:59:59.000Z",
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "microsoft/wizardlm-2-7b",
       "hf_slug": "microsoft/WizardLM-2-7B",
       "updated_at": "2026-03-24T19:43:16.801Z",
@@ -278371,6 +276349,61 @@
       "variant_deprecation_date": null
     },
     {
+      "slug": "mistralai/mistral-large",
+      "hf_slug": null,
+      "updated_at": "2026-05-14T22:39:45.131Z",
+      "created_at": "2024-02-26T00:00:00.000Z",
+      "hf_updated_at": null,
+      "name": "Mistral Large",
+      "short_name": "Mistral Large",
+      "author": "mistralai",
+      "author_display_name": "Mistral",
+      "author_icon_uri": null,
+      "description": "This is Mistral AI's flagship model, Mistral Large 2 (version `mistral-large-2407`). It's a proprietary weights-available model and excels at reasoning, code, JSON, chat, and more. Read the launch announcement [here](https://mistral.ai/news/mistral-large-2407/).\n\nIt supports dozens of languages including French, German, Spanish, Italian, Portuguese, Arabic, Hindi, Russian, Chinese, Japanese, and Korean, along with 80+ coding languages including Python, Java, C, C++, JavaScript, and Bash. Its long context window allows precise information recall from large documents.",
+      "model_version_group_id": "83129748-0564-4485-982a-d7a37a1ef3ec",
+      "context_length": 128000,
+      "input_modalities": [
+        "text",
+        "file"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Mistral",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "mistralai/mistral-large",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {
+        "temperature": 0.3
+      },
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": true,
+      "is_trainable_image": null,
+      "knowledge_cutoff": "2024-11-30T23:59:59.000Z",
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "google/gemma-7b-it",
       "hf_slug": "google/gemma-1.1-7b-it",
       "updated_at": "2026-03-24T19:43:16.801Z",
@@ -278586,6 +276619,58 @@
       "is_trainable_text": null,
       "is_trainable_image": null,
       "knowledge_cutoff": "2024-01-31T23:59:59.000Z",
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "openai/gpt-3.5-turbo-0613",
+      "hf_slug": null,
+      "updated_at": "2026-03-24T19:43:16.801Z",
+      "created_at": "2024-01-25T00:00:00.000Z",
+      "hf_updated_at": null,
+      "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
+      "short_name": "GPT-3.5 Turbo (older v0613)",
+      "author": "openai",
+      "author_display_name": "OpenAI",
+      "author_icon_uri": null,
+      "description": "GPT-3.5 Turbo is OpenAI's fastest model. It can understand and generate natural language or code, and is optimized for chat and traditional completion tasks.\n\nTraining data up to Sep 2021.",
+      "model_version_group_id": null,
+      "context_length": 4095,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "GPT",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "openai/gpt-3.5-turbo-0613",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": "2021-09-30T23:59:59.000Z",
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": null,
@@ -281424,6 +279509,58 @@
       "variant_deprecation_date": null
     },
     {
+      "slug": "openai/gpt-3.5-turbo-16k",
+      "hf_slug": null,
+      "updated_at": "2026-03-24T19:43:16.801Z",
+      "created_at": "2023-08-28T00:00:00.000Z",
+      "hf_updated_at": null,
+      "name": "OpenAI: GPT-3.5 Turbo 16k",
+      "short_name": "GPT-3.5 Turbo 16k",
+      "author": "openai",
+      "author_display_name": "OpenAI",
+      "author_icon_uri": null,
+      "description": "This model offers four times the context length of gpt-3.5-turbo, allowing it to support approximately 20 pages of text in a single request at a higher cost. Training data: up to Sep 2021.",
+      "model_version_group_id": null,
+      "context_length": 16385,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "GPT",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "openai/gpt-3.5-turbo-16k",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": "2021-09-30T23:59:59.000Z",
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "openai/gpt-4-32k",
       "hf_slug": null,
       "updated_at": "2026-03-24T19:43:16.801Z",
@@ -282474,6 +280611,58 @@
       "required_attestation_types": [],
       "is_private": false,
       "permaslug": "openai/gpt-3.5-turbo-0301",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": "2021-09-30T23:59:59.000Z",
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "openai/gpt-4",
+      "hf_slug": null,
+      "updated_at": "2026-03-24T19:43:16.801Z",
+      "created_at": "2023-05-28T00:00:00.000Z",
+      "hf_updated_at": null,
+      "name": "OpenAI: GPT-4",
+      "short_name": "GPT-4",
+      "author": "openai",
+      "author_display_name": "OpenAI",
+      "author_icon_uri": null,
+      "description": "OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capable of solving difficult problems with greater accuracy than previous models due to its broader general knowledge and advanced reasoning capabilities. Training data: up to Sep 2021.",
+      "model_version_group_id": null,
+      "context_length": 8191,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "GPT",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "openai/gpt-4",
       "supports_reasoning": false,
       "reasoning_config": null,
       "features": {},
