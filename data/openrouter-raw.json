@@ -394,9 +394,9 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "4b3cff29-3fdb-48e6-802d-04ed4bf8e0ec",
-        "name": "Venice | qwen/qwen4-35b-a3b-20261203",
-        "context_length": 500000,
+        "id": "7aff2353-cdb0-408c-bc0e-6a3512d9ca63",
+        "name": "Chutes | qwen/qwen4-35b-a3b-20261203",
+        "context_length": 1048576,
         "model": {
           "slug": "qwen/qwen4-35b-a3b",
           "hf_slug": "Qwen/Qwen4-35B-A3B",
@@ -485,33 +485,30 @@
         },
         "model_variant_slug": "qwen/qwen4-35b-a3b",
         "model_variant_permaslug": "qwen/qwen4-35b-a3b-20261203",
-        "adapter_name": "VeniceAdapter",
-        "provider_name": "Venice",
+        "adapter_name": "ChutesAdapter",
+        "provider_name": "Chutes",
         "provider_info": {
-          "name": "Venice",
-          "displayName": "Venice",
-          "slug": "venice",
-          "baseUrl": "https://api.venice.ai/api/v1",
+          "name": "Chutes",
+          "displayName": "Chutes",
+          "slug": "chutes",
+          "baseUrl": "https://llm.chutes.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": false,
+            "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://venice.ai/legal/tos",
-            "privacyPolicyURL": "https://venice.ai/legal/privacy-policy",
+            "termsOfServiceURL": "https://chutes.ai/tos",
+            "privacyPolicyURL": "https://chutes.ai/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
-          "datacenters": [
-            "US"
-          ],
           "hasChatCompletions": true,
-          "hasCompletions": false,
+          "hasCompletions": true,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "VeniceAdapter",
+          "adapterName": "ChutesAdapter",
           "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
@@ -520,18 +517,18 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://venice.ai&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.venice.ai/api/v1"
+          "genericBaseUrl": "https://llm.chutes.ai/v1"
         },
-        "provider_permaslug": "venice",
-        "provider_display_name": "Venice",
-        "provider_slug": "venice/fp8",
+        "provider_permaslug": "chutes",
+        "provider_display_name": "Chutes",
+        "provider_slug": "chutes/fp4",
         "derived_service_tier": null,
-        "provider_model_id": "qwen-4-35b-a3b",
-        "quantization": "fp8",
+        "provider_model_id": "Qwen/Qwen4-35B-A3B-TEE",
+        "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
         "can_abort": true,
@@ -547,7 +544,9 @@
           "stop",
           "frequency_penalty",
           "presence_penalty",
+          "seed",
           "top_k",
+          "repetition_penalty",
           "response_format",
           "structured_outputs",
           "tools",
@@ -559,15 +558,16 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": false,
+          "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://venice.ai/legal/tos",
-          "privacyPolicyURL": "https://venice.ai/legal/privacy-policy"
+          "termsOfServiceURL": "https://chutes.ai/tos",
+          "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
           "prompt": "0.00000004",
-          "completion": "0.0000003",
+          "completion": "0.00000025",
+          "input_cache_read": "0.000000003",
           "discount": 0,
           "display_pricing": [
             {
@@ -580,7 +580,14 @@
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000003",
+              "price": "0.00000025",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000003",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -598,16 +605,24 @@
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000003",
+            "price": "0.00000025",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000003",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
           "openai:prompt_tokens": "0.00000004",
-          "openai:completion_tokens": "0.0000003"
+          "openai:completion_tokens": "0.00000025",
+          "openai:cached_prompt_tokens": "0.000000003"
         },
-        "pricing_version_id": "ff8bd033-33fc-4992-b6c4-df4f0c417898",
+        "pricing_version_id": "037ca75b-97ad-4c30-88cd-13f082d5c156",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -621,13 +636,15 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
+          "supports_base64_video_input": false,
+          "supports_video_urls": false,
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": false,
+            "literal_required": true,
             "type_function": true
           }
         },
@@ -641,8 +658,8 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-04T14:46:19.744Z",
-        "status": 0
+        "created_at": "2026-12-06T14:25:46.507Z",
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -5064,8 +5081,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "23e6388d-8b09-4c96-b498-e12ff71f2fc2",
-        "name": "Chutes | amazon/ergo-1.0-20261201",
+        "id": "0152e705-2d88-48ec-88f1-638f3b4ff4c5",
+        "name": "Relace | amazon/ergo-1.0-20261201",
         "context_length": 1048576,
         "model": {
           "slug": "amazon/ergo-1.0",
@@ -5131,31 +5148,32 @@
         },
         "model_variant_slug": "amazon/ergo-1.0",
         "model_variant_permaslug": "amazon/ergo-1.0-20261201",
-        "adapter_name": "ChutesAdapter",
-        "provider_name": "Chutes",
+        "adapter_name": "VLLMOpenAIAdapter",
+        "provider_name": "Relace",
         "provider_info": {
-          "name": "Chutes",
-          "displayName": "Chutes",
-          "slug": "chutes",
-          "baseUrl": "https://llm.chutes.ai/v1",
+          "name": "Relace",
+          "displayName": "Relace",
+          "slug": "relace",
+          "baseUrl": "https://models.relace.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": true,
+            "retainsPrompts": false,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://chutes.ai/tos",
-            "privacyPolicyURL": "https://chutes.ai/privacy",
+            "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
+            "privacyPolicyURL": "https://relace.ai/legal/privacy-policy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
+          "datacenters": [],
           "hasChatCompletions": true,
-          "hasCompletions": true,
+          "hasCompletions": false,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "ChutesAdapter",
-          "statusPageUrl": null,
+          "adapterName": "VLLMOpenAIAdapter",
+          "statusPageUrl": "https://status.relace.ai/",
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
@@ -5163,17 +5181,17 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://relace.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://llm.chutes.ai/v1"
+          "genericBaseUrl": "https://models.relace.ai/v1"
         },
-        "provider_permaslug": "chutes",
-        "provider_display_name": "Chutes",
-        "provider_slug": "chutes/mxfp4",
+        "provider_permaslug": "relace",
+        "provider_display_name": "Relace",
+        "provider_slug": "relace/mxfp4",
         "derived_service_tier": null,
-        "provider_model_id": "Amazon-FMR/Ergo-TEE",
+        "provider_model_id": "amazon/ergo-1.0",
         "quantization": "mxfp4",
         "variant": "standard",
         "is_free": false,
@@ -5184,18 +5202,20 @@
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
-          "max_tokens",
           "temperature",
           "top_p",
+          "top_k",
           "stop",
+          "max_tokens",
+          "logit_bias",
           "frequency_penalty",
           "presence_penalty",
-          "seed",
-          "top_k",
           "repetition_penalty",
           "response_format",
           "structured_outputs",
           "tools",
+          "logprobs",
+          "top_logprobs",
           "tool_choice"
         ],
         "excluded_parameters": [],
@@ -5204,36 +5224,36 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": true,
+          "retainsPrompts": false,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://chutes.ai/tos",
-          "privacyPolicyURL": "https://chutes.ai/privacy"
+          "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
+          "privacyPolicyURL": "https://relace.ai/legal/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.000000595",
-          "completion": "0.000001855",
-          "input_cache_read": "0.0000000299999",
-          "discount": 0.3,
+          "prompt": "0.0000008",
+          "completion": "0.0000025",
+          "input_cache_read": "0.00000003",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000595",
+              "price": "0.0000008",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000001855",
+              "price": "0.0000025",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.0000000299999",
+              "price": "0.00000003",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -5244,31 +5264,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000595",
+            "price": "0.0000008",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000001855",
+            "price": "0.0000025",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.0000000299999",
+            "price": "0.00000003",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.00000085",
-          "openai:completion_tokens": "0.00000265",
-          "openai:cached_prompt_tokens": "0.000000042857"
+          "openai:prompt_tokens": "0.0000008",
+          "openai:completion_tokens": "0.0000025",
+          "openai:cached_prompt_tokens": "0.00000003"
         },
-        "pricing_version_id": "e60947d5-495c-4c6c-98c0-038018587085",
+        "pricing_version_id": "9d8289b1-56f8-4cb0-8dcf-140cf037b340",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -5282,7 +5302,7 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": true,
+        "has_completions": false,
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
@@ -5299,10 +5319,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.3,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-03T09:26:11.233Z",
+        "created_at": "2026-12-05T03:21:25.084Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -7920,8 +7940,8 @@
           "structured_outputs",
           "logprobs",
           "top_logprobs",
-          "parallel_tool_calls",
-          "reasoning_effort"
+          "reasoning_effort",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "structured_outputs"
@@ -8639,7 +8659,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-26T17:15:22.147Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -8870,29 +8890,29 @@
           "privacyPolicyURL": "https://deepinfra.com/privacy"
         },
         "pricing": {
-          "prompt": "0.00000006",
-          "completion": "0.00000018",
-          "input_cache_read": "0.000000012",
+          "prompt": "0.00000012",
+          "completion": "0.00000036",
+          "input_cache_read": "0.000000024",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000006",
+              "price": "0.00000012",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000018",
+              "price": "0.00000036",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000012",
+              "price": "0.000000024",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -8903,31 +8923,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000006",
+            "price": "0.00000012",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000018",
+            "price": "0.00000036",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000012",
+            "price": "0.000000024",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.00000006",
-          "openai:completion_tokens": "0.00000018",
-          "openai:cached_prompt_tokens": "0.000000012"
+          "openai:prompt_tokens": "0.00000012",
+          "openai:completion_tokens": "0.00000036",
+          "openai:cached_prompt_tokens": "0.000000024"
         },
-        "pricing_version_id": "6b84d87c-e682-4a52-b7f1-aa92eb8c7634",
+        "pricing_version_id": "539a60a1-6073-443f-8dde-2b6a5ac1b843",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -10962,29 +10982,29 @@
           "privacyPolicyURL": "https://featherless.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.00000025",
-          "completion": "0.0000005",
-          "input_cache_read": "0.000000025",
-          "discount": 0.5,
+          "prompt": "0.0000005",
+          "completion": "0.000001",
+          "input_cache_read": "0.00000005",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000025",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
               "price": "0.0000005",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.000001",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000025",
+              "price": "0.00000005",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -10995,21 +11015,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000025",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
             "price": "0.0000005",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.000001",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000025",
+            "price": "0.00000005",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -11052,7 +11072,7 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.5,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-23T18:01:21.422Z",
@@ -11148,7 +11168,7 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "27f17c92-766a-49a3-bfec-a40f14343689",
+        "id": "9d9783fc-310e-43aa-a882-4c4455214ca7",
         "name": "Chutes | thinkingmachines/inkling-2-mini-20261120",
         "context_length": 262144,
         "model": {
@@ -11377,7 +11397,7 @@
           "openai:completion_tokens": "0.0000001",
           "openai:cached_prompt_tokens": "0.0000000025"
         },
-        "pricing_version_id": "8c810599-8cea-422d-b194-1860eed77513",
+        "pricing_version_id": "b55afc21-b125-499b-917e-ad6f42c3151a",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -11411,7 +11431,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-05T22:15:01.968Z",
+        "created_at": "2026-12-06T15:07:54.972Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -26033,8 +26053,8 @@
       "updated_at": "2026-11-27T07:46:01.600Z",
       "created_at": "2026-11-10T17:58:53.875Z",
       "hf_updated_at": null,
-      "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
-      "short_name": "ERNIE-5.5-Flash-Preview (free)",
+      "name": "Baidu: ERNIE-5.5-Flash-Preview",
+      "short_name": "ERNIE-5.5-Flash-Preview",
       "author": "baidu",
       "author_display_name": "baidu",
       "author_icon_uri": null,
@@ -26107,8 +26127,8 @@
       "limit_rpm": 0,
       "limit_rpd": 0,
       "endpoint": {
-        "id": "d8f1ef6c-9e39-443a-adb0-e5c9d716c9b1",
-        "name": "Baidu | baidu/ernie-5.5-flash-preview-20261110:free",
+        "id": "e760277d-9cd4-4d1f-811e-7236ea61143c",
+        "name": "Baidu | baidu/ernie-5.5-flash-preview-20261110",
         "context_length": 1024000,
         "model": {
           "slug": "baidu/ernie-5.5-flash-preview",
@@ -26190,8 +26210,8 @@
           "limit_rpm": 0,
           "limit_rpd": 0
         },
-        "model_variant_slug": "baidu/ernie-5.5-flash-preview:free",
-        "model_variant_permaslug": "baidu/ernie-5.5-flash-preview-20261110:free",
+        "model_variant_slug": "baidu/ernie-5.5-flash-preview",
+        "model_variant_permaslug": "baidu/ernie-5.5-flash-preview-20261110",
         "adapter_name": "BaiduAdapter",
         "provider_name": "Baidu",
         "provider_info": {
@@ -26235,10 +26255,10 @@
         "provider_display_name": "Baidu Qianfan",
         "provider_slug": "baidu",
         "derived_service_tier": null,
-        "provider_model_id": "ernie-5.5-flash-preview",
+        "provider_model_id": "ernie-5.5-flash-preview-intl",
         "quantization": "unknown",
-        "variant": "free",
-        "is_free": true,
+        "variant": "standard",
+        "is_free": false,
         "can_abort": true,
         "max_prompt_tokens": null,
         "max_completion_tokens": 1024000,
@@ -26249,9 +26269,9 @@
           "temperature",
           "top_p",
           "max_tokens",
+          "tools",
           "response_format",
           "structured_outputs",
-          "tools",
           "tool_choice"
         ],
         "excluded_parameters": [],
@@ -26267,21 +26287,29 @@
           "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
         },
         "pricing": {
-          "prompt": "0",
-          "completion": "0",
+          "prompt": "0.00000028",
+          "completion": "0.00000113",
+          "input_cache_read": "0.000000028",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0",
+              "price": "0.00000028",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0",
+              "price": "0.00000113",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000028",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -26292,23 +26320,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0",
+            "price": "0.00000028",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0",
+            "price": "0.00000113",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000028",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0",
-          "openai:completion_tokens": "0"
+          "openai:prompt_tokens": "0.00000028",
+          "openai:completion_tokens": "0.00000113",
+          "openai:cached_prompt_tokens": "0.000000028"
         },
-        "pricing_version_id": "4cc04826-bb6f-4890-a9cd-734fa155812c",
+        "pricing_version_id": "06f74e0f-54e0-4dad-8c14-c67a83d1cd27",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -26325,8 +26361,9 @@
         "has_completions": false,
         "has_chat_completions": true,
         "features": {
+          "reasoning_return_mechanism": "reasoning-content",
           "supports_tool_choice": {
-            "literal_none": false,
+            "literal_none": true,
             "literal_auto": true,
             "literal_required": true,
             "type_function": true
@@ -26342,7 +26379,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-11-11T07:36:35.110Z",
+        "created_at": "2026-11-10T18:55:38.991Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -50574,7 +50611,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-15T21:35:21.948Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -55360,7 +55397,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-12T21:05:13.676Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -56124,7 +56161,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-28T18:15:02.752Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -66327,7 +66364,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-09-29T02:28:45.125Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -70547,7 +70584,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-26T00:05:00.185Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -80932,7 +80969,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-30T05:01:48.568Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -83800,7 +83837,7 @@
       "limit_rpd": null,
       "endpoint": {
         "id": "tilde-latest-~deepseek/deepseek-pro-latest",
-        "name": "Relace | deepseek/deepseek-v4-pro-20260813",
+        "name": "Baidu | deepseek/deepseek-v4-pro-20260813",
         "context_length": 1048576,
         "model": {
           "slug": "~deepseek/deepseek-pro-latest",
@@ -83883,32 +83920,32 @@
         },
         "model_variant_slug": "~deepseek/deepseek-pro-latest",
         "model_variant_permaslug": "~deepseek/deepseek-pro-latest",
-        "adapter_name": "VLLMOpenAIAdapter",
-        "provider_name": "Relace",
+        "adapter_name": "BaiduAdapter",
+        "provider_name": "Baidu",
         "provider_info": {
-          "name": "Relace",
-          "displayName": "Relace",
-          "slug": "relace",
-          "baseUrl": "https://models.relace.ai/v1",
+          "name": "Baidu",
+          "displayName": "Baidu Qianfan",
+          "slug": "baidu",
+          "baseUrl": "https://api.baiduqianfan.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": false,
+            "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-            "privacyPolicyURL": "https://relace.ai/legal/privacy-policy",
+            "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+            "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
             "requiresUserIDs": false
           },
-          "headquarters": "US",
+          "headquarters": "CN",
           "datacenters": [],
           "hasChatCompletions": true,
           "hasCompletions": false,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "VLLMOpenAIAdapter",
-          "statusPageUrl": "https://status.relace.ai/",
+          "adapterName": "BaiduAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
@@ -83916,18 +83953,18 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://relace.ai&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://intl.cloud.baidu.com&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://models.relace.ai/v1"
+          "genericBaseUrl": "https://api.baiduqianfan.ai/v1"
         },
-        "provider_permaslug": "relace",
-        "provider_display_name": "Relace",
-        "provider_slug": "relace/fp4",
+        "provider_permaslug": "baidu",
+        "provider_display_name": "Baidu Qianfan",
+        "provider_slug": "baidu/fp8",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
-        "quantization": "fp4",
+        "provider_model_id": "deepseek-v4-pro-0813-intl",
+        "quantization": "fp8",
         "variant": "standard",
         "is_free": false,
         "can_abort": true,
@@ -83939,18 +83976,18 @@
           "include_reasoning",
           "temperature",
           "top_p",
+          "max_tokens",
+          "stop",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
           "top_k",
           "min_p",
-          "stop",
-          "max_tokens",
           "logit_bias",
           "frequency_penalty",
           "presence_penalty",
           "repetition_penalty",
-          "tools",
-          "tool_choice",
-          "response_format",
-          "structured_outputs",
           "logprobs",
           "top_logprobs",
           "seed",
@@ -83962,36 +83999,36 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": false,
+          "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-          "privacyPolicyURL": "https://relace.ai/legal/privacy-policy"
+          "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+          "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
         },
         "pricing": {
-          "prompt": "0.0000001307",
-          "completion": "0.0000044",
-          "input_cache_read": "0.00000013",
-          "discount": 0,
+          "prompt": "0.00000029964",
+          "completion": "0.00000089892",
+          "input_cache_read": "0.000000009534",
+          "discount": 0.773,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000001307",
+              "price": "0.00000029964",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000044",
+              "price": "0.00000089892",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000013",
+              "price": "0.000000009534",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -84002,31 +84039,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000001307",
+            "price": "0.00000029964",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000044",
+            "price": "0.00000089892",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000013",
+            "price": "0.000000009534",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.0000001307",
-          "openai:completion_tokens": "0.0000044",
-          "openai:cached_prompt_tokens": "0.00000013"
+          "openai:prompt_tokens": "0.00000132",
+          "openai:completion_tokens": "0.00000396",
+          "openai:cached_prompt_tokens": "0.000000042"
         },
-        "pricing_version_id": "2a7c6a65-88b1-4ac2-a7ff-a85fff99ddeb",
+        "pricing_version_id": "26719f10-c0cd-4c89-9661-6438c7a42b2e",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -84044,10 +84081,10 @@
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
-            "literal_none": false,
+            "literal_none": true,
             "literal_auto": true,
-            "literal_required": false,
-            "type_function": false
+            "literal_required": true,
+            "type_function": true
           }
         },
         "supported_video_parameters": null,
@@ -84057,10 +84094,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0,
+        "discount_to_user": 0.773,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-09-28T04:01:51.327Z",
+        "created_at": "2026-09-04T11:46:10.473Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -89370,8 +89407,8 @@
       "limit_rpm": 0,
       "limit_rpd": 0,
       "endpoint": {
-        "id": "6cadd6c2-cfae-47ac-8997-c79825bd9047",
-        "name": "Baidu | deepseek/deepseek-v4.1-flash-20260910",
+        "id": "e60ec254-043a-4595-845a-8ffaa1de3d9a",
+        "name": "Wafer | deepseek/deepseek-v4.1-flash-20260910",
         "context_length": 1048576,
         "model": {
           "slug": "deepseek/deepseek-v4.1-flash",
@@ -89454,31 +89491,31 @@
         },
         "model_variant_slug": "deepseek/deepseek-v4.1-flash",
         "model_variant_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
-        "adapter_name": "BaiduAdapter",
-        "provider_name": "Baidu",
+        "adapter_name": "WaferAdapter",
+        "provider_name": "Wafer",
         "provider_info": {
-          "name": "Baidu",
-          "displayName": "Baidu Qianfan",
-          "slug": "baidu",
-          "baseUrl": "https://api.baiduqianfan.ai/v1",
+          "name": "Wafer",
+          "displayName": "Wafer",
+          "slug": "wafer/us",
+          "baseUrl": "https://us.pass.wafer.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": true,
+            "retainsPrompts": false,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
-            "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
+            "termsOfServiceURL": "https://www.wafer.ai/terms",
+            "privacyPolicyURL": "https://www.wafer.ai/privacy-policy",
             "requiresUserIDs": false
           },
-          "headquarters": "CN",
+          "headquarters": "US",
           "datacenters": [],
           "hasChatCompletions": true,
           "hasCompletions": false,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "BaiduAdapter",
+          "adapterName": "WaferAdapter",
           "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
@@ -89487,31 +89524,38 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://intl.cloud.baidu.com&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.wafer.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.baiduqianfan.ai/v1"
+          "genericBaseUrl": "https://pass.wafer.ai/v1"
         },
-        "provider_permaslug": "baidu",
-        "provider_display_name": "Baidu Qianfan",
-        "provider_slug": "baidu/fp8",
+        "provider_permaslug": "wafer",
+        "provider_display_name": "Wafer",
+        "provider_slug": "wafer/us",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek-v4.1-flash-intl",
-        "quantization": "fp8",
+        "provider_model_id": "DeepSeek-V4.1-Flash-US",
+        "quantization": "mxfp4",
         "variant": "standard",
         "is_free": false,
         "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 393216,
+        "max_completion_tokens": 1048576,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
           "temperature",
           "top_p",
-          "max_tokens",
+          "top_k",
+          "min_p",
+          "frequency_penalty",
+          "presence_penalty",
+          "repetition_penalty",
           "stop",
+          "seed",
+          "max_tokens",
+          "logit_bias",
           "response_format",
           "structured_outputs",
           "tools",
@@ -89523,36 +89567,36 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": true,
+          "retainsPrompts": false,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
-          "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
+          "termsOfServiceURL": "https://www.wafer.ai/terms",
+          "privacyPolicyURL": "https://www.wafer.ai/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.0000000501",
-          "completion": "0.0000002004",
-          "input_cache_read": "0.000000001002",
-          "discount": 0.833,
+          "prompt": "0.0000000503",
+          "completion": "0.00000048",
+          "input_cache_read": "0.000000018",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000000501",
+              "price": "0.0000000503",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000002004",
+              "price": "0.00000048",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000001002",
+              "price": "0.000000018",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -89563,31 +89607,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000000501",
+            "price": "0.0000000503",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000002004",
+            "price": "0.00000048",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000001002",
+            "price": "0.000000018",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.0000003",
-          "openai:completion_tokens": "0.0000012",
-          "openai:cached_prompt_tokens": "0.000000006"
+          "openai:prompt_tokens": "0.0000000503",
+          "openai:completion_tokens": "0.00000048",
+          "openai:cached_prompt_tokens": "0.000000018"
         },
-        "pricing_version_id": "4d9065f3-f5aa-4ac2-be92-736830b1e804",
+        "pricing_version_id": "5a774388-26df-48b6-87c3-092504328dc1",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -89607,7 +89651,7 @@
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": false,
+            "literal_required": true,
             "type_function": true
           }
         },
@@ -89615,13 +89659,13 @@
         "supported_image_parameters": null,
         "supported_stt_parameters": null,
         "supported_tts_output_parameters": null,
-        "provider_region": null,
+        "provider_region": "us",
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.833,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-09-28T02:41:45.088Z",
+        "created_at": "2026-10-26T21:23:36.027Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -98101,7 +98145,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-08-28T17:07:57.594Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -98461,7 +98505,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -99824,7 +99868,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-08-28T17:07:57.594Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -100184,7 +100228,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -104157,14 +104201,14 @@
           "tool_choice",
           "logprobs",
           "top_logprobs",
-          "frequency_penalty",
-          "presence_penalty",
-          "repetition_penalty",
           "seed",
-          "stop",
+          "presence_penalty",
           "top_k",
-          "min_p",
-          "logit_bias"
+          "frequency_penalty",
+          "stop",
+          "logit_bias",
+          "repetition_penalty",
+          "min_p"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -105321,8 +105365,8 @@
       "limit_rpm": 0,
       "limit_rpd": 0,
       "endpoint": {
-        "id": "864c5d5b-af7f-4dda-a797-eb7d1e566f2f",
-        "name": "Chutes | qwen/qwen3.8-27b-20260814",
+        "id": "c02dc976-15cf-47bb-9d26-bd5250f94b8d",
+        "name": "Darkbloom | qwen/qwen3.8-27b-20260814",
         "context_length": 262144,
         "model": {
           "slug": "qwen/qwen3.8-27b",
@@ -105414,72 +105458,76 @@
         },
         "model_variant_slug": "qwen/qwen3.8-27b",
         "model_variant_permaslug": "qwen/qwen3.8-27b-20260814",
-        "adapter_name": "ChutesAdapter",
-        "provider_name": "Chutes",
+        "adapter_name": "DarkbloomAdapter",
+        "provider_name": "Darkbloom",
         "provider_info": {
-          "name": "Chutes",
-          "displayName": "Chutes",
-          "slug": "chutes",
-          "baseUrl": "https://llm.chutes.ai/v1",
+          "name": "Darkbloom",
+          "displayName": "Darkbloom",
+          "slug": "darkbloom",
+          "baseUrl": "https://api.darkbloom.dev/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
             "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://chutes.ai/tos",
-            "privacyPolicyURL": "https://chutes.ai/privacy",
+            "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
+            "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html",
             "requiresUserIDs": false
           },
           "headquarters": "US",
+          "datacenters": [],
           "hasChatCompletions": true,
-          "hasCompletions": true,
-          "isAbortable": true,
+          "hasCompletions": false,
+          "isAbortable": false,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "ChutesAdapter",
+          "adapterName": "DarkbloomAdapter",
           "statusPageUrl": null,
-          "byokEnabled": true,
+          "byokEnabled": false,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "favicon",
+            "kind": "registry",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
+            "url": "/images/icons/brands/darkbloom.svg?v=8a29f154",
+            "monoUrl": "/images/icons/brands/darkbloom-mono.svg?v=f3a6036b"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://llm.chutes.ai/v1"
+          "genericBaseUrl": "https://api.darkbloom.dev/v1"
         },
-        "provider_permaslug": "chutes",
-        "provider_display_name": "Chutes",
-        "provider_slug": "chutes/fp8",
+        "provider_permaslug": "darkbloom",
+        "provider_display_name": "Darkbloom",
+        "provider_slug": "darkbloom/fp4",
         "derived_service_tier": null,
-        "provider_model_id": "Qwen/Qwen3.8-27B-TEE",
-        "quantization": "fp8",
+        "provider_model_id": "EigenLabs/Qwen3.8-27B-4bit-mtp",
+        "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
-        "can_abort": true,
+        "can_abort": false,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 65536,
+        "max_completion_tokens": 131072,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
-          "max_tokens",
           "temperature",
           "top_p",
-          "stop",
+          "top_k",
           "frequency_penalty",
           "presence_penalty",
-          "seed",
-          "top_k",
           "repetition_penalty",
+          "stop",
+          "seed",
+          "max_tokens",
           "response_format",
           "structured_outputs",
           "tools",
           "tool_choice",
+          "logprobs",
+          "top_logprobs",
           "strict_tool_schemas"
         ],
         "excluded_parameters": [],
@@ -105491,33 +105539,33 @@
           "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://chutes.ai/tos",
-          "privacyPolicyURL": "https://chutes.ai/privacy"
+          "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
+          "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html"
         },
         "pricing": {
-          "prompt": "0.0000000234",
-          "completion": "0.00000075",
-          "input_cache_read": "0.00000000234",
-          "discount": 0.4,
+          "prompt": "0.000000035",
+          "completion": "0.0000015",
+          "input_cache_read": "0.0000000175",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000000234",
+              "price": "0.000000035",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000075",
+              "price": "0.0000015",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000000234",
+              "price": "0.0000000175",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -105528,31 +105576,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000000234",
+            "price": "0.000000035",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000075",
+            "price": "0.0000015",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000000234",
+            "price": "0.0000000175",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.000000039",
-          "openai:completion_tokens": "0.00000125",
-          "openai:cached_prompt_tokens": "0.0000000039"
+          "openai:prompt_tokens": "0.000000035",
+          "openai:completion_tokens": "0.0000015",
+          "openai:cached_prompt_tokens": "0.0000000175"
         },
-        "pricing_version_id": "feb4c229-4dcc-43a6-8652-df515d820ad9",
+        "pricing_version_id": "aaef9cbc-ffd2-4b0e-b088-7023a8a9b353",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -105566,14 +105614,14 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": true,
+        "has_completions": false,
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
+            "literal_required": false,
+            "type_function": false
           }
         },
         "supported_video_parameters": null,
@@ -105583,10 +105631,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.4,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-08-16T12:01:32.058Z",
+        "created_at": "2026-09-03T22:17:07.864Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -110909,8 +110957,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "7c95abfd-8b25-4b0e-9593-133c65327763",
-        "name": "Relace | deepseek/deepseek-v4-pro-20260813",
+        "id": "a040a5d7-5f1a-416e-bc79-f4b86d692ba5",
+        "name": "Baidu | deepseek/deepseek-v4-pro-20260813",
         "context_length": 1048576,
         "model": {
           "slug": "deepseek/deepseek-v4-pro-0813",
@@ -110993,32 +111041,32 @@
         },
         "model_variant_slug": "deepseek/deepseek-v4-pro-0813",
         "model_variant_permaslug": "deepseek/deepseek-v4-pro-20260813",
-        "adapter_name": "VLLMOpenAIAdapter",
-        "provider_name": "Relace",
+        "adapter_name": "BaiduAdapter",
+        "provider_name": "Baidu",
         "provider_info": {
-          "name": "Relace",
-          "displayName": "Relace",
-          "slug": "relace",
-          "baseUrl": "https://models.relace.ai/v1",
+          "name": "Baidu",
+          "displayName": "Baidu Qianfan",
+          "slug": "baidu",
+          "baseUrl": "https://api.baiduqianfan.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": false,
+            "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-            "privacyPolicyURL": "https://relace.ai/legal/privacy-policy",
+            "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+            "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
             "requiresUserIDs": false
           },
-          "headquarters": "US",
+          "headquarters": "CN",
           "datacenters": [],
           "hasChatCompletions": true,
           "hasCompletions": false,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "VLLMOpenAIAdapter",
-          "statusPageUrl": "https://status.relace.ai/",
+          "adapterName": "BaiduAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
@@ -111026,18 +111074,18 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://relace.ai&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://intl.cloud.baidu.com&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://models.relace.ai/v1"
+          "genericBaseUrl": "https://api.baiduqianfan.ai/v1"
         },
-        "provider_permaslug": "relace",
-        "provider_display_name": "Relace",
-        "provider_slug": "relace/fp4",
+        "provider_permaslug": "baidu",
+        "provider_display_name": "Baidu Qianfan",
+        "provider_slug": "baidu/fp8",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
-        "quantization": "fp4",
+        "provider_model_id": "deepseek-v4-pro-0813-intl",
+        "quantization": "fp8",
         "variant": "standard",
         "is_free": false,
         "can_abort": true,
@@ -111049,17 +111097,12 @@
           "include_reasoning",
           "temperature",
           "top_p",
-          "top_k",
-          "min_p",
-          "stop",
           "max_tokens",
-          "logit_bias",
-          "frequency_penalty",
-          "presence_penalty",
-          "repetition_penalty",
+          "stop",
+          "response_format",
+          "structured_outputs",
           "tools",
-          "tool_choice",
-          "response_format"
+          "tool_choice"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -111067,36 +111110,36 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": false,
+          "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-          "privacyPolicyURL": "https://relace.ai/legal/privacy-policy"
+          "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+          "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
         },
         "pricing": {
-          "prompt": "0.0000001307",
-          "completion": "0.0000044",
-          "input_cache_read": "0.00000013",
-          "discount": 0,
+          "prompt": "0.00000029964",
+          "completion": "0.00000089892",
+          "input_cache_read": "0.000000009534",
+          "discount": 0.773,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000001307",
+              "price": "0.00000029964",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000044",
+              "price": "0.00000089892",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000013",
+              "price": "0.000000009534",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -111107,31 +111150,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000001307",
+            "price": "0.00000029964",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000044",
+            "price": "0.00000089892",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000013",
+            "price": "0.000000009534",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.0000001307",
-          "openai:completion_tokens": "0.0000044",
-          "openai:cached_prompt_tokens": "0.00000013"
+          "openai:prompt_tokens": "0.00000132",
+          "openai:completion_tokens": "0.00000396",
+          "openai:cached_prompt_tokens": "0.000000042"
         },
-        "pricing_version_id": "2a7c6a65-88b1-4ac2-a7ff-a85fff99ddeb",
+        "pricing_version_id": "26719f10-c0cd-4c89-9661-6438c7a42b2e",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -111149,10 +111192,10 @@
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
-            "literal_none": false,
+            "literal_none": true,
             "literal_auto": true,
-            "literal_required": false,
-            "type_function": false
+            "literal_required": true,
+            "type_function": true
           }
         },
         "supported_video_parameters": null,
@@ -111162,10 +111205,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0,
+        "discount_to_user": 0.773,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-09-28T04:01:51.327Z",
+        "created_at": "2026-09-04T11:46:10.473Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -164348,7 +164391,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-04-27T02:11:01.546Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -166156,8 +166199,8 @@
       "limit_rpm": 0,
       "limit_rpd": 0,
       "endpoint": {
-        "id": "48f7c1a9-3b0c-4f31-a55b-4650d37e35f3",
-        "name": "Baidu | deepseek/deepseek-v4-pro-20260423",
+        "id": "2ea81970-3427-4ca6-a707-824832e58904",
+        "name": "Relace | deepseek/deepseek-v4-pro-20260423",
         "context_length": 1048576,
         "model": {
           "slug": "deepseek/deepseek-v4-pro",
@@ -166238,32 +166281,32 @@
         },
         "model_variant_slug": "deepseek/deepseek-v4-pro",
         "model_variant_permaslug": "deepseek/deepseek-v4-pro-20260423",
-        "adapter_name": "BaiduAdapter",
-        "provider_name": "Baidu",
+        "adapter_name": "VLLMOpenAIAdapter",
+        "provider_name": "Relace",
         "provider_info": {
-          "name": "Baidu",
-          "displayName": "Baidu Qianfan",
-          "slug": "baidu",
-          "baseUrl": "https://api.baiduqianfan.ai/v1",
+          "name": "Relace",
+          "displayName": "Relace",
+          "slug": "relace",
+          "baseUrl": "https://models.relace.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": true,
+            "retainsPrompts": false,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
-            "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
+            "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
+            "privacyPolicyURL": "https://relace.ai/legal/privacy-policy",
             "requiresUserIDs": false
           },
-          "headquarters": "CN",
+          "headquarters": "US",
           "datacenters": [],
           "hasChatCompletions": true,
           "hasCompletions": false,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "BaiduAdapter",
-          "statusPageUrl": null,
+          "adapterName": "VLLMOpenAIAdapter",
+          "statusPageUrl": "https://status.relace.ai/",
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
@@ -166271,18 +166314,18 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://intl.cloud.baidu.com&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://relace.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.baiduqianfan.ai/v1"
+          "genericBaseUrl": "https://models.relace.ai/v1"
         },
-        "provider_permaslug": "baidu",
-        "provider_display_name": "Baidu Qianfan",
-        "provider_slug": "baidu/fp8",
+        "provider_permaslug": "relace",
+        "provider_display_name": "Relace",
+        "provider_slug": "relace/fp4",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek-v4-pro",
-        "quantization": "fp8",
+        "provider_model_id": "deepseek-ai/DeepSeek-V4-Pro",
+        "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
         "can_abort": true,
@@ -166294,51 +166337,54 @@
           "include_reasoning",
           "temperature",
           "top_p",
-          "max_tokens",
+          "top_k",
+          "min_p",
           "stop",
-          "response_format",
-          "structured_outputs",
+          "max_tokens",
+          "logit_bias",
+          "frequency_penalty",
+          "presence_penalty",
+          "repetition_penalty",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "response_format"
         ],
-        "excluded_parameters": [
-          "max_completion_tokens"
-        ],
+        "excluded_parameters": [],
         "is_byok": false,
         "moderation_required": false,
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": true,
+          "retainsPrompts": false,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
-          "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
+          "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
+          "privacyPolicyURL": "https://relace.ai/legal/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.00000025012",
-          "completion": "0.00000050024",
-          "input_cache_read": "0.00000002072",
-          "discount": 0.852,
+          "prompt": "0.00000089",
+          "completion": "0.0000015069",
+          "input_cache_read": "0.0000002",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000025012",
+              "price": "0.00000089",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000050024",
+              "price": "0.0000015069",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000002072",
+              "price": "0.0000002",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -166349,31 +166395,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000025012",
+            "price": "0.00000089",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000050024",
+            "price": "0.0000015069",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000002072",
+            "price": "0.0000002",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.00000169",
-          "openai:completion_tokens": "0.00000338",
-          "openai:cached_prompt_tokens": "0.00000014"
+          "openai:prompt_tokens": "0.00000089",
+          "openai:completion_tokens": "0.0000015069",
+          "openai:cached_prompt_tokens": "0.0000002"
         },
-        "pricing_version_id": "a60e16b6-e596-4a60-b617-255d342fd943",
+        "pricing_version_id": "b8aca32d-0f8a-4856-9b0a-9a00fb879f18",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -166391,7 +166437,7 @@
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
-            "literal_none": true,
+            "literal_none": false,
             "literal_auto": true,
             "literal_required": false,
             "type_function": false
@@ -166404,10 +166450,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.852,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-04-29T11:41:27.715Z",
+        "created_at": "2026-09-28T09:10:57.629Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -166487,8 +166533,8 @@
       "limit_rpm": 0,
       "limit_rpd": 0,
       "endpoint": {
-        "id": "fa22fe84-7ea9-49b0-a8eb-4d87ede9de31",
-        "name": "Baidu | deepseek/deepseek-v4-flash-20260423",
+        "id": "bcaeaab6-017d-410f-9fbb-1e48e5667e25",
+        "name": "Cohere | deepseek/deepseek-v4-flash-20260423",
         "context_length": 1048576,
         "model": {
           "slug": "deepseek/deepseek-v4-flash",
@@ -166566,50 +166612,51 @@
         },
         "model_variant_slug": "deepseek/deepseek-v4-flash",
         "model_variant_permaslug": "deepseek/deepseek-v4-flash-20260423",
-        "adapter_name": "BaiduAdapter",
-        "provider_name": "Baidu",
+        "adapter_name": "CohereCompatAdapter",
+        "provider_name": "Cohere",
         "provider_info": {
-          "name": "Baidu",
-          "displayName": "Baidu Qianfan",
-          "slug": "baidu",
-          "baseUrl": "https://api.baiduqianfan.ai/v1",
+          "name": "Cohere",
+          "displayName": "Cohere",
+          "slug": "cohere",
+          "baseUrl": "https://api.cohere.com/compatibility/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
             "retainsPrompts": true,
+            "retentionDays": 30,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
-            "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
+            "termsOfServiceURL": "https://cohere.com/saas-agreement",
+            "privacyPolicyURL": "https://cohere.com/privacy",
             "requiresUserIDs": false
           },
-          "headquarters": "CN",
-          "datacenters": [],
+          "headquarters": "CA",
           "hasChatCompletions": true,
           "hasCompletions": false,
           "isAbortable": true,
-          "moderationRequired": false,
+          "moderationRequired": true,
           "requiredAttestationTypes": [],
-          "adapterName": "BaiduAdapter",
-          "statusPageUrl": null,
+          "adapterName": "CohereCompatAdapter",
+          "statusPageUrl": "https://status.cohere.ai/",
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "favicon",
+            "kind": "registry",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://intl.cloud.baidu.com&size=256"
+            "url": "/images/icons/brands/cohere.svg?v=ec7f8dd4",
+            "monoUrl": "/images/icons/brands/cohere-mono.svg?v=7274ecc8"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.baiduqianfan.ai/v1"
+          "genericBaseUrl": "https://api.cohere.com/v2"
         },
-        "provider_permaslug": "baidu",
-        "provider_display_name": "Baidu Qianfan",
-        "provider_slug": "baidu/fp8",
+        "provider_permaslug": "cohere",
+        "provider_display_name": "Cohere",
+        "provider_slug": "cohere/fp8",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek-v4-flash",
+        "provider_model_id": "deepseek-v4-flash-0423",
         "quantization": "fp8",
         "variant": "standard",
         "is_free": false,
@@ -166620,53 +166667,61 @@
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
+          "max_tokens",
           "temperature",
           "top_p",
-          "max_tokens",
           "stop",
-          "response_format",
+          "frequency_penalty",
+          "presence_penalty",
+          "top_k",
+          "seed",
           "structured_outputs",
+          "response_format",
+          "parallel_tool_calls",
+          "reasoning_effort",
+          "repetition_penalty",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "logprobs",
+          "top_logprobs"
         ],
-        "excluded_parameters": [
-          "max_completion_tokens"
-        ],
+        "excluded_parameters": [],
         "is_byok": false,
-        "moderation_required": false,
+        "moderation_required": true,
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
           "retainsPrompts": true,
+          "retentionDays": 30,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
-          "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
+          "termsOfServiceURL": "https://cohere.com/saas-agreement",
+          "privacyPolicyURL": "https://cohere.com/privacy"
         },
         "pricing": {
-          "prompt": "0.00000002954",
-          "completion": "0.00000005908",
-          "input_cache_read": "0.000000005908",
-          "discount": 0.789,
+          "prompt": "0.00000007",
+          "completion": "0.00000014",
+          "input_cache_read": "0.000000014",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000002954",
+              "price": "0.00000007",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000005908",
+              "price": "0.00000014",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000005908",
+              "price": "0.000000014",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -166677,31 +166732,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000002954",
+            "price": "0.00000007",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000005908",
+            "price": "0.00000014",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000005908",
+            "price": "0.000000014",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.00000014",
-          "openai:completion_tokens": "0.00000028",
-          "openai:cached_prompt_tokens": "0.000000028"
+          "openai:prompt_tokens": "0.00000007",
+          "openai:completion_tokens": "0.00000014",
+          "openai:cached_prompt_tokens": "0.000000014"
         },
-        "pricing_version_id": "705a8343-d43b-4fe1-b4d8-06aa7b2313dd",
+        "pricing_version_id": "384d8b07-9ce5-4606-b5df-927d8ac24c18",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -166721,8 +166776,8 @@
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": false,
-            "type_function": false
+            "literal_required": true,
+            "type_function": true
           }
         },
         "supported_video_parameters": null,
@@ -166732,10 +166787,12 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.789,
-        "allowed_passthrough_parameters": [],
+        "discount_to_user": 0,
+        "allowed_passthrough_parameters": [
+          "strict_tools"
+        ],
         "required_attestation_types": [],
-        "created_at": "2026-05-11T09:35:35.608Z",
+        "created_at": "2026-12-03T01:13:10.617Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -168610,7 +168667,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-04-23T16:01:36.956Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -170134,7 +170191,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-04-21T03:31:10.743Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -172746,8 +172803,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "44b42eb7-1926-4e06-99ce-29b6f710b86f",
-        "name": "Baidu | z-ai/glm-5.1-20260406",
+        "id": "38f2e994-462f-4d3c-8de9-9c4fe7984a5a",
+        "name": "Chutes | z-ai/glm-5.1-20260406",
         "context_length": 202752,
         "model": {
           "slug": "z-ai/glm-5.1",
@@ -172820,31 +172877,30 @@
         },
         "model_variant_slug": "z-ai/glm-5.1",
         "model_variant_permaslug": "z-ai/glm-5.1-20260406",
-        "adapter_name": "BaiduAdapter",
-        "provider_name": "Baidu",
+        "adapter_name": "ChutesAdapter",
+        "provider_name": "Chutes",
         "provider_info": {
-          "name": "Baidu",
-          "displayName": "Baidu Qianfan",
-          "slug": "baidu",
-          "baseUrl": "https://api.baiduqianfan.ai/v1",
+          "name": "Chutes",
+          "displayName": "Chutes",
+          "slug": "chutes",
+          "baseUrl": "https://llm.chutes.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
             "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
-            "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
+            "termsOfServiceURL": "https://chutes.ai/tos",
+            "privacyPolicyURL": "https://chutes.ai/privacy",
             "requiresUserIDs": false
           },
-          "headquarters": "CN",
-          "datacenters": [],
+          "headquarters": "US",
           "hasChatCompletions": true,
-          "hasCompletions": false,
+          "hasCompletions": true,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "BaiduAdapter",
+          "adapterName": "ChutesAdapter",
           "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
@@ -172853,38 +172909,40 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://intl.cloud.baidu.com&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.baiduqianfan.ai/v1"
+          "genericBaseUrl": "https://llm.chutes.ai/v1"
         },
-        "provider_permaslug": "baidu",
-        "provider_display_name": "Baidu Qianfan",
-        "provider_slug": "baidu/fp8",
+        "provider_permaslug": "chutes",
+        "provider_display_name": "Chutes",
+        "provider_slug": "chutes/fp8",
         "derived_service_tier": null,
-        "provider_model_id": "glm-5.1",
+        "provider_model_id": "zai-org/GLM-5.1-TEE",
         "quantization": "fp8",
         "variant": "standard",
         "is_free": false,
         "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 131072,
+        "max_completion_tokens": 65535,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
+          "max_tokens",
           "temperature",
           "top_p",
-          "max_tokens",
+          "stop",
           "frequency_penalty",
           "presence_penalty",
+          "seed",
+          "top_k",
           "repetition_penalty",
-          "stop",
-          "response_format",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "response_format"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -172895,33 +172953,33 @@
           "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
-          "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
+          "termsOfServiceURL": "https://chutes.ai/tos",
+          "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.0000008988",
-          "completion": "0.0000028248",
-          "input_cache_read": "0.00000016692",
-          "discount": 0.358,
+          "prompt": "0.00000085",
+          "completion": "0.00000275",
+          "input_cache_read": "0.000000085",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000008988",
+              "price": "0.00000085",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000028248",
+              "price": "0.00000275",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000016692",
+              "price": "0.000000085",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -172932,31 +172990,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000008988",
+            "price": "0.00000085",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000028248",
+            "price": "0.00000275",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000016692",
+            "price": "0.000000085",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.0000014",
-          "openai:completion_tokens": "0.0000044",
-          "openai:cached_prompt_tokens": "0.00000026"
+          "openai:prompt_tokens": "0.00000085",
+          "openai:completion_tokens": "0.00000275",
+          "openai:cached_prompt_tokens": "0.000000085"
         },
-        "pricing_version_id": "d03336e2-a101-42c5-823e-f15e37b2d0d7",
+        "pricing_version_id": "5f128a51-b086-4123-975a-eb5eeac0ee6e",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -172970,14 +173028,14 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
             "literal_required": false,
-            "type_function": false
+            "type_function": true
           }
         },
         "supported_video_parameters": null,
@@ -172987,11 +173045,11 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.358,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-05-14T14:06:29.585Z",
-        "status": 0
+        "created_at": "2026-04-07T23:26:07.196Z",
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -174179,8 +174237,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "0e9b72a2-e1eb-45bd-adc5-81f0f31e185f",
-        "name": "Darkbloom | google/gemma-4-26b-a4b-it-20260403",
+        "id": "e8770fd7-efc7-4854-828b-19d94bfb45d9",
+        "name": "Chutes | google/gemma-4-26b-a4b-it-20260403",
         "context_length": 262144,
         "model": {
           "slug": "google/gemma-4-26b-a4b-it",
@@ -174254,74 +174312,70 @@
         },
         "model_variant_slug": "google/gemma-4-26b-a4b-it",
         "model_variant_permaslug": "google/gemma-4-26b-a4b-it-20260403",
-        "adapter_name": "DarkbloomAdapter",
-        "provider_name": "Darkbloom",
+        "adapter_name": "ChutesAdapter",
+        "provider_name": "Chutes",
         "provider_info": {
-          "name": "Darkbloom",
-          "displayName": "Darkbloom",
-          "slug": "darkbloom",
-          "baseUrl": "https://api.darkbloom.dev/v1",
+          "name": "Chutes",
+          "displayName": "Chutes",
+          "slug": "chutes",
+          "baseUrl": "https://llm.chutes.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
             "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
-            "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html",
+            "termsOfServiceURL": "https://chutes.ai/tos",
+            "privacyPolicyURL": "https://chutes.ai/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
-          "datacenters": [],
           "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
+          "hasCompletions": true,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "DarkbloomAdapter",
+          "adapterName": "ChutesAdapter",
           "statusPageUrl": null,
-          "byokEnabled": false,
+          "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
+            "kind": "favicon",
             "treatment": "color",
-            "url": "/images/icons/brands/darkbloom.svg?v=8a29f154",
-            "monoUrl": "/images/icons/brands/darkbloom-mono.svg?v=f3a6036b"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.darkbloom.dev/v1"
+          "genericBaseUrl": "https://llm.chutes.ai/v1"
         },
-        "provider_permaslug": "darkbloom",
-        "provider_display_name": "Darkbloom",
-        "provider_slug": "darkbloom/int4",
+        "provider_permaslug": "chutes",
+        "provider_display_name": "Chutes",
+        "provider_slug": "chutes/fp4",
         "derived_service_tier": null,
-        "provider_model_id": "gemma-4-26b-a4b-it",
-        "quantization": "int4",
+        "provider_model_id": "google/gemma-4-26B-A4B-it-TEE",
+        "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 235929,
+        "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
+          "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
+          "stop",
           "frequency_penalty",
           "presence_penalty",
-          "repetition_penalty",
-          "stop",
           "seed",
-          "max_tokens",
+          "top_k",
+          "repetition_penalty",
           "response_format",
           "structured_outputs",
-          "logprobs",
-          "top_logprobs",
           "tools",
           "tool_choice"
         ],
@@ -174334,33 +174388,33 @@
           "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
-          "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html"
+          "termsOfServiceURL": "https://chutes.ai/tos",
+          "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.00000004704",
-          "completion": "0.00000016954",
-          "input_cache_read": "0.0000000125",
+          "prompt": "0.00000004",
+          "completion": "0.00000015",
+          "input_cache_read": "0.000000004",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000004704",
+              "price": "0.00000004",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000016954",
+              "price": "0.00000015",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.0000000125",
+              "price": "0.000000004",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -174371,31 +174425,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000004704",
+            "price": "0.00000004",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000016954",
+            "price": "0.00000015",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.0000000125",
+            "price": "0.000000004",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.00000004704",
-          "openai:completion_tokens": "0.00000016954",
-          "openai:cached_prompt_tokens": "0.0000000125"
+          "openai:prompt_tokens": "0.00000004",
+          "openai:completion_tokens": "0.00000015",
+          "openai:cached_prompt_tokens": "0.000000004"
         },
-        "pricing_version_id": "8aa46971-061e-4b41-a1e5-22a93f4ef838",
+        "pricing_version_id": "6412adad-bbbd-4a21-a39e-75da04c22cd7",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -174409,10 +174463,11 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
-          "supports_video_urls": true,
+          "supports_base64_video_input": false,
+          "supports_video_urls": false,
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
@@ -174430,7 +174485,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-08-17T02:17:07.792Z",
+        "created_at": "2026-12-06T15:12:54.684Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -174986,29 +175041,29 @@
           "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.000000072",
-          "completion": "0.000000222",
-          "input_cache_read": "0.0000000072",
-          "discount": 0.4,
+          "prompt": "0.000000096",
+          "completion": "0.000000296",
+          "input_cache_read": "0.0000000096",
+          "discount": 0.2,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000072",
+              "price": "0.000000096",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000222",
+              "price": "0.000000296",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.0000000072",
+              "price": "0.0000000096",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -175019,21 +175074,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000072",
+            "price": "0.000000096",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000222",
+            "price": "0.000000296",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.0000000072",
+            "price": "0.0000000096",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -175074,11 +175129,11 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.4,
+        "discount_to_user": 0.2,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-04-24T15:55:49.153Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -185713,8 +185768,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "f3f88554-0c22-4d57-973b-0dec948808e8",
-        "name": "Alibaba | qwen/qwen3.5-27b-20260224",
+        "id": "e9e414e6-3614-45df-8dfd-fbda5630b19b",
+        "name": "Chutes | qwen/qwen3.5-27b-20260224",
         "context_length": 262144,
         "model": {
           "slug": "qwen/qwen3.5-27b",
@@ -185789,35 +185844,31 @@
         },
         "model_variant_slug": "qwen/qwen3.5-27b",
         "model_variant_permaslug": "qwen/qwen3.5-27b-20260224",
-        "adapter_name": "AlibabaAdapter",
-        "provider_name": "Alibaba",
+        "adapter_name": "ChutesAdapter",
+        "provider_name": "Chutes",
         "provider_info": {
-          "name": "Alibaba",
-          "displayName": "Alibaba Cloud Int.",
-          "slug": "alibaba",
-          "baseUrl": "https://llm-6nbyml54yaaqvdb9.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+          "name": "Chutes",
+          "displayName": "Chutes",
+          "slug": "chutes",
+          "baseUrl": "https://llm.chutes.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
             "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
-            "termsOfServiceURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
-            "privacyPolicyURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+            "termsOfServiceURL": "https://chutes.ai/tos",
+            "privacyPolicyURL": "https://chutes.ai/privacy",
             "requiresUserIDs": false
           },
-          "headquarters": "SG",
-          "datacenters": [
-            "SG",
-            "CN"
-          ],
+          "headquarters": "US",
           "hasChatCompletions": true,
           "hasCompletions": true,
-          "isAbortable": false,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "AlibabaAdapter",
-          "statusPageUrl": "https://status.alibabacloud.com/",
+          "adapterName": "ChutesAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
@@ -185825,23 +185876,23 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.alibabacloud.com&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
           },
           "sendClientIp": false,
-          "pricingStrategy": "alibaba",
-          "genericBaseUrl": "https://llm-6nbyml54yaaqvdb9.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+          "pricingStrategy": "openai_chat_completions",
+          "genericBaseUrl": "https://llm.chutes.ai/v1"
         },
-        "provider_permaslug": "alibaba",
-        "provider_display_name": "Alibaba Cloud Int.",
-        "provider_slug": "alibaba",
+        "provider_permaslug": "chutes",
+        "provider_display_name": "Chutes",
+        "provider_slug": "chutes/fp8",
         "derived_service_tier": null,
-        "provider_model_id": "qwen3.5-27b",
-        "quantization": "unknown",
+        "provider_model_id": "Qwen/Qwen3.5-27B-TEE",
+        "quantization": "fp8",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": 258048,
-        "max_completion_tokens": 65536,
+        "can_abort": true,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 262144,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
@@ -185849,17 +185900,16 @@
           "max_tokens",
           "temperature",
           "top_p",
-          "seed",
-          "presence_penalty",
-          "response_format",
-          "tools",
-          "tool_choice",
-          "structured_outputs",
-          "top_logprobs",
-          "logprobs",
-          "top_k",
+          "stop",
           "frequency_penalty",
-          "stop"
+          "presence_penalty",
+          "seed",
+          "top_k",
+          "repetition_penalty",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -185870,51 +185920,68 @@
           "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
-          "termsOfServiceURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
-          "privacyPolicyURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy"
+          "termsOfServiceURL": "https://chutes.ai/tos",
+          "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.000000195",
-          "completion": "0.00000156",
+          "prompt": "0.00000018",
+          "completion": "0.0000015",
+          "input_cache_read": "0.000000018",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000195",
+              "price": "0.00000018",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000156",
+              "price": "0.0000015",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000018",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
           ]
         },
+        "server_tool_costs_discount_exempt": true,
         "display_pricing": [
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000195",
+            "price": "0.00000018",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000156",
+            "price": "0.0000015",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000018",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "alibaba:prompt_tokens": "0.000000195",
-          "alibaba:completion_tokens": "0.00000156"
+          "openai:prompt_tokens": "0.00000018",
+          "openai:completion_tokens": "0.0000015",
+          "openai:cached_prompt_tokens": "0.000000018"
         },
-        "pricing_version_id": "62f07a71-6b4e-4f11-81a2-c6805b6ebfa9",
+        "pricing_version_id": "2158b890-f44d-4402-be28-8db68d11f3ac",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -185936,8 +186003,8 @@
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": false,
-            "type_function": false
+            "literal_required": true,
+            "type_function": true
           }
         },
         "supported_video_parameters": null,
@@ -185950,8 +186017,8 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-02-25T16:10:09.814Z",
-        "status": 0
+        "created_at": "2026-11-09T14:26:40.385Z",
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -190264,7 +190331,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-02-16T06:42:50.609Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -194711,7 +194778,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-01-14T22:26:03.413Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -236668,7 +236735,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-15T00:02:15.497Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -244255,7 +244322,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2024-11-07T21:18:58.219Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
