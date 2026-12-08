@@ -1,4 +1,27 @@
 {
   "_comment": "Ręczne dorzucenie providerów do istniejących modeli. Używaj gdy provider nie ma publicznego API (Fireworks) lub gdy LiteLLM/OR jeszcze nie ma danego modelu.",
-  "patches": []
+  "patches": [
+    {
+      "model_id": "bytedance-seedance-2-5",
+      "provider_id": "gikyapi",
+      "pricing": {
+        "per_second": 0.4878,
+        "notes": "USD per second at 720p for text-to-video and image-to-video. 480p: $0.2439/s. 1080p: $1.2195/s. Source: https://gikyapi.com/api/catalog."
+      },
+      "url": "https://gikyapi.com/models/seedance-2-5/",
+      "affiliate_url": null,
+      "available": true
+    },
+    {
+      "model_id": "alibaba-wan-3-0",
+      "provider_id": "gikyapi",
+      "pricing": {
+        "per_second": 0.12,
+        "notes": "USD per second at 720p for text-to-video and image-to-video. 480p: $0.0600/s. 1080p: $0.2400/s. Source: https://gikyapi.com/api/catalog."
+      },
+      "url": "https://gikyapi.com/models/wan-3-0/",
+      "affiliate_url": null,
+      "available": true
+    }
+  ]
 }
