@@ -1,4 +1,29 @@
 {
   "_comment": "Ręczne dorzucenie providerów do istniejących modeli. Używaj gdy provider nie ma publicznego API (Fireworks) lub gdy LiteLLM/OR jeszcze nie ma danego modelu.",
-  "patches": []
+  "patches": [
+    {
+      "model_id": "claude-haiku-4-5",
+      "provider_id": "kunavo",
+      "pricing": {
+        "input_per_1m": 0.7,
+        "output_per_1m": 3.5
+      },
+      "url": "https://kunavo.com/models/claude-haiku-4-5",
+      "affiliate_url": null,
+      "available": true,
+      "notes": "Uncached input. Cache reads $0.07 and writes $0.875 per 1M tokens. Checked 2026-12-15."
+    },
+    {
+      "model_id": "claude-sonnet-4-6",
+      "provider_id": "kunavo",
+      "pricing": {
+        "input_per_1m": 2.1,
+        "output_per_1m": 10.5
+      },
+      "url": "https://kunavo.com/models/claude-sonnet-4-6",
+      "affiliate_url": null,
+      "available": true,
+      "notes": "Uncached input. Cache reads $0.21 and writes $2.625 per 1M tokens. Checked 2026-12-15."
+    }
+  ]
 }
