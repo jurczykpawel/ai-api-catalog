@@ -1,4 +1,265 @@
 {
   "_comment": "Ręczne dorzucenie providerów do istniejących modeli. Używaj gdy provider nie ma publicznego API (Fireworks) lub gdy LiteLLM/OR jeszcze nie ma danego modelu.",
-  "patches": []
+  "patches": [
+    {
+      "model_id": "bytedance-seedance-2-5",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.20432433,
+        "notes": "720p. 480p $0.0950/s, 1080p $0.5057/s, 4K $0.8144/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "bytedance-seedance-2-5-flash",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.13427028,
+        "notes": "720p. 480p $0.0624/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "seedance-2",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.13427028,
+        "notes": "720p. 480p $0.0624/s, 1080p $0.3349/s, 4K $0.6830/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "bytedance-seedance-2-0-fast",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.1,
+        "notes": "720p. 480p $0.0465/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "bytedance-seedance-2-0-mini",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.0406,
+        "notes": "720p. 480p $0.0188/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "alibaba-wan-3-0",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.05,
+        "notes": "720p. 480p $0.025/s, 1080p $0.10/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "alibaba-wan-3-0-prime",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.084,
+        "notes": "720p. 480p $0.0408/s, 1080p $0.168/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "alibaba-happywan",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.09,
+        "notes": "720p. 480p $0.045/s, 1080p $0.18/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "alibaba-happywan-prime",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.133,
+        "notes": "720p. 480p $0.0646/s, 1080p $0.266/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "minimax-h3",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.0389,
+        "notes": "768p. 2K $0.0639/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "kling-v4",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.1413,
+        "notes": "720p. 1080p $0.2115/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "kling-v4-5-preview",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.2452381,
+        "notes": "1080p. 480p $0.0655/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "kling-v3",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.01430001,
+        "notes": "Kling v3.0 standard, 720p. Pro 1080p $0.01787502/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "veo-3-1",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.01072501,
+        "notes": "720p."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "google-gemini-omni-flash",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.00893751,
+        "notes": "Gemini Omni 1.2 Flash, 720p."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "pixverse-v7",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_second": 0.08452381,
+        "notes": "720p. 480p $0.0429/s, 1080p $0.1690/s."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "nano-banana-2",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.02145002,
+        "notes": "Nano Banana 2."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "google-gemini-nano-banana-3",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.02145002,
+        "notes": "Nano Banana 3."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "gpt-image-2-6-flare",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.02681253,
+        "notes": "GPT Image 2.6."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "gpt-image-2-5-flare",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.00715001,
+        "notes": "GPT Image 2.5."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "openai-gpt-image-2",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.00715001,
+        "notes": "GPT Image 2."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "bytedance-seed-seedream-5-5",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.01859002,
+        "notes": "Seedream 5.5."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "bytedance-seed-seedream-5-0-pro",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.0345,
+        "notes": "Seedream 5.0 Pro."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "bytedance-seed-seedream-5-0-flash",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.0159,
+        "notes": "Seedream 5.0 Flash."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "minimax-minimax-h3-image",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.01167321,
+        "notes": "MiniMax H3 Image."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    },
+    {
+      "model_id": "xai-grok-imagine-image",
+      "provider_id": "i2v-ai",
+      "pricing": {
+        "per_image": 0.04468755,
+        "notes": "Grok Imagine."
+      },
+      "url": "https://i2v.ai/pricing",
+      "available": true
+    }
+  ]
 }
