@@ -767,8 +767,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "49674d83-3690-4877-a4b5-83f62a0bf498",
-        "name": "Inworld | meta/muse-glimmer-1.5-20261218",
+        "id": "6e67b6fd-b3d0-4458-8ec0-cafec5ad7bed",
+        "name": "DeepInfra | meta/muse-glimmer-1.5-20261218",
         "context_length": 1048576,
         "model": {
           "slug": "meta/muse-glimmer-1.5",
@@ -854,13 +854,13 @@
         },
         "model_variant_slug": "meta/muse-glimmer-1.5",
         "model_variant_permaslug": "meta/muse-glimmer-1.5-20261218",
-        "adapter_name": "OpenAIAdapter",
-        "provider_name": "Inworld",
+        "adapter_name": "DeepInfraAdapter",
+        "provider_name": "DeepInfra",
         "provider_info": {
-          "name": "Inworld",
-          "displayName": "Inworld",
-          "slug": "inworld",
-          "baseUrl": "https://api.inworld.ai/v1",
+          "name": "DeepInfra",
+          "displayName": "DeepInfra",
+          "slug": "deepinfra",
+          "baseUrl": "https://us.api.deepinfra.com/v1/openai",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -869,59 +869,62 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://inworld.ai/terms",
-            "privacyPolicyURL": "https://inworld.ai/privacy",
+            "termsOfServiceURL": "https://deepinfra.com/terms",
+            "privacyPolicyURL": "https://deepinfra.com/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
-          "datacenters": [
-            "US"
-          ],
           "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
+          "hasCompletions": true,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "OpenAIAdapter",
-          "statusPageUrl": null,
+          "adapterName": "DeepInfraAdapter",
+          "statusPageUrl": "https://status.deepinfra.com/",
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "favicon",
+            "kind": "registry",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://inworld.ai&size=256"
+            "url": "/images/icons/brands/deepinfra.svg?v=5760bc8d",
+            "monoUrl": "/images/icons/brands/deepinfra-mono.svg?v=d9f5adbb"
           },
           "sendClientIp": false,
-          "pricingStrategy": "openai_extended",
-          "genericBaseUrl": "https://api.inworld.ai/v1"
+          "pricingStrategy": "openai_chat_completions",
+          "genericBaseUrl": "https://api.deepinfra.com/v1/openai"
         },
-        "provider_permaslug": "inworld",
-        "provider_display_name": "Inworld",
-        "provider_slug": "inworld",
+        "provider_permaslug": "deepinfra",
+        "provider_display_name": "DeepInfra",
+        "provider_slug": "deepinfra/fp4",
         "derived_service_tier": null,
-        "provider_model_id": "inworld/models/muse-glimmer-1.5",
-        "quantization": "unknown",
+        "provider_model_id": "meta-models/Muse-Glimmer-1.5-30B",
+        "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
         "max_completion_tokens": null,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
-          "frequency_penalty",
           "max_tokens",
-          "presence_penalty",
-          "reasoning_effort",
-          "seed",
           "temperature",
-          "top_k",
           "top_p",
+          "stop",
+          "frequency_penalty",
+          "presence_penalty",
+          "repetition_penalty",
+          "top_k",
+          "seed",
+          "min_p",
+          "logit_bias",
           "response_format",
-          "structured_outputs"
+          "structured_outputs",
+          "tools",
+          "tool_choice"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -933,8 +936,8 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://inworld.ai/terms",
-          "privacyPolicyURL": "https://inworld.ai/privacy"
+          "termsOfServiceURL": "https://deepinfra.com/terms",
+          "privacyPolicyURL": "https://deepinfra.com/privacy"
         },
         "pricing": {
           "prompt": "0.0000003",
@@ -994,7 +997,7 @@
           "openai:completion_tokens": "0.0000012",
           "openai:cached_prompt_tokens": "0.00000004"
         },
-        "pricing_version_id": "678018f2-acb0-4406-a51b-e4465901c7b9",
+        "pricing_version_id": "82af52f5-6f2b-449b-8f27-eb783004bf26",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -1003,21 +1006,21 @@
         "is_deranked": false,
         "is_disabled": false,
         "is_hipaa_eligible": false,
-        "supports_tool_parameters": false,
+        "supports_tool_parameters": true,
         "supports_reasoning": true,
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
-          "supports_base64_video_input": false,
-          "supports_video_urls": false,
+          "supports_base64_image_input": true,
+          "supports_image_urls": true,
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
+            "literal_required": false,
+            "type_function": false
           }
         },
         "supported_video_parameters": null,
@@ -1025,13 +1028,13 @@
         "supported_stt_parameters": null,
         "supported_tts_output_parameters": null,
         "supported_parameter_descriptors": null,
-        "provider_region": null,
+        "provider_region": "us",
         "declared_region": null,
         "deprecation_date": null,
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-19T07:52:59.140Z",
+        "created_at": "2026-12-19T13:15:41.374Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -5018,7 +5021,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-16T21:14:35.574Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -9214,8 +9217,8 @@
         },
         "pricing": {
           "prompt": "0.000000034",
-          "completion": "0.00000075",
-          "input_cache_read": "0.000000018",
+          "completion": "0.0000006",
+          "input_cache_read": "0.0000000165",
           "discount": 0,
           "display_pricing": [
             {
@@ -9228,14 +9231,14 @@
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000075",
+              "price": "0.0000006",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000018",
+              "price": "0.0000000165",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -9253,24 +9256,24 @@
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000075",
+            "price": "0.0000006",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000018",
+            "price": "0.0000000165",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
           "openai:prompt_tokens": "0.000000034",
-          "openai:completion_tokens": "0.00000075",
-          "openai:cached_prompt_tokens": "0.000000018"
+          "openai:completion_tokens": "0.0000006",
+          "openai:cached_prompt_tokens": "0.0000000165"
         },
-        "pricing_version_id": "83d71c81-9b33-4e7c-9851-90e4b7062305",
+        "pricing_version_id": "e8a4ce14-4409-4fdf-af4c-3949a306ab21",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -10003,7 +10006,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-18T19:41:28.689Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -25379,7 +25382,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-26T17:15:22.147Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -45102,279 +45105,6 @@
       "variant_deprecation_date": null
     },
     {
-      "slug": "nace-ai/drex-max-finance",
-      "hf_slug": null,
-      "updated_at": "2026-11-10T01:58:22.736Z",
-      "created_at": "2026-11-10T01:57:00.757Z",
-      "hf_updated_at": null,
-      "name": "Nace.AI: Drex Max Finance",
-      "short_name": "Drex Max Finance",
-      "author": "nace-ai",
-      "author_display_name": "Nace.AI",
-      "author_icon_uri": "https://nace.ai/",
-      "description": "Drex Max Finance is a finance-tuned version of Nace.AI's Drex Max, a 27B multimodal decision model. Given a state as text, JSON, or images such as invoices, receipts, and statements, plus typed questions (yes/no, multiple choice, or ordinal score), it returns a calibrated probability for every option in a single forward pass, without generating text.\n\nIt is built for banking, accounting, payments, insurance, credit, compliance, filings, and markets workloads, and supports contexts up to 262K tokens.",
-      "model_version_group_id": null,
-      "context_length": 262144,
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "decisions"
-      ],
-      "has_text_output": false,
-      "group": "Other",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "nace-ai/drex-max-finance-20261110",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": "decisions",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "fafc690e-4b98-4804-9f33-1a7f9d2ad68f",
-        "name": "DeepInfra | nace-ai/drex-max-finance-20261110",
-        "context_length": 262144,
-        "model": {
-          "slug": "nace-ai/drex-max-finance",
-          "hf_slug": null,
-          "updated_at": "2026-11-10T01:58:22.73657+00:00",
-          "created_at": "2026-11-10T01:57:00.757256+00:00",
-          "hf_updated_at": null,
-          "name": "Nace.AI: Drex Max Finance",
-          "short_name": "Drex Max Finance",
-          "author": "nace-ai",
-          "author_display_name": "Nace.AI",
-          "author_icon_uri": "https://nace.ai/",
-          "description": "Drex Max Finance is a finance-tuned version of Nace.AI's Drex Max, a 27B multimodal decision model. Given a state as text, JSON, or images such as invoices, receipts, and statements, plus typed questions (yes/no, multiple choice, or ordinal score), it returns a calibrated probability for every option in a single forward pass, without generating text.\n\nIt is built for banking, accounting, payments, insurance, credit, compliance, filings, and markets workloads, and supports contexts up to 262K tokens.",
-          "model_version_group_id": null,
-          "context_length": 262144,
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "output_modalities": [
-            "decisions"
-          ],
-          "has_text_output": false,
-          "group": "Other",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "nace-ai/drex-max-finance-20261110",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": "decisions",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "nace-ai/drex-max-finance",
-        "model_variant_permaslug": "nace-ai/drex-max-finance-20261110",
-        "adapter_name": "DeepInfraSystemOneDecisionsAdapter",
-        "provider_name": "DeepInfra",
-        "provider_info": {
-          "name": "DeepInfra",
-          "displayName": "DeepInfra",
-          "slug": "deepinfra",
-          "baseUrl": "https://us.api.deepinfra.com/v1/openai",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://deepinfra.com/terms",
-            "privacyPolicyURL": "https://deepinfra.com/privacy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": true,
-          "isAbortable": true,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "DeepInfraSystemOneDecisionsAdapter",
-          "statusPageUrl": "https://status.deepinfra.com/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/deepinfra.svg?v=5760bc8d",
-            "monoUrl": "/images/icons/brands/deepinfra-mono.svg?v=d9f5adbb"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "openai_extended",
-          "genericBaseUrl": "https://api.deepinfra.com/v1/openai"
-        },
-        "provider_permaslug": "deepinfra",
-        "provider_display_name": "DeepInfra",
-        "provider_slug": "deepinfra/us",
-        "derived_service_tier": null,
-        "provider_model_id": "nace-ai/drex-max-finance",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": null,
-        "max_tokens_per_image": null,
-        "supported_parameters": [],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://deepinfra.com/terms",
-          "privacyPolicyURL": "https://deepinfra.com/privacy"
-        },
-        "pricing": {
-          "prompt": "0.00000006",
-          "completion": "0",
-          "input_cache_read": "0.00000006",
-          "discount": 0.5,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.00000006",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.00000006",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.00000006",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.00000006",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "openai:prompt_tokens": "0.00000012",
-          "openai:completion_tokens": "0",
-          "openai:cached_prompt_tokens": "0.00000012"
-        },
-        "pricing_version_id": "983584f9-be30-4fb1-8975-be8880080c26",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": false,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": true,
-        "has_chat_completions": true,
-        "features": {
-          "supports_base64_image_input": true,
-          "supports_image_urls": false,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": "us",
-        "declared_region": null,
-        "deprecation_date": "2026-12-19T13:00:00.000Z",
-        "discount_to_user": 0.5,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-11-10T01:57:08.030Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": "2026-12-19T13:00:00.000Z"
-    },
-    {
       "slug": "thinkingmachines/inkling-2-small",
       "hf_slug": "thinkingmachines/Inkling-2-Small",
       "updated_at": "2026-11-12T20:59:42.707Z",
@@ -51357,7 +51087,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-09T20:46:58.914Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -62354,279 +62084,6 @@
       "variant_deprecation_date": null
     },
     {
-      "slug": "nace-ai/drex-max",
-      "hf_slug": null,
-      "updated_at": "2026-10-27T14:05:34.547Z",
-      "created_at": "2026-10-21T18:30:12.878Z",
-      "hf_updated_at": null,
-      "name": "Nace.AI: Drex Max",
-      "short_name": "Drex Max",
-      "author": "nace-ai",
-      "author_display_name": "Nace.AI",
-      "author_icon_uri": "https://nace.ai/",
-      "description": "Drex Max is the largest decision model from Nace.AI, the successor to [Drex v2.0](https://openrouter.ai/nace-ai/drex-v2.0). Given a state (text, JSON, or up to four images) and typed questions (yes/no, multiple choice, or ordinal score), it returns a calibrated probability for every option in a single forward pass, with no text generation. It is TypeSafe System One compatible and suits routing, classification, and policy checks that need a scored answer instead of prose.",
-      "model_version_group_id": null,
-      "context_length": 262144,
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "decisions"
-      ],
-      "has_text_output": false,
-      "group": "Other",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "nace-ai/drex-max-20261016",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": "decisions",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "49a746ab-1433-49ac-864b-bbdcfa962a61",
-        "name": "DeepInfra | nace-ai/drex-max-20261016",
-        "context_length": 262144,
-        "model": {
-          "slug": "nace-ai/drex-max",
-          "hf_slug": null,
-          "updated_at": "2026-10-27T14:05:34.5477+00:00",
-          "created_at": "2026-10-21T18:30:12.878+00:00",
-          "hf_updated_at": null,
-          "name": "Nace.AI: Drex Max",
-          "short_name": "Drex Max",
-          "author": "nace-ai",
-          "author_display_name": "Nace.AI",
-          "author_icon_uri": "https://nace.ai/",
-          "description": "Drex Max is the largest decision model from Nace.AI, the successor to [Drex v2.0](https://openrouter.ai/nace-ai/drex-v2.0). Given a state (text, JSON, or up to four images) and typed questions (yes/no, multiple choice, or ordinal score), it returns a calibrated probability for every option in a single forward pass, with no text generation. It is TypeSafe System One compatible and suits routing, classification, and policy checks that need a scored answer instead of prose.",
-          "model_version_group_id": null,
-          "context_length": 262144,
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "output_modalities": [
-            "decisions"
-          ],
-          "has_text_output": false,
-          "group": "Other",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "nace-ai/drex-max-20261016",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": "decisions",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "nace-ai/drex-max",
-        "model_variant_permaslug": "nace-ai/drex-max-20261016",
-        "adapter_name": "DeepInfraSystemOneDecisionsAdapter",
-        "provider_name": "DeepInfra",
-        "provider_info": {
-          "name": "DeepInfra",
-          "displayName": "DeepInfra",
-          "slug": "deepinfra",
-          "baseUrl": "https://us.api.deepinfra.com/v1/openai",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://deepinfra.com/terms",
-            "privacyPolicyURL": "https://deepinfra.com/privacy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": true,
-          "isAbortable": true,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "DeepInfraSystemOneDecisionsAdapter",
-          "statusPageUrl": "https://status.deepinfra.com/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/deepinfra.svg?v=5760bc8d",
-            "monoUrl": "/images/icons/brands/deepinfra-mono.svg?v=d9f5adbb"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "openai_extended",
-          "genericBaseUrl": "https://api.deepinfra.com/v1/openai"
-        },
-        "provider_permaslug": "deepinfra",
-        "provider_display_name": "DeepInfra",
-        "provider_slug": "deepinfra/us",
-        "derived_service_tier": null,
-        "provider_model_id": "nace-ai/drex-max",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": null,
-        "max_tokens_per_image": null,
-        "supported_parameters": [],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://deepinfra.com/terms",
-          "privacyPolicyURL": "https://deepinfra.com/privacy"
-        },
-        "pricing": {
-          "prompt": "0.00000006",
-          "completion": "0",
-          "input_cache_read": "0.00000006",
-          "discount": 0.5,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.00000006",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.00000006",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.00000006",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.00000006",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "pricing_json": {
-          "openai:prompt_tokens": "0.00000012",
-          "openai:completion_tokens": "0",
-          "openai:cached_prompt_tokens": "0.00000012"
-        },
-        "pricing_version_id": "670a4f5b-bd19-40c4-a127-3070bf32d88c",
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": false,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": true,
-        "has_chat_completions": true,
-        "features": {
-          "supports_base64_image_input": true,
-          "supports_image_urls": false,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": "us",
-        "declared_region": null,
-        "deprecation_date": "2026-12-19T13:00:00.000Z",
-        "discount_to_user": 0.5,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-10-16T22:57:49.883Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": "2026-12-19T13:00:00.000Z"
-    },
-    {
       "slug": "nvidia/nemotron-3.5-embed-1b",
       "hf_slug": null,
       "updated_at": "2026-10-21T14:07:50.280Z",
@@ -62877,7 +62334,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-20T22:33:25.779Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -63388,7 +62845,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-20T22:33:30.934Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -69593,7 +69050,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-15T21:35:21.948Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -82028,7 +81485,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-12T19:23:44.571Z",
-        "status": -2
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -83719,8 +83176,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "6da9722d-37e9-43a4-95b5-6ed210b035f8",
-        "name": "DeepInfra | cloudflare/clef-flash",
+        "id": "e7356f64-329e-436d-8ddc-a16eaf8e6253",
+        "name": "PrimeIntellect | cloudflare/clef-flash",
         "context_length": 24576,
         "model": {
           "slug": "cloudflare/clef-flash",
@@ -83774,13 +83231,13 @@
         },
         "model_variant_slug": "cloudflare/clef-flash",
         "model_variant_permaslug": "cloudflare/clef-flash",
-        "adapter_name": "DeepInfraAdapter",
-        "provider_name": "DeepInfra",
+        "adapter_name": "PrimeIntellectAdapter",
+        "provider_name": "PrimeIntellect",
         "provider_info": {
-          "name": "DeepInfra",
-          "displayName": "DeepInfra",
-          "slug": "deepinfra",
-          "baseUrl": "https://us.api.deepinfra.com/v1/openai",
+          "name": "PrimeIntellect",
+          "displayName": "Prime Intellect",
+          "slug": "primeintellect",
+          "baseUrl": "https://api.pinference.ai/api/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -83789,41 +83246,40 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://deepinfra.com/terms",
-            "privacyPolicyURL": "https://deepinfra.com/privacy",
+            "termsOfServiceURL": "https://www.primeintellect.ai/terms-of-service",
+            "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
           "hasChatCompletions": true,
-          "hasCompletions": true,
-          "isAbortable": true,
+          "hasCompletions": false,
+          "isAbortable": false,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "DeepInfraAdapter",
-          "statusPageUrl": "https://status.deepinfra.com/",
+          "adapterName": "PrimeIntellectAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
+            "kind": "favicon",
             "treatment": "color",
-            "url": "/images/icons/brands/deepinfra.svg?v=5760bc8d",
-            "monoUrl": "/images/icons/brands/deepinfra-mono.svg?v=d9f5adbb"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.primeintellect.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_extended",
-          "genericBaseUrl": "https://api.deepinfra.com/v1/openai"
+          "genericBaseUrl": "https://api.pinference.ai/api/v1"
         },
-        "provider_permaslug": "deepinfra",
-        "provider_display_name": "DeepInfra",
-        "provider_slug": "deepinfra/fp8",
+        "provider_permaslug": "primeintellect",
+        "provider_display_name": "Prime Intellect",
+        "provider_slug": "primeintellect",
         "derived_service_tier": null,
-        "provider_model_id": "Cloudflare/clef-flash",
-        "quantization": "fp8",
+        "provider_model_id": "cloudflare/clef-flash",
+        "quantization": "unknown",
         "variant": "standard",
         "is_free": false,
-        "can_abort": true,
+        "can_abort": false,
         "max_prompt_tokens": null,
         "max_completion_tokens": null,
         "max_tokens_per_image": null,
@@ -83838,18 +83294,19 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://deepinfra.com/terms",
-          "privacyPolicyURL": "https://deepinfra.com/privacy"
+          "termsOfServiceURL": "https://www.primeintellect.ai/terms-of-service",
+          "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.0000000342",
+          "prompt": "0.000000038",
           "completion": "0",
-          "discount": 0.1,
+          "input_cache_read": "0.0000000038",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000000342",
+              "price": "0.000000038",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -83857,6 +83314,13 @@
               "kind": "token",
               "sku_label": "Output Price",
               "price": "0",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.0000000038",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -83867,7 +83331,7 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000000342",
+            "price": "0.000000038",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -83877,13 +83341,21 @@
             "price": "0",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.0000000038",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
           "openai:prompt_tokens": "0.000000038",
-          "openai:completion_tokens": "0"
+          "openai:completion_tokens": "0",
+          "openai:cached_prompt_tokens": "0.0000000038"
         },
-        "pricing_version_id": "a299e8a5-327f-4b48-960c-64a69df699cb",
+        "pricing_version_id": "3c341aab-b4a9-488d-b257-71ea3edb73c2",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -83897,7 +83369,7 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": true,
+        "has_completions": false,
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
@@ -83912,13 +83384,13 @@
         "supported_stt_parameters": null,
         "supported_tts_output_parameters": null,
         "supported_parameter_descriptors": null,
-        "provider_region": "us",
+        "provider_region": null,
         "declared_region": null,
-        "deprecation_date": "2026-12-19T13:00:00.000Z",
-        "discount_to_user": 0.1,
+        "deprecation_date": null,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-10-15T01:16:42.863Z",
+        "created_at": "2026-10-08T00:27:13.010Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -89721,7 +89193,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-26T00:05:00.185Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -100660,7 +100132,9 @@
           "top_p",
           "stop",
           "response_format",
-          "structured_outputs"
+          "structured_outputs",
+          "tools",
+          "tool_choice"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -100742,7 +100216,7 @@
         "is_deranked": false,
         "is_disabled": false,
         "is_hipaa_eligible": false,
-        "supports_tool_parameters": false,
+        "supports_tool_parameters": true,
         "supports_reasoning": true,
         "supports_multipart": true,
         "limit_rpm": null,
@@ -100753,8 +100227,8 @@
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
+            "literal_required": false,
+            "type_function": false
           }
         },
         "supported_video_parameters": null,
@@ -104198,8 +103672,8 @@
         },
         "pricing": {
           "prompt": "0.000000034",
-          "completion": "0.00000075",
-          "input_cache_read": "0.000000018",
+          "completion": "0.0000006",
+          "input_cache_read": "0.0000000165",
           "discount": 0,
           "display_pricing": [
             {
@@ -104212,14 +103686,14 @@
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000075",
+              "price": "0.0000006",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000018",
+              "price": "0.0000000165",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -104237,24 +103711,24 @@
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000075",
+            "price": "0.0000006",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000018",
+            "price": "0.0000000165",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
           "openai:prompt_tokens": "0.000000034",
-          "openai:completion_tokens": "0.00000075",
-          "openai:cached_prompt_tokens": "0.000000018"
+          "openai:completion_tokens": "0.0000006",
+          "openai:cached_prompt_tokens": "0.0000000165"
         },
-        "pricing_version_id": "83d71c81-9b33-4e7c-9851-90e4b7062305",
+        "pricing_version_id": "e8a4ce14-4409-4fdf-af4c-3949a306ab21",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -104640,7 +104114,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-18T19:41:28.689Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -163952,7 +163426,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-06-18T03:41:22.084Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -167072,7 +166546,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-06-04T05:33:35.709Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -198781,7 +198255,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-01T05:11:13.345Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -205595,8 +205069,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "a805a3bd-3eec-4311-b47c-d3d75bbff5c3",
-        "name": "Darkbloom | qwen/qwen3.5-9b-20260310",
+        "id": "8c3fbe50-de8a-43eb-a1f0-3621a4202f03",
+        "name": "PrimeIntellect | qwen/qwen3.5-9b-20260310",
         "context_length": 262144,
         "model": {
           "slug": "qwen/qwen3.5-9b",
@@ -205669,76 +205143,74 @@
         },
         "model_variant_slug": "qwen/qwen3.5-9b",
         "model_variant_permaslug": "qwen/qwen3.5-9b-20260310",
-        "adapter_name": "DarkbloomAdapter",
-        "provider_name": "Darkbloom",
+        "adapter_name": "PrimeIntellectAdapter",
+        "provider_name": "PrimeIntellect",
         "provider_info": {
-          "name": "Darkbloom",
-          "displayName": "Darkbloom",
-          "slug": "darkbloom",
-          "baseUrl": "https://api.darkbloom.dev/v1",
+          "name": "PrimeIntellect",
+          "displayName": "Prime Intellect",
+          "slug": "primeintellect",
+          "baseUrl": "https://api.pinference.ai/api/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": true,
+            "retainsPrompts": false,
             "canPublish": false,
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
-            "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html",
+            "termsOfServiceURL": "https://www.primeintellect.ai/terms-of-service",
+            "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
-          "datacenters": [],
           "hasChatCompletions": true,
           "hasCompletions": false,
           "isAbortable": false,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "DarkbloomAdapter",
+          "adapterName": "PrimeIntellectAdapter",
           "statusPageUrl": null,
-          "byokEnabled": false,
+          "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
+            "kind": "favicon",
             "treatment": "color",
-            "url": "/images/icons/brands/darkbloom.svg?v=8a29f154",
-            "monoUrl": "/images/icons/brands/darkbloom-mono.svg?v=f3a6036b"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.primeintellect.ai&size=256"
           },
           "sendClientIp": false,
-          "pricingStrategy": "openai_chat_completions",
-          "genericBaseUrl": "https://api.darkbloom.dev/v1"
+          "pricingStrategy": "openai_extended",
+          "genericBaseUrl": "https://api.pinference.ai/api/v1"
         },
-        "provider_permaslug": "darkbloom",
-        "provider_display_name": "Darkbloom",
-        "provider_slug": "darkbloom/fp4",
+        "provider_permaslug": "primeintellect",
+        "provider_display_name": "Prime Intellect",
+        "provider_slug": "primeintellect/bf16",
         "derived_service_tier": null,
-        "provider_model_id": "Qwen3.5-9B",
-        "quantization": "fp4",
+        "provider_model_id": "qwen/qwen3.5-9b",
+        "quantization": "bf16",
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 65536,
+        "max_completion_tokens": 40960,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
-          "temperature",
-          "top_p",
-          "top_k",
-          "frequency_penalty",
-          "presence_penalty",
-          "repetition_penalty",
-          "stop",
-          "seed",
-          "max_tokens",
           "response_format",
           "structured_outputs",
           "tools",
           "tool_choice",
+          "temperature",
+          "top_p",
+          "top_k",
+          "min_p",
+          "presence_penalty",
+          "repetition_penalty",
+          "stop",
+          "max_tokens",
+          "max_completion_tokens",
           "logprobs",
           "top_logprobs"
         ],
@@ -205748,37 +205220,37 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": true,
+          "retainsPrompts": false,
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.darkbloom.dev/terms.html",
-          "privacyPolicyURL": "https://www.darkbloom.dev/privacy.html"
+          "termsOfServiceURL": "https://www.primeintellect.ai/terms-of-service",
+          "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.00000007644",
-          "completion": "0.00000011172",
-          "input_cache_read": "0.00000004",
+          "prompt": "0.000000043",
+          "completion": "0.000000063",
+          "input_cache_read": "0.000000039",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000007644",
+              "price": "0.000000043",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000011172",
+              "price": "0.000000063",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000004",
+              "price": "0.000000039",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -205789,31 +205261,31 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000007644",
+            "price": "0.000000043",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000011172",
+            "price": "0.000000063",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000004",
+            "price": "0.000000039",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
         ],
         "pricing_json": {
-          "openai:prompt_tokens": "0.00000007644",
-          "openai:completion_tokens": "0.00000011172",
-          "openai:cached_prompt_tokens": "0.00000004"
+          "openai:prompt_tokens": "0.000000043",
+          "openai:completion_tokens": "0.000000063",
+          "openai:cached_prompt_tokens": "0.000000039"
         },
-        "pricing_version_id": "7c41ab17-000c-49ed-8390-907f2b9da21f",
+        "pricing_version_id": "7f6cbe7f-e171-4bc6-862d-2eed8c06eea3",
         "is_pricing_unresolved": false,
         "is_hidden": false,
         "is_private": false,
@@ -205830,11 +205302,14 @@
         "has_completions": false,
         "has_chat_completions": true,
         "features": {
+          "supports_base64_video_input": true,
+          "supports_video_urls": true,
+          "reasoning_disabled_as": "reasoning_enabled_false",
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": false,
-            "type_function": false
+            "literal_required": true,
+            "type_function": true
           }
         },
         "supported_video_parameters": null,
@@ -205848,7 +205323,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-09-03T23:47:04.016Z",
+        "created_at": "2026-10-25T03:31:05.676Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -242195,7 +241670,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2025-09-30T14:11:12.907Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -268125,6 +267600,59 @@
       "variant_deprecation_date": null
     },
     {
+      "slug": "nace-ai/drex-max-finance",
+      "hf_slug": null,
+      "updated_at": "2026-11-10T01:58:22.736Z",
+      "created_at": "2026-11-10T01:57:00.757Z",
+      "hf_updated_at": null,
+      "name": "Nace.AI: Drex Max Finance",
+      "short_name": "Drex Max Finance",
+      "author": "nace-ai",
+      "author_display_name": "Nace.AI",
+      "author_icon_uri": "https://nace.ai/",
+      "description": "Drex Max Finance is a finance-tuned version of Nace.AI's Drex Max, a 27B multimodal decision model. Given a state as text, JSON, or images such as invoices, receipts, and statements, plus typed questions (yes/no, multiple choice, or ordinal score), it returns a calibrated probability for every option in a single forward pass, without generating text.\n\nIt is built for banking, accounting, payments, insurance, credit, compliance, filings, and markets workloads, and supports contexts up to 262K tokens.",
+      "model_version_group_id": null,
+      "context_length": 262144,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "decisions"
+      ],
+      "has_text_output": false,
+      "group": "Other",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "nace-ai/drex-max-finance-20261110",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": "decisions",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "kwaivgi/kling-v4.0",
       "hf_slug": null,
       "updated_at": "2026-11-09T22:29:01.489Z",
@@ -268379,6 +267907,59 @@
       "default_parameters": {},
       "default_order": [],
       "quick_start_example_type": "reasoning",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "nace-ai/drex-max",
+      "hf_slug": null,
+      "updated_at": "2026-10-27T14:05:34.547Z",
+      "created_at": "2026-10-21T18:30:12.878Z",
+      "hf_updated_at": null,
+      "name": "Nace.AI: Drex Max",
+      "short_name": "Drex Max",
+      "author": "nace-ai",
+      "author_display_name": "Nace.AI",
+      "author_icon_uri": "https://nace.ai/",
+      "description": "Drex Max is the largest decision model from Nace.AI, the successor to [Drex v2.0](https://openrouter.ai/nace-ai/drex-v2.0). Given a state (text, JSON, or up to four images) and typed questions (yes/no, multiple choice, or ordinal score), it returns a calibrated probability for every option in a single forward pass, with no text generation. It is TypeSafe System One compatible and suits routing, classification, and policy checks that need a scored answer instead of prose.",
+      "model_version_group_id": null,
+      "context_length": 262144,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "decisions"
+      ],
+      "has_text_output": false,
+      "group": "Other",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "nace-ai/drex-max-20261016",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": "decisions",
       "previews_by_modality": {},
       "preview_thumbnail_url": null,
       "preview_audio": null,
