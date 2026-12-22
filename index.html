@@ -2577,6 +2577,11 @@ function getPriceValue(pricing, category) {
   return null;
 }
 
+function formatTokenRate(value) {
+  const formatted = value.toFixed(2);
+  return Number(formatted) === value ? formatted : String(value);
+}
+
 function formatPrice(pricing, category, short = false) {
   if (!pricing) return { value: '—', unit: '' };
   const u = T[lang]?.priceUnits || T['en'].priceUnits;
@@ -2603,7 +2608,7 @@ function formatPrice(pricing, category, short = false) {
     return { value: '$' + pricing.per_megapixel.toFixed(4), unit: short ? '/MP' : u.perMP };
   }
   if (pricing.input_per_1m !== undefined) {
-    return { value: '$' + pricing.input_per_1m.toFixed(2), unit: short ? '/1M in' : u.per1Mtoken };
+    return { value: '$' + formatTokenRate(pricing.input_per_1m), unit: short ? '/1M in' : u.per1Mtoken };
   }
   if (pricing.per_1m_chars !== undefined) {
     return { value: '$' + pricing.per_1m_chars.toFixed(0), unit: short ? '/1M ch' : u.per1Mchars };
@@ -2878,7 +2883,7 @@ function openModal(modelId) {
     // For LLM also show output price
     let outputHtml = '';
     if (p.pricing && p.pricing.output_per_1m !== undefined) {
-      outputHtml = `<div class="price-note">out: <span style="font-family:'JetBrains Mono',monospace;">$${p.pricing.output_per_1m.toFixed(2)}</span> / 1M</div>`;
+      outputHtml = `<div class="price-note">out: <span style="font-family:'JetBrains Mono',monospace;">$${formatTokenRate(p.pricing.output_per_1m)}</span> / 1M</div>`;
     }
 
     row.innerHTML = `
@@ -3632,11 +3637,11 @@ function renderCompareTable() {
     if (isLLM) {
       const inp = r.pricing.input_per_1m;
       const isCheapestIn = inp != null && inp === cheapestInput && rows.length > 1;
-      html += `<td><div class="compare-price${isCheapestIn ? ' cheapest-cell' : ''}">${inp != null ? '$' + inp.toFixed(2) : '—'}${isCheapestIn ? ' <span class="best-badge">' + tr('cheapest') + '</span>' : ''}</div></td>`;
+      html += `<td><div class="compare-price${isCheapestIn ? ' cheapest-cell' : ''}">${inp != null ? '$' + formatTokenRate(inp) : '—'}${isCheapestIn ? ' <span class="best-badge">' + tr('cheapest') + '</span>' : ''}</div></td>`;
 
       const out = r.pricing.output_per_1m;
       const isCheapestOut = out != null && out === cheapestOutput && rows.length > 1;
-      html += `<td><div class="compare-price${isCheapestOut ? ' cheapest-cell' : ''}">${out != null ? '$' + out.toFixed(2) : '—'}${isCheapestOut ? ' <span class="best-badge">' + tr('cheapest') + '</span>' : ''}</div></td>`;
+      html += `<td><div class="compare-price${isCheapestOut ? ' cheapest-cell' : ''}">${out != null ? '$' + formatTokenRate(out) : '—'}${isCheapestOut ? ' <span class="best-badge">' + tr('cheapest') + '</span>' : ''}</div></td>`;
 
       html += `<td><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-2)">${r.model.context_k ? r.model.context_k + 'k' : '—'}</span></td>`;
       html += `<td>${capBadges}</td>`;
