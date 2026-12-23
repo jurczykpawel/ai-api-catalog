@@ -106,6 +106,8 @@ Returns the complete model object including all providers with pricing, URLs, av
 | `per_video_6s` | USD per 6-second video clip |
 | `per_minute` | USD per minute (audio) |
 | `per_song` | USD per song |
+| `per_megapixel` | USD per megapixel of output |
+| `per_1m_chars` | USD per 1M characters (speech) |
 | `notes` | Free-text pricing (no numeric comparison possible) |
 
 ---
@@ -190,6 +192,7 @@ Use static files for simple lookups. Use FastAPI for complex filtering when avai
 ## Data freshness
 
 - Updated weekly via `bash scripts/update-litellm.sh`
+- `/data/rankings.json`: flagship, coding, reasoning, image and video lists, ordered by the Arena leaderboard (CC BY 4.0)
 - `updated_at` field on each model and in index root
 - Prices are approximate — verify on provider's website before production use
 - Some providers (HuggingFace inference, Replicate) may have variable pricing

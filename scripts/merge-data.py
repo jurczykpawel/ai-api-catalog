@@ -99,6 +99,25 @@ OR_MODALITY_TO_CATEGORY = {
     "text+image->image":         "image_generation",
 }
 
+# Outputs without text that have their own category
+OR_OUTPUT_TO_CATEGORY = {
+    "video":         "video_generation",
+    "speech":        "audio_tts",
+    "transcription": "audio_stt",
+    "embeddings":    "embedding",
+    "rerank":        "embedding",
+}
+
+# OR display_pricing unit → (our pricing key, factor)
+OR_UNIT_TO_PRICE = {
+    "/image":        ("per_image", 1),
+    "/megapixel":    ("per_megapixel", 1),
+    "/minute":       ("per_minute", 1),
+    "/hour":         ("per_minute", 1 / 60),
+    "/M characters": ("per_1m_chars", 1),
+    "/song":         ("per_song", 1),
+}
+
 # ── OR model ID → nasz internal ID (deduplication z LiteLLM) ────
 OR_TO_INTERNAL_ID = {
     "openai/gpt-4o":                    "gpt-4o",
@@ -135,6 +154,26 @@ OR_SKIP_PATTERNS = [
     ":extended", ":nitro", ":floor",
     "openrouter/auto", "openrouter/free",
 ]
+
+
+# Of several OpenRouter entries with one slug the merge keeps the first: ordinary calls go first
+OR_VARIANT_ORDER = {"tee": 1, "batch": 2}
+
+
+def _or_variant(data: dict) -> str | None:
+    return (data.get("endpoint") or {}).get("variant")
+
+
+# "Claude Opus 5 6", "Kimi K2 5": one version split in two; three numbers in a row are unclear
+_SPLIT_VERSION_RE = re.compile(r"(?<![\w.])(?<!\b\d )([A-Za-z]{0,2}\d) (\d)(?![\w.]| \d(?![\w.]))")
+
+
+def _dot_version(name: str, model_id: str) -> str:
+    """Puts the dot back where the ID shows the two numbers next to each other."""
+    def dotted(m):
+        in_id = re.search(rf"{m[1]}[-.]{m[2]}(?![\da-z])", model_id, re.I)
+        return f"{m[1]}.{m[2]}" if in_id else m[0]
+    return _SPLIT_VERSION_RE.sub(dotted, name)
 
 
 def slugify(name: str) -> str:
@@ -836,6 +875,38 @@ def _or_paid_slugs(raw_models: list) -> set:
     return paid
 
 
+def _or_display_price(items: list, category: str) -> dict | None:
+    """Cheapest output price from OR's display_pricing; None when nothing there is paid."""
+    paid = [i for i in items if float(i.get("price") or 0) > 0]
+    if not paid:
+        return None
+    units = dict(OR_UNIT_TO_PRICE)
+    if category == "video_generation":
+        units["/second"] = ("per_second", 1)
+    elif category == "audio_stt":
+        units["/second"] = ("per_minute", 60)
+    offers = []
+    for item in paid:
+        sku = item.get("sku_label", "")
+        # Inputs and add-ons are not the price of an output
+        if item.get("unitLabel") not in units or re.search(r"input|reference image|keyterms|style creation|above", sku, re.I):
+            continue
+        key, factor = units[item["unitLabel"]]
+        named = re.search(r"\((\d+p|\dK)\)", sku)
+        for tier in item.get("tiers") or [{"price": item["price"], "sku_label": named and named[1]}]:
+            value = float(tier["price"]) * item.get("displayMultiplier", 1) * factor
+            if value > 0:
+                offers.append((key, round(value, 6), tier.get("sku_label")))
+    if not offers:
+        return {"notes": "Check openrouter.ai for pricing"}
+    order = [key for key, _ in units.values()]
+    key, value, resolution = min(offers, key=lambda o: (order.index(o[0]), o[1]))
+    pricing = {key: value}
+    if key == "per_second" and resolution:
+        pricing["notes"] = resolution
+    return pricing
+
+
 def parse_openrouter(or_data: dict) -> list:
     """Konwertuje OpenRouter API JSON do naszego formatu.
 
@@ -849,7 +920,7 @@ def parse_openrouter(or_data: dict) -> list:
     # Pass 1: zbierz płatne slugi (do detekcji free_type)
     paid_slugs = _or_paid_slugs(raw_models)
 
-    for data in raw_models:
+    for data in sorted(raw_models, key=lambda m: OR_VARIANT_ORDER.get(_or_variant(m), 0)):
         # Obsługa obu formatów: v1 używa 'id', frontend używa 'slug'
         model_id_or = data.get("id") or data.get("slug", "")
         if not model_id_or:
@@ -885,6 +956,8 @@ def parse_openrouter(or_data: dict) -> list:
                 category = "image_generation"
             elif "audio" in out_mod:
                 category = "audio_tts"
+            elif "text" not in out_mod:
+                category = next((OR_OUTPUT_TO_CATEGORY[o] for o in out_mod if o in OR_OUTPUT_TO_CATEGORY), "llm")
             else:
                 category = "llm"
 
@@ -899,7 +972,17 @@ def parse_openrouter(or_data: dict) -> list:
             image_out_cost = float(p.get("image_output", 0) or 0)
             has_pricing = bool(p)  # Tylko jeśli mamy jakiekolwiek dane cennikowe
 
-            if category == "image_generation" and image_out_cost > 0:
+            # A paid model priced per second, image etc.: prompt/completion are then 0,
+            # or (speech) hold that unit price rather than a token price.
+            unit_price = None
+            shown = p.get("display_pricing") or []
+            per_unit = category in ("audio_tts", "audio_stt") and any(i.get("kind") == "unit" for i in shown)
+            if not free_api and (per_unit or prompt_cost == 0 and completion_cost == 0):
+                unit_price = _or_display_price(shown, category)
+
+            if unit_price:
+                pricing = unit_price
+            elif category == "image_generation" and image_out_cost > 0:
                 # OR image models: szukaj cents_per_image_output w pricing_json
                 pricing_json = endpoint.get("pricing_json") or {}
                 per_image_cents = None
@@ -925,6 +1008,10 @@ def parse_openrouter(or_data: dict) -> list:
         except (ValueError, TypeError):
             pass
 
+        # Reaches the catalog only when the model has no ordinary entry
+        if _or_variant(data) == "batch":
+            pricing["notes"] = ", ".join(filter(None, [pricing.get("notes"), "batch"]))
+
         # Context
         context_k = None
         ctx = data.get("context_length")
@@ -935,6 +1022,8 @@ def parse_openrouter(or_data: dict) -> list:
         caps = []
         if "image" in input_mod:
             caps.append("vision")
+            if category == "video_generation":
+                caps.append("image_to_video")
         params = (endpoint.get("supported_parameters") or
                   data.get("supported_parameters") or [])
         if "tools" in params or "tool_choice" in params:
@@ -948,9 +1037,7 @@ def parse_openrouter(or_data: dict) -> list:
         # Usuń prefix providera ("OpenAI: GPT-4o" → "GPT-4o")
         if ": " in display_name:
             display_name = display_name.split(": ", 1)[1].strip()
-        # Usuń "(free)" suffix
-        if is_free_tier:
-            display_name = re.sub(r'\s*\(free\)\s*$', '', display_name, flags=re.IGNORECASE).strip()
+        display_name = re.sub(r'\s*\((free|batch|tee)\)\s*$', '', display_name, flags=re.IGNORECASE).strip()
 
         internal_id = OR_TO_INTERNAL_ID.get(model_id_base) or OR_TO_INTERNAL_ID.get(model_id_or)
         if internal_id is None:
@@ -962,6 +1049,7 @@ def parse_openrouter(or_data: dict) -> list:
 
         models.append({
             "_or_id": model_id_or,
+            "_or_name": display_name,
             "_internal_id": internal_id,
             "id": internal_id,
             "name": display_name,
@@ -987,6 +1075,12 @@ def parse_openrouter(or_data: dict) -> list:
         })
 
     return models
+
+
+def _add_capabilities(target: dict, source: dict) -> None:
+    """A second entry for the same model adds its capabilities, never removes any."""
+    if source.get("capabilities") and source.get("category") == target.get("category"):
+        target["capabilities"] = sorted(set(target.get("capabilities") or []) | set(source["capabilities"]))
 
 
 def _infer_capabilities(models: list) -> None:
@@ -1069,6 +1163,7 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
 
     # Manual ma najwyższy priorytet
     for m in manual_models:
+        m["_hand_named"] = True
         result_by_id[m["id"]] = m
 
     # LiteLLM
@@ -1078,6 +1173,7 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
         else:
             # Doklejamy provider do istniejącego modelu
             existing = result_by_id[m["id"]]
+            _add_capabilities(existing, m)
             existing_pids = {p["provider_id"] for p in existing["providers"]}
             for prov in m["providers"]:
                 if prov["provider_id"] not in existing_pids:
@@ -1093,6 +1189,9 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
 
             if internal_id in result_by_id:
                 existing = result_by_id[internal_id]
+                _add_capabilities(existing, m)
+                if m.get("_or_name"):
+                    existing.setdefault("_or_name", m["_or_name"])
                 existing_pids = {p["provider_id"] for p in existing.get("providers", [])}
                 for prov in m.get("providers", []):
                     if prov["provider_id"] not in existing_pids:
@@ -1192,6 +1291,14 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
                 return any(c.isupper() for c in name)
             if not _has_proper_case(winner.get("name", "")) and _has_proper_case(loser.get("name", "")):
                 winner["name"] = loser["name"]
+            # The match above ignores word order, so "GPT 4.5" meets "GPT 5.4": a name moves
+            # over only when the numbers agree
+            if re.findall(r"\d+", loser["name"]) == re.findall(r"\d+", winner["name"]):
+                if loser.get("_hand_named") and not winner.get("_hand_named"):
+                    winner["name"], winner["_hand_named"] = loser["name"], True
+                if loser.get("_or_name"):  # without "(older v0613)": the other entry's marker
+                    winner.setdefault("_or_name", re.sub(r"\s*\([^)]*\)", "", loser["_or_name"]))
+            _add_capabilities(winner, loser)
             # Doklejamy unikalne providery z przegranego
             winner_pids = {p["provider_id"] for p in winner.get("providers", [])}
             for prov in loser.get("providers", []):
@@ -1212,12 +1319,15 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
     # Post-processing: czyść nazwy i usuń puste
     cleaned = []
     for m in result:
+        or_name, hand_named = m.pop("_or_name", None), m.pop("_hand_named", False)
         name = m.get("name", "").strip()
         if not name:
             continue  # Pomiń modele bez nazwy
         # Slug-like lowercase names (e.g. "o3", "o3-pro") → title-case them
         if name == name.lower() and not any(c in name for c in '/('):
             name = name.replace('-', ' ').replace('_', ' ').title()
+        if not hand_named:
+            name = or_name or _dot_version(name, m["id"])
         m["name"] = name
         # Nazwy za krótkie (1 znak) lub tylko cyfry — dodaj prefix z ID
         if len(name) <= 1 or (len(name) <= 3 and name.isdigit()):
@@ -1470,7 +1580,7 @@ def main():
                 has_free_api = True
             pricing = p.get("pricing") or {}
             for key in ("input_per_1m", "per_image", "per_second", "per_video",
-                        "per_video_5s", "per_video_6s", "per_minute", "per_song", "per_megapixel"):
+                        "per_video_5s", "per_video_6s", "per_minute", "per_song", "per_megapixel", "per_1m_chars"):
                 if key in pricing:
                     v = pricing[key]
                     if best_price is None or v < best_price:
