@@ -1432,6 +1432,20 @@
     margin-bottom: 24px;
   }
 
+  .compare-source {
+    font-size: 12px;
+    color: var(--text-3);
+    margin: -12px 0 20px;
+  }
+
+  .compare-source a { color: var(--text-2); }
+
+  .compare-awaiting {
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
   .preset-card {
     background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 100%);
     border: 1px solid var(--border);
@@ -1978,6 +1992,7 @@
   <p class="compare-sub" data-i18n="compareSub">Select a preset or build your own comparison. Best price per provider shown.</p>
 
   <div class="compare-presets" id="compare-presets"></div>
+  <p class="compare-source" id="compare-source" hidden></p>
   <div class="compare-bar" id="compare-bar"></div>
   <div class="compare-table-wrap" id="compare-table-wrap">
     <div class="compare-empty" id="compare-empty" data-i18n="compareEmpty">Select a preset or add models to compare</div>
@@ -2113,6 +2128,8 @@ const T = {
     presetImage:    'Image generation',
     presetVideo:    'Video generation',
     presetEmbedding:'Embeddings',
+    rankingSource:  'Order: Arena ranking',
+    awaitingRank:   'new, awaiting rating',
     reportError:    'Report error',
     cookieSettings: 'Cookies',
     reportErrorSub: 'Wrong price or missing provider? Let us know.',
@@ -2198,6 +2215,8 @@ const T = {
     presetImage:    'Generowanie obrazów',
     presetVideo:    'Generowanie wideo',
     presetEmbedding:'Embeddingi',
+    rankingSource:  'Kolejność: ranking Arena',
+    awaitingRank:   'nowość, czeka na ocenę',
     reportError:    'Zgłoś błąd',
     cookieSettings: 'Pliki cookie',
     reportErrorSub: 'Błędna cena lub brak dostawcy? Daj nam znać.',
@@ -2275,6 +2294,10 @@ function setLang(newLang) {
   buildHeroPresetLinks();
   render();
   updateNavCount();
+  if (compareState._built) {
+    renderCompareSource();
+    if (compareState.models.length) renderCompareTable();
+  }
 }
 
 function applyTranslations() {
@@ -2305,6 +2328,7 @@ function updateNavCount() {
 let allModels = [];
 let allProviders = {};
 let allCategories = [];
+let rankings = {};
 let filters = {
   category: 'all',
   providers: new Set(),
@@ -2324,11 +2348,14 @@ let filters = {
 // ─── LOAD DATA ────────────────────────────────────────────────────
 async function loadData() {
   try {
-    const [modelsRes, providersRes, categoriesRes] = await Promise.all([
+    const [modelsRes, providersRes, categoriesRes, rankingsData] = await Promise.all([
       fetch('data/models.json'),
       fetch('data/providers.json'),
-      fetch('data/categories.json')
+      fetch('data/categories.json'),
+      // Optional: without it the ranked presets stay hidden
+      fetch('data/rankings.json').then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
+    rankings = rankingsData?.presets || {};
 
     const modelsData = await modelsRes.json();
     const providersData = await providersRes.json();
@@ -3230,61 +3257,26 @@ function escAttr(str) {
 
 // ─── COMPARE ──────────────────────────────────────────────────
 
-// Preferred flagship model IDs per provider. Update when new flagship launches.
-// Fallback: most capable non-reasoning LLM from that provider.
-const FLAGSHIP_MODELS = {
-  openai:    ['gpt-5-5-pro', 'gpt-5-4-pro', 'gpt-5', 'gpt-4-1', 'gpt-4o'],
-  anthropic: ['claude-opus-4-8', 'claude-sonnet-5', 'claude-opus-4-6', 'claude-4-opus', 'claude-4-sonnet'],
-  anthropic_fable: ['claude-fable-5'],
-  google:    ['vertex_ai-gemini-3-1-pro-preview', 'vertex_ai-gemini-3-pro-preview', 'gemini-2-0-flash'],
-  xai:       ['xai-grok-4-3-latest', 'xai-grok-4-latest', 'xai-grok-3-fast-beta', 'xai-grok-beta'],
-  deepseek:  ['deepseek-deepseek-v3-2', 'deepseek-deepseek-v3-2-speciale', 'deepseek-deepseek-chat-v3-1', 'deepseek-deepseek-chat', 'deepseek-chat'],
-  mistral:   ['mistral-mistral-large-latest', 'mistral-mistral-large-2512', 'mistral-mistral-large-2402'],
-};
-
-const CODING_MODELS = {
-  openai:    ['gpt-5-3-codex', 'gpt-5-2-codex', 'gpt-5-1-codex-max', 'gpt-5', 'gpt-4-1', 'gpt-4o'],
-  anthropic: ['claude-opus-4-8', 'claude-sonnet-5', 'claude-4-sonnet', 'claude-opus-4-6', 'claude-4-opus'],
-  google:    ['vertex_ai-gemini-3-1-pro-preview', 'vertex_ai-gemini-3-pro-preview', 'gemini-2-0-flash'],
-  deepseek:  ['deepseek-deepseek-v3-2', 'deepseek-deepseek-chat-v3-1', 'deepseek-deepseek-chat', 'deepseek-chat'],
-  xai:       ['xai-grok-code-fast-1', 'xai-grok-4-3-latest', 'xai-grok-3-fast-beta'],
-  mistral:   ['mistral-devstral-medium-latest', 'mistral-devstral-2512', 'mistral-mistral-large-latest'],
-};
-
-const REASONING_MODELS = {
-  openai:    ['gpt-5-5-pro', 'gpt-5-4-pro', 'o3-pro', 'o1-pro'],
-  anthropic: ['claude-opus-4-8', 'claude-sonnet-5', 'claude-opus-4-6', 'claude-4-opus', 'claude-3-7-sonnet'],
-  anthropic_fable: ['claude-fable-5'],
-  google:    ['vertex_ai-gemini-3-1-pro-preview', 'vertex_ai-gemini-3-pro-preview', 'gemini-2-5-pro'],
-  deepseek:  ['deepseek-deepseek-reasoner', 'deepseek-reasoner'],
-  xai:       ['xai-grok-4-20-beta-0309-reasoning', 'xai-grok-4-1-fast-reasoning-latest', 'xai-grok-3-mini-fast'],
-};
-
-const IMAGE_MODELS = [
-  'gpt-image-2', 'black-forest-labs-flux-2-pro', 'dalle-3', 'ideogram-v4',
-  'nano-banana-2', 'gemini-gemini-2-5-flash-image', 'replicate-imagen-4-ultra', 'bytedance-seedream-v4-5',
-];
-
-const VIDEO_MODELS = [
-  'sora-2', 'veo-3-1', 'runway-gen4', 'replicate-kling-v3-video',
-  'luma-agent-ray-v3-2', 'minimax-hailuo-2-3-pro', 'seedance-2', 'wan-v2-7',
-];
-
-// Resolve preferred models: try each candidate in order, return first that exists in data
-function resolvePreferred(models, preferredMap) {
-  const modelIds = new Set(models.map(m => m.id));
-  const result = [];
-  for (const [pid, candidates] of Object.entries(preferredMap)) {
-    const found = candidates.find(id => modelIds.has(id));
-    if (found) result.push(found);
-  }
-  return result;
+// Ranked presets come from data/rankings.json (scripts/build-rankings.py)
+function resolveRanked(models, presetId) {
+  const known = new Set(models.map(m => m.id));
+  return (rankings[presetId]?.models || []).map(e => e.id).filter(id => known.has(id));
 }
 
-// Resolve flat list of model IDs, filtering to those that exist in data
-function resolveList(models, idList) {
-  const modelIds = new Set(models.map(m => m.id));
-  return idList.filter(id => modelIds.has(id));
+function isAwaitingRank(modelId) {
+  return Object.values(rankings).some(p => p.models.some(e => e.id === modelId && e.awaiting_rank));
+}
+
+function renderCompareSource() {
+  const el = document.getElementById('compare-source');
+  const selected = compareState.preset;
+  const date = selected ? rankings[selected]?.date
+    : Object.values(rankings).map(p => p.date).sort().pop();
+  el.hidden = !date;
+  if (!date) return;
+  const shown = new Date(date).toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB',
+    { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+  el.innerHTML = `<a href="https://lmarena.ai" target="_blank" rel="noopener">${tr('rankingSource')}, ${shown}</a> (CC BY 4.0)`;
 }
 
 const PRESET_RULES = [
@@ -3292,19 +3284,19 @@ const PRESET_RULES = [
     id: 'flagship',
     icon: '🏆',
     nameKey: 'presetFlagship',
-    resolve: (models) => resolvePreferred(models, FLAGSHIP_MODELS),
+    resolve: (models) => resolveRanked(models, 'flagship'),
   },
   {
     id: 'coding',
     icon: '💻',
     nameKey: 'presetCoding',
-    resolve: (models) => resolvePreferred(models, CODING_MODELS),
+    resolve: (models) => resolveRanked(models, 'coding'),
   },
   {
     id: 'reasoning',
     icon: '🧠',
     nameKey: 'presetReasoning',
-    resolve: (models) => resolvePreferred(models, REASONING_MODELS),
+    resolve: (models) => resolveRanked(models, 'reasoning'),
   },
   {
     id: 'budget',
@@ -3335,13 +3327,13 @@ const PRESET_RULES = [
     id: 'image',
     icon: '🖼️',
     nameKey: 'presetImage',
-    resolve: (models) => resolveList(models, IMAGE_MODELS),
+    resolve: (models) => resolveRanked(models, 'image'),
   },
   {
     id: 'video',
     icon: '🎬',
     nameKey: 'presetVideo',
-    resolve: (models) => resolveList(models, VIDEO_MODELS),
+    resolve: (models) => resolveRanked(models, 'video'),
   },
   {
     id: 'embedding',
@@ -3406,7 +3398,7 @@ function buildHeroPresetLinks() {
   const quickPresets = ['flagship', 'coding', 'reasoning', 'image', 'video'];
   container.innerHTML = quickPresets.map(id => {
     const preset = PRESET_RULES.find(p => p.id === id);
-    if (!preset) return '';
+    if (!preset || preset.resolve(allModels).length < 2) return '';
     return `<a href="#compare/${id}" class="hero-preset-link"
       data-track-event="preset_click"
       data-track-prop-preset="${id}"
@@ -3447,6 +3439,7 @@ function buildPresets() {
     card.addEventListener('click', () => selectPreset(preset.id));
     container.appendChild(card);
   }
+  renderCompareSource();
 }
 
 function selectPreset(presetId) {
@@ -3460,6 +3453,7 @@ function selectPreset(presetId) {
   );
   renderCompareBar();
   renderCompareTable();
+  renderCompareSource();
 }
 
 // Navigate to compare with a specific preset (from hero links)
@@ -3617,6 +3611,7 @@ function renderCompareTable() {
     html += '<tr>';
     html += `<td>
       <div class="compare-model-name" onclick="openModal('${escAttr(r.model.id)}')">${escHtml(r.model.name)}</div>
+      ${isAwaitingRank(r.model.id) ? `<div class="compare-awaiting">${tr('awaitingRank')}</div>` : ''}
       <div class="compare-model-provider">
         <span class="compare-chip-dot" style="background:${r.provInfo.logo_color || '#666'};display:inline-block;vertical-align:middle;margin-right:4px"></span>
         ${escHtml(r.provInfo.name || r.provider?.provider_id || '—')}

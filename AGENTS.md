@@ -190,6 +190,7 @@ Use static files for simple lookups. Use FastAPI for complex filtering when avai
 ## Data freshness
 
 - Updated weekly via `bash scripts/update-litellm.sh`
+- `/data/rankings.json`: flagship, coding, reasoning, image and video lists, ordered by the Arena leaderboard (CC BY 4.0)
 - `updated_at` field on each model and in index root
 - Prices are approximate — verify on provider's website before production use
 - Some providers (HuggingFace inference, Replicate) may have variable pricing

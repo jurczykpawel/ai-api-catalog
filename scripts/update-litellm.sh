@@ -119,6 +119,9 @@ python3 "$SCRIPT_DIR/merge-data.py" \
 
 python3 "$SCRIPT_DIR/validate-schema.py" "$DATA_DIR/models.json"
 
+# Compare presets (data/rankings.json); on failure the last good lists stay
+fetch_with_retry "Rankings" python3 "$SCRIPT_DIR/build-rankings.py" "$DATA_DIR/models.json" "$DATA_DIR/rankings.json"
+
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo "✓ Gotowe! Katalog zaktualizowany."
