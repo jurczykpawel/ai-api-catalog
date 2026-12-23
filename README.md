@@ -73,6 +73,10 @@ export RUNWAY_API_KEY=key_xxx       # Enable Runway fetch
 export OR_NOTIFY_WEBHOOK=https://...  # Discord/Slack alert if OpenRouter API changes
 ```
 
+**New model radar:** besides the most downloaded models, `fetch-huggingface.py` adds base models created in the last 30 days by known AI labs or trending on HuggingFace (no quantizations, fine-tunes or adapters). A found model stays in the catalog until it is removed from HuggingFace.
+
+**News radar:** `python3 scripts/news-radar.py` collects article titles and links (never article text) from lab and tech-media feeds. It runs daily in GitHub Actions and needs no API keys.
+
 After updating:
 
 ```bash
@@ -91,6 +95,7 @@ ai-api-catalog/
 │   ├── models-manual.json      # Hand-curated models: video, image, audio, niche LLMs
 │   ├── providers.json          # Provider metadata: name, logo color, type
 │   ├── categories.json         # Categories with icons and EN/PL translations
+│   ├── news.json               # Generated — model news from the last 30 days
 │   ├── provider-patches.json   # Manual provider additions for specific model IDs
 │   └── *-raw.json              # Raw API responses (auto-fetched, do not edit)
 ├── scripts/
@@ -98,9 +103,10 @@ ai-api-catalog/
 │   ├── merge-data.py           # Merges all sources into models.json
 │   ├── validate-schema.py      # JSON schema validation before deploy
 │   ├── model-radar.py          # Detects new models vs last snapshot
+│   ├── news-radar.py           # Collects model news (title, link, source, date) into data/news.json
 │   ├── fetch-openrouter.py     # OpenRouter (640+ models, frontend + v1 fallback)
 │   ├── fetch-fal.py            # fal.ai (700+ models)
-│   ├── fetch-huggingface.py    # HuggingFace Inference API
+│   ├── fetch-huggingface.py    # HuggingFace: most downloaded + new open-source model radar
 │   ├── fetch-aimlapi.py        # AIMLAPI
 │   ├── fetch-replicate.py      # Replicate (requires token)
 │   ├── fetch-fireworks.py      # Fireworks AI (requires key)
@@ -219,7 +225,7 @@ For models that exist in LiteLLM but are missing a provider entry, use `data/pro
 - [x] Free API detection (`free_type: open` vs `tier`)
 - [x] OSS/local availability auto-detection
 - [x] Model Radar — weekly diff and change detection
-- [x] AI News Radar — daily RSS → Claude → Discord
+- [x] AI News Radar — daily collection of model news (no LLM, no API keys)
 - [ ] Price change history (track over time)
 - [ ] Affiliate links (OpenRouter, Replicate, fal.ai, ElevenLabs, piapi.ai)
 - [ ] Email alerts for price changes

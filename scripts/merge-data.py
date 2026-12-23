@@ -226,6 +226,8 @@ HF_PIPELINE_MAP = {
     "text2text-generation":         "llm",
     "feature-extraction":           "embedding",
     "audio-generation":             "music_generation",
+    "image-text-to-text":           "llm",
+    "image-to-image":               "image_generation",
 }
 
 # HF model ID → nasz internal ID (najważniejsze modele)
