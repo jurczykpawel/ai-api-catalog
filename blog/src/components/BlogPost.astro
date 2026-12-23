@@ -68,7 +68,7 @@ const publisher = { '@type': 'Organization', name: 'TechSkills Academy', url: 'h
             )}
           </div>
         ))}
-        {models.some((m) => m.offers.some((o) => o.price)) && <p class="small">{c.prices} {dataUpdated}.</p>}
+        {models.some((m) => m.offers.some((o) => o.price)) && <p class="small">{c.prices}: {formatDate(new Date(dataUpdated), locale)}.</p>}
       </section>
     )}
     <section aria-labelledby="sources">
