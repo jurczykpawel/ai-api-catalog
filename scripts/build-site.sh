@@ -25,7 +25,7 @@ V=$(date -u +%Y%m%d%H%M) perl -pi -e "s/fetch\('(data\/[^']*)'\)/fetch('\$1?v=\$
 
 # The catalog links the blog only when there is something to read.
 if compgen -G "$BLOG/blog/*.html" >/dev/null; then
-  perl -pi -e 's|<!-- BLOG-LINK -->|<a href="/en/blog" class="nav-link" id="nav-blog">Blog</a>|' "$OUT/index.html"
+  perl -pi -e 's|<!-- BLOG-LINK -->|<a href="/en/blog" class="nav-link nav-blog" id="nav-blog">Blog</a>|' "$OUT/index.html"
   grep -q 'id="nav-blog"' "$OUT/index.html" || { echo "index.html lost its BLOG-LINK marker" >&2; exit 1; }
 fi
 echo "Site assembled in $OUT"
