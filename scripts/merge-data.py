@@ -129,7 +129,7 @@ OR_TO_INTERNAL_ID = {
     "openai/o4-mini":                   "o4-mini",
     "openai/o3-pro":                    "o3-pro",
     "openai/chatgpt-4o-latest":         "chatgpt-4o-latest",
-    "anthropic/claude-opus-4":          "claude-opus-4-6",
+    "anthropic/claude-opus-4":          "claude-opus-4",
     "anthropic/claude-sonnet-4-5":      "claude-sonnet-4-5",
     "anthropic/claude-3-5-sonnet":      "claude-3-5-sonnet",
     "anthropic/claude-3-5-haiku":       "claude-3-5-haiku",
@@ -139,9 +139,7 @@ OR_TO_INTERNAL_ID = {
     "google/gemini-2.0-flash-lite":     "gemini-gemini-2-0-flash-lite",
     "google/gemini-1.5-pro":            "gemini-gemini-1-5-pro",
     "google/gemini-1.5-flash":          "gemini-gemini-1-5-flash",
-    "mistralai/mistral-large-2411":     "mistral-mistral-large-latest",
-    "mistralai/mistral-small-3.1":      "mistral-mistral-small-latest",
-    "deepseek/deepseek-chat":           "deepseek-deepseek-chat",
+    "deepseek/deepseek-chat":           "deepseek-chat",
     "deepseek/deepseek-r1":             "deepseek-reasoner",
     "x-ai/grok-3":                      "xai-grok-3",
     "x-ai/grok-3-mini":                 "xai-grok-3-mini",
@@ -247,11 +245,6 @@ FAL_TO_INTERNAL = {
     "fal-ai/ideogram/v2":                 "ideogram-v2",
     "fal-ai/recraft-v3":                  "recraft-v3",
     "fal-ai/playground-v25":              "playground-v25",
-    "fal-ai/aura-flow":                   "flux-1-dev",
-    "fal-ai/luma-dream-machine":          "luma-ray-2",
-    "fal-ai/luma-dream-machine/image-to-video": "luma-ray-2",
-    "fal-ai/minimax/video-01":            "hailuo-2-3",
-    "fal-ai/sora":                        "sora-2",
 }
 
 # HuggingFace pipeline_tag → nasza category
@@ -285,12 +278,8 @@ HF_TO_INTERNAL = {
     "google/gemma-3-27b-it":                        "gemma-3-27b",
     "google/gemma-3-12b-it":                        "gemma-3-12b",
     "google/gemma-3-4b-it":                         "gemma-3-4b",
-    "Qwen/Qwen2.5-72B-Instruct":                    "qwen3-235b",
     "microsoft/phi-4":                              "phi-4",
-    "openai/whisper-large-v3":                      "whisper-large-v3-turbo",
     "openai/whisper-large-v3-turbo":                "whisper-large-v3-turbo",
-    "sentence-transformers/all-MiniLM-L6-v2":       "text-embedding-ada-002",
-    "thenlper/gte-large":                           "nomic-embed",
 }
 
 # HF library_name → local_tool
@@ -330,15 +319,13 @@ AIMLAPI_FEAT_CAP = {
 AIMLAPI_TO_INTERNAL = {
     "openai/gpt-4o":                    "gpt-4o",
     "openai/gpt-4o-mini":               "gpt-4o-mini",
-    "anthropic/claude-opus-4":          "claude-opus-4-6",
+    "anthropic/claude-opus-4":          "claude-opus-4",
     "anthropic/claude-sonnet-4-5":      "claude-sonnet-4-5",
     "google/gemini-2.5-pro":            "gemini-gemini-2-5-pro",
     "google/gemini-2.0-flash":          "gemini-gemini-2-0-flash",
     "black-forest-labs/flux-pro":       "flux-1-pro",
     "black-forest-labs/flux-dev":       "flux-1-dev",
     "black-forest-labs/flux-schnell":   "flux-1-schnell",
-    "openai/whisper-1":                 "whisper-large-v3-turbo",
-    "openai/sora":                      "sora-2",
 }
 
 
@@ -593,6 +580,7 @@ def parse_fal(fal_data: dict) -> list:
         if internal_id in by_id:
             # Scalamy capabilities wariantów tego samego modelu
             existing = by_id[internal_id]
+            existing["name"] = existing["name"] or display_name
             existing_caps = set(existing.get("capabilities", []))
             existing_caps.update(caps)
             existing["capabilities"] = sorted(existing_caps)
@@ -622,6 +610,9 @@ def parse_fal(fal_data: dict) -> list:
                     }
                 ]
             }
+
+    for model in by_id.values():
+        model["name"] = model["name"] or model["id"].replace("-", " ").title()
 
     return list(by_id.values())
 
@@ -875,6 +866,10 @@ def _or_paid_slugs(raw_models: list) -> set:
     return paid
 
 
+def _or_is_free(data: dict) -> bool:
+    return (data.get("id") or data.get("slug", "")).endswith(":free") or bool((data.get("endpoint") or {}).get("is_free"))
+
+
 def _or_display_price(items: list, category: str) -> dict | None:
     """Cheapest output price from OR's display_pricing; None when nothing there is paid."""
     paid = [i for i in items if float(i.get("price") or 0) > 0]
@@ -919,8 +914,10 @@ def parse_openrouter(or_data: dict) -> list:
 
     # Pass 1: zbierz płatne slugi (do detekcji free_type)
     paid_slugs = _or_paid_slugs(raw_models)
+    free_slugs = {(m.get("id") or m.get("slug", "")).removesuffix(":free")
+                  for m in raw_models if _or_is_free(m) and not m.get("hidden")}
 
-    for data in sorted(raw_models, key=lambda m: OR_VARIANT_ORDER.get(_or_variant(m), 0)):
+    for data in sorted(raw_models, key=lambda m: (_or_is_free(m), OR_VARIANT_ORDER.get(_or_variant(m), 0))):
         # Obsługa obu formatów: v1 używa 'id', frontend używa 'slug'
         model_id_or = data.get("id") or data.get("slug", "")
         if not model_id_or:
@@ -935,13 +932,9 @@ def parse_openrouter(or_data: dict) -> list:
             continue
 
         # Wariant :free → strip suffix, zapamiętaj flagę (tylko w v1 API)
-        is_free_tier = model_id_or.endswith(":free")
-        model_id_base = model_id_or[:-5] if is_free_tier else model_id_or
-
-        # Frontend API: is_free w endpoint
+        is_free_tier = _or_is_free(data)
+        model_id_base = model_id_or.removesuffix(":free")
         endpoint = data.get("endpoint") or {}
-        if endpoint.get("is_free"):
-            is_free_tier = True
 
         # Modalities — frontend API ma je bezpośrednio, v1 API pod 'architecture'
         arch = data.get("architecture", {})
@@ -1007,6 +1000,9 @@ def parse_openrouter(or_data: dict) -> list:
                     pricing["output_per_1m"] = round(completion_cost * 1_000_000, 4)
         except (ValueError, TypeError):
             pass
+
+        # The merge keeps the ordinary entry, so it carries the free tier of its pair
+        free_api = free_api or model_id_base in free_slugs
 
         # Reaches the catalog only when the model has no ordinary entry
         if _or_variant(data) == "batch":
@@ -1268,21 +1264,19 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
         norm = re.sub(r'\b20\d{6}\b', '', norm)
         # Strip parenthetical content: "(2024-10-22)", "(preview)", etc.
         norm = re.sub(r'\([^)]*\)', '', norm)
-        # Sort tokens for word-order invariance on short model names
-        # "claude haiku 4 5" == "claude 4 5 haiku" after sort
-        tokens = norm.split()
-        norm = ' '.join(sorted(tokens))
-        norm = re.sub(r'\s+', ' ', norm).strip()
-        if norm not in by_norm_name:
-            by_norm_name[norm] = m
+        # Word order does not matter ("claude haiku 4 5" == "claude 4 5 haiku"),
+        # the order of numbers does ("glm 4 5" != "glm 5 4")
+        key = (tuple(sorted(norm.split())), tuple(re.findall(r'\d+', norm)))
+        if key not in by_norm_name:
+            by_norm_name[key] = m
         else:
-            existing = by_norm_name[norm]
+            existing = by_norm_name[key]
             prio_existing = SOURCE_PRIORITY.get(existing.get("source", ""), 99)
             prio_new      = SOURCE_PRIORITY.get(m.get("source", ""), 99)
             # Wyższy priorytet wygrywa (niższy numer)
             if prio_new < prio_existing:
                 winner, loser = m, existing
-                by_norm_name[norm] = winner
+                by_norm_name[key] = winner
             else:
                 winner, loser = existing, m
             # Jeśli zwycięzca ma slug-like (lowercase) nazwę, a przegrany ma proper-case — używamy lepszej
@@ -1291,13 +1285,10 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
                 return any(c.isupper() for c in name)
             if not _has_proper_case(winner.get("name", "")) and _has_proper_case(loser.get("name", "")):
                 winner["name"] = loser["name"]
-            # The match above ignores word order, so "GPT 4.5" meets "GPT 5.4": a name moves
-            # over only when the numbers agree
-            if re.findall(r"\d+", loser["name"]) == re.findall(r"\d+", winner["name"]):
-                if loser.get("_hand_named") and not winner.get("_hand_named"):
-                    winner["name"], winner["_hand_named"] = loser["name"], True
-                if loser.get("_or_name"):  # without "(older v0613)": the other entry's marker
-                    winner.setdefault("_or_name", re.sub(r"\s*\([^)]*\)", "", loser["_or_name"]))
+            if loser.get("_hand_named") and not winner.get("_hand_named"):
+                winner["name"], winner["_hand_named"] = loser["name"], True
+            if loser.get("_or_name"):  # without "(older v0613)": the other entry's marker
+                winner.setdefault("_or_name", re.sub(r"\s*\([^)]*\)", "", loser["_or_name"]))
             _add_capabilities(winner, loser)
             # Doklejamy unikalne providery z przegranego
             winner_pids = {p["provider_id"] for p in winner.get("providers", [])}

@@ -149,7 +149,7 @@ class Names(unittest.TestCase):
         for slug, name in (("openai/gpt-4.5", "OpenAI: GPT 4.5"), ("openai/gpt-5.4-0314", "OpenAI: GPT 5.4 (older)")):
             other = parse(raw(slug, ["text"], name=name))
             self.assertEqual(self.names([self.listed("gpt-5-4", "Gpt 5.4")], other),
-                             ["Gpt 5.4" if "4.5" in name else "GPT 5.4"], name)
+                             ["GPT 4.5", "Gpt 5.4"] if "4.5" in name else ["GPT 5.4"], name)
 
     def test_hand_written_name_comes_first(self):
         other = parse(raw("anthropic/claude-opus-5.6", ["text"], name="Anthropic: Claude Opus 5.6"))
