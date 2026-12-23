@@ -30,6 +30,13 @@ errors = []
 warnings = []
 
 
+def has_price(pricing: dict) -> bool:
+    if "input_per_1m" in pricing:
+        return bool(pricing["input_per_1m"])
+    return any(isinstance(v, (int, float)) and v > 0
+               for k, v in pricing.items() if k != "output_per_1m")
+
+
 def validate(path: str):
     data_path = Path(path)
     if not data_path.exists():
@@ -132,13 +139,14 @@ def validate(path: str):
         for model in models:
             for prov in model.get("providers", []):
                 cur_prices[(model.get("id"), prov.get("provider_id"))] = \
-                    (prov.get("pricing") or {}).get("input_per_1m")
+                    prov.get("pricing") or {}
+        # Cena w innej jednostce (np. per_minute) to nadal cena, nie utrata
         zeroed = [
             (key, old) for key, old in prev_prices.items()
-            if key in cur_prices and not cur_prices[key]  # None lub 0
+            if key in cur_prices and not has_price(cur_prices[key])
         ]
         for (mid, pid), old in zeroed[:20]:
-            warnings.append(f"Cena input wyzerowana: {mid}@{pid} ({old} → {cur_prices[(mid, pid)]})")
+            warnings.append(f"Cena input wyzerowana: {mid}@{pid} ({old} → {cur_prices[(mid, pid)].get('input_per_1m')})")
         threshold = max(20, int(0.05 * len(prev_prices)))
         if len(zeroed) > threshold:
             errors.append(
