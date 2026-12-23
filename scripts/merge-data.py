@@ -99,6 +99,25 @@ OR_MODALITY_TO_CATEGORY = {
     "text+image->image":         "image_generation",
 }
 
+# Outputs without text that have their own category
+OR_OUTPUT_TO_CATEGORY = {
+    "video":         "video_generation",
+    "speech":        "audio_tts",
+    "transcription": "audio_stt",
+    "embeddings":    "embedding",
+    "rerank":        "embedding",
+}
+
+# OR display_pricing unit → (our pricing key, factor)
+OR_UNIT_TO_PRICE = {
+    "/image":        ("per_image", 1),
+    "/megapixel":    ("per_megapixel", 1),
+    "/minute":       ("per_minute", 1),
+    "/hour":         ("per_minute", 1 / 60),
+    "/M characters": ("per_1m_chars", 1),
+    "/song":         ("per_song", 1),
+}
+
 # ── OR model ID → nasz internal ID (deduplication z LiteLLM) ────
 OR_TO_INTERNAL_ID = {
     "openai/gpt-4o":                    "gpt-4o",
@@ -834,6 +853,38 @@ def _or_paid_slugs(raw_models: list) -> set:
     return paid
 
 
+def _or_display_price(items: list, category: str) -> dict | None:
+    """Cheapest output price from OR's display_pricing; None when nothing there is paid."""
+    paid = [i for i in items if float(i.get("price") or 0) > 0]
+    if not paid:
+        return None
+    units = dict(OR_UNIT_TO_PRICE)
+    if category == "video_generation":
+        units["/second"] = ("per_second", 1)
+    elif category == "audio_stt":
+        units["/second"] = ("per_minute", 60)
+    offers = []
+    for item in paid:
+        sku = item.get("sku_label", "")
+        # Inputs and add-ons are not the price of an output
+        if item.get("unitLabel") not in units or re.search(r"input|reference image|keyterms|style creation|above", sku, re.I):
+            continue
+        key, factor = units[item["unitLabel"]]
+        named = re.search(r"\((\d+p|\dK)\)", sku)
+        for tier in item.get("tiers") or [{"price": item["price"], "sku_label": named and named[1]}]:
+            value = float(tier["price"]) * item.get("displayMultiplier", 1) * factor
+            if value > 0:
+                offers.append((key, round(value, 6), tier.get("sku_label")))
+    if not offers:
+        return {"notes": "Check openrouter.ai for pricing"}
+    order = [key for key, _ in units.values()]
+    key, value, resolution = min(offers, key=lambda o: (order.index(o[0]), o[1]))
+    pricing = {key: value}
+    if key == "per_second" and resolution:
+        pricing["notes"] = resolution
+    return pricing
+
+
 def parse_openrouter(or_data: dict) -> list:
     """Konwertuje OpenRouter API JSON do naszego formatu.
 
@@ -883,6 +934,8 @@ def parse_openrouter(or_data: dict) -> list:
                 category = "image_generation"
             elif "audio" in out_mod:
                 category = "audio_tts"
+            elif "text" not in out_mod:
+                category = next((OR_OUTPUT_TO_CATEGORY[o] for o in out_mod if o in OR_OUTPUT_TO_CATEGORY), "llm")
             else:
                 category = "llm"
 
@@ -897,7 +950,14 @@ def parse_openrouter(or_data: dict) -> list:
             image_out_cost = float(p.get("image_output", 0) or 0)
             has_pricing = bool(p)  # Tylko jeśli mamy jakiekolwiek dane cennikowe
 
-            if category == "image_generation" and image_out_cost > 0:
+            # Zero token prices on a paid model: the real price is per second, image etc.
+            unit_price = None
+            if not free_api and prompt_cost == 0 and completion_cost == 0:
+                unit_price = _or_display_price(p.get("display_pricing") or [], category)
+
+            if unit_price:
+                pricing = unit_price
+            elif category == "image_generation" and image_out_cost > 0:
                 # OR image models: szukaj cents_per_image_output w pricing_json
                 pricing_json = endpoint.get("pricing_json") or {}
                 per_image_cents = None
@@ -933,6 +993,8 @@ def parse_openrouter(or_data: dict) -> list:
         caps = []
         if "image" in input_mod:
             caps.append("vision")
+            if category == "video_generation":
+                caps.append("image_to_video")
         params = (endpoint.get("supported_parameters") or
                   data.get("supported_parameters") or [])
         if "tools" in params or "tool_choice" in params:
@@ -985,6 +1047,12 @@ def parse_openrouter(or_data: dict) -> list:
         })
 
     return models
+
+
+def _add_capabilities(target: dict, source: dict) -> None:
+    """A second entry for the same model adds its capabilities, never removes any."""
+    if source.get("capabilities") and source.get("category") == target.get("category"):
+        target["capabilities"] = sorted(set(target.get("capabilities") or []) | set(source["capabilities"]))
 
 
 def _infer_capabilities(models: list) -> None:
@@ -1076,6 +1144,7 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
         else:
             # Doklejamy provider do istniejącego modelu
             existing = result_by_id[m["id"]]
+            _add_capabilities(existing, m)
             existing_pids = {p["provider_id"] for p in existing["providers"]}
             for prov in m["providers"]:
                 if prov["provider_id"] not in existing_pids:
@@ -1091,6 +1160,7 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
 
             if internal_id in result_by_id:
                 existing = result_by_id[internal_id]
+                _add_capabilities(existing, m)
                 existing_pids = {p["provider_id"] for p in existing.get("providers", [])}
                 for prov in m.get("providers", []):
                     if prov["provider_id"] not in existing_pids:
@@ -1190,6 +1260,7 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
                 return any(c.isupper() for c in name)
             if not _has_proper_case(winner.get("name", "")) and _has_proper_case(loser.get("name", "")):
                 winner["name"] = loser["name"]
+            _add_capabilities(winner, loser)
             # Doklejamy unikalne providery z przegranego
             winner_pids = {p["provider_id"] for p in winner.get("providers", [])}
             for prov in loser.get("providers", []):

@@ -106,6 +106,8 @@ Returns the complete model object including all providers with pricing, URLs, av
 | `per_video_6s` | USD per 6-second video clip |
 | `per_minute` | USD per minute (audio) |
 | `per_song` | USD per song |
+| `per_megapixel` | USD per megapixel of output |
+| `per_1m_chars` | USD per 1M characters (speech) |
 | `notes` | Free-text pricing (no numeric comparison possible) |
 
 ---
