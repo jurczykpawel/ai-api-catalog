@@ -19,29 +19,16 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Cache-bust data URLs in index.html
-        run: |
-          V=$(date -u +%Y%m%d%H%M)
-          sed -i "s|fetch('data/\([^']*\)')|fetch('data/\1?v=$V')|g" index.html
-          echo "Cache-bust version: $V"
-          grep -o "fetch('data/[^']*')" index.html | head -5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: blog/package-lock.json
 
-      - name: Prepare dist (exclude oversized raw scrape files)
-        # CF Pages 25 MiB per-file limit. *-raw.json są intermediate dane scrapingu,
-        # nie referowane przez index.html — wystarczą {categories,models,providers}.json.
+      - name: Assemble the site (catalog + blog) in dist
         run: |
-          mkdir -p dist
-          rsync -a \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='.pre-commit-config.yaml' \
-            --exclude='__pycache__' \
-            --exclude='*.pyc' \
-            --exclude='data/*-raw.json' \
-            --exclude='data/models-snapshot.json' \
-            --exclude='data/models-index.json' \
-            --exclude='data/models-manual.json' \
-            ./ dist/
+          npm ci --prefix blog
+          bash scripts/build-site.sh dist
           du -sh dist/
 
       - name: Deploy to Cloudflare Pages
