@@ -1,15 +1,15 @@
 {
   "updated_at": "2026-12-23",
   "source_counts": {
-    "fal": 725,
-    "openrouter": 919,
+    "fal": 728,
+    "openrouter": 924,
     "replicate": 330,
-    "bedrock": 57,
+    "bedrock": 56,
     "huggingface": 85,
     "manual": 73,
     "fireworks": 120,
     "opencode": 26,
-    "litellm": 673,
+    "litellm": 674,
     "news-radar": 7,
     "piapi": 2,
     "wavespeed": 2,
@@ -17,10 +17,10 @@
     "runway": 2
   },
   "update_stats": {
-    "added": 20,
-    "removed": 5,
-    "updated": 213,
-    "unchanged": 2791
+    "added": 8,
+    "removed": 0,
+    "updated": 29,
+    "unchanged": 2995
   },
   "models": [
     {
@@ -4052,7 +4052,7 @@
       "id": "hf-chotu-tts-v0-3",
       "name": "Chotu TTS v0.3",
       "category": "audio_tts",
-      "description": "Open-source model on HuggingFace. 2,557 downloads · 358 likes. License: apache-2.0.",
+      "description": "Open-source model on HuggingFace. 2,557 downloads · 361 likes. License: apache-2.0.",
       "tags": [
         "open-source",
         "local"
@@ -5204,11 +5204,8 @@
       "id": "claude-opus-4",
       "name": "Claude Opus 4",
       "category": "llm",
-      "description": "Anthropic Claude Opus 4 on Amazon Bedrock.",
-      "tags": [
-        "anthropic",
-        "claude"
-      ],
+      "description": "Claude Opus 4 is benchmarked as the world’s best coding model, at time of release, bringing sustained performance on complex, long-running tasks and agent workflows. It sets new benchmarks in software engineering, achieving leading results on SWE-bench (72.5%) and Terminal-bench (43.2%). Opus 4 s...",
+      "tags": [],
       "capabilities": [
         "computer_use",
         "function_calling",
@@ -5216,19 +5213,17 @@
         "reasoning",
         "vision"
       ],
-      "open_source": false,
-      "local_available": false,
-      "pricing": {
-        "input_per_1m": 15.0,
-        "output_per_1m": 75.0,
-        "cache_write_per_1m": 18.75,
-        "cache_read_per_1m": 1.5
-      },
-      "url": "https://aws.amazon.com/bedrock/claude/",
+      "context_k": 200,
       "updated_at": "2026-12-23",
-      "source": "bedrock",
-      "context_k": null,
+      "source": "openrouter",
       "providers": [
+        {
+          "provider_id": "openrouter",
+          "pricing": {},
+          "url": "https://openrouter.ai/anthropic/claude-opus-4",
+          "affiliate_url": "https://openrouter.ai/?ref=tsa",
+          "available": true
+        },
         {
           "provider_id": "bedrock",
           "pricing": {
@@ -7742,7 +7737,7 @@
       "id": "hf-cohere-transcribe-2-0",
       "name": "Cohere Transcribe 2.0",
       "category": "audio_stt",
-      "description": "Open-source model on HuggingFace. 55,953 downloads · 1,338 likes. License: apache-2.0.",
+      "description": "Open-source model on HuggingFace. 55,953 downloads · 1,339 likes. License: apache-2.0.",
       "tags": [
         "open-source",
         "local"
@@ -9021,7 +9016,9 @@
           },
           "url": "https://openrouter.ai/~perplexity/pplx-decider-flash-latest",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
-          "available": true
+          "available": true,
+          "free_api": true,
+          "free_type": "tier"
         }
       ],
       "first_seen_at": "2026-10-17"
@@ -9119,7 +9116,9 @@
           },
           "url": "https://openrouter.ai/~perplexity/pplx-decider-latest",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
-          "available": true
+          "available": true,
+          "free_api": true,
+          "free_type": "tier"
         }
       ],
       "first_seen_at": "2026-10-15"
@@ -9530,6 +9529,33 @@
       "first_seen_at": "2026-04-22"
     },
     {
+      "id": "deepseek-deepseek-chat",
+      "name": "Deepseek Chat",
+      "category": "llm",
+      "description": "Deepseek Deepseek Chat — chat model.",
+      "description_pl": "Model Deepseek — chat.",
+      "tags": [],
+      "capabilities": [
+        "function_calling"
+      ],
+      "context_k": 131,
+      "updated_at": "2026-12-23",
+      "source": "litellm",
+      "providers": [
+        {
+          "provider_id": "deepseek",
+          "pricing": {
+            "input_per_1m": 0.28,
+            "output_per_1m": 0.42
+          },
+          "url": "https://api-docs.deepseek.com/quick_start/pricing",
+          "affiliate_url": null,
+          "available": true
+        }
+      ],
+      "first_seen_at": "2026-04-22"
+    },
+    {
       "id": "deepseek-deepseek-coder",
       "name": "Deepseek Coder",
       "category": "llm",
@@ -9875,8 +9901,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0.02,
-            "output_per_1m": 0.1
+            "input_per_1m": 0.01,
+            "output_per_1m": 0.12
           },
           "url": "https://openrouter.ai/~deepseek/deepseek-flash-latest",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -10626,43 +10652,6 @@
       "first_seen_at": "2026-03-08"
     },
     {
-      "id": "deepseek-deepseek-chat",
-      "name": "DeepSeek V3",
-      "category": "llm",
-      "description": "Deepseek Deepseek Chat — chat model.",
-      "description_pl": "Model Deepseek — chat.",
-      "tags": [],
-      "capabilities": [
-        "function_calling"
-      ],
-      "context_k": 131,
-      "updated_at": "2026-12-23",
-      "source": "litellm",
-      "providers": [
-        {
-          "provider_id": "deepseek",
-          "pricing": {
-            "input_per_1m": 0.28,
-            "output_per_1m": 0.42
-          },
-          "url": "https://api-docs.deepseek.com/quick_start/pricing",
-          "affiliate_url": null,
-          "available": true
-        },
-        {
-          "provider_id": "openrouter",
-          "pricing": {
-            "input_per_1m": 0.2574,
-            "output_per_1m": 1.0287
-          },
-          "url": "https://openrouter.ai/deepseek/deepseek-chat",
-          "affiliate_url": "https://openrouter.ai/?ref=tsa",
-          "available": true
-        }
-      ],
-      "first_seen_at": "2026-04-22"
-    },
-    {
       "id": "fireworks-deepseek-v3-0324",
       "name": "Deepseek V3 03-24",
       "category": "llm",
@@ -11283,8 +11272,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0.7149,
-            "output_per_1m": 1.4297
+            "input_per_1m": 0.6947,
+            "output_per_1m": 1.5298
           },
           "url": "https://openrouter.ai/deepseek/deepseek-v4-pro",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -11427,8 +11416,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0.045,
-            "output_per_1m": 0.25
+            "input_per_1m": 0.04,
+            "output_per_1m": 0.555
           },
           "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -11476,8 +11465,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0.02,
-            "output_per_1m": 0.1
+            "input_per_1m": 0.01,
+            "output_per_1m": 0.12
           },
           "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -20960,6 +20949,30 @@
       "first_seen_at": "2026-04-22"
     },
     {
+      "id": "google-gemini-2-5-pro-preview-05-06",
+      "name": "Gemini 2.5 Pro Preview 05-06",
+      "category": "llm",
+      "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through responses with enhanced accuracy and nuanced context handling. Gemini 2.5 Pro achieves top-tier perfor...",
+      "tags": [],
+      "capabilities": [
+        "reasoning",
+        "vision"
+      ],
+      "context_k": 1049,
+      "updated_at": "2026-12-23",
+      "source": "openrouter",
+      "providers": [
+        {
+          "provider_id": "openrouter",
+          "pricing": {},
+          "url": "https://openrouter.ai/google/gemini-2.5-pro-preview-05-06",
+          "affiliate_url": "https://openrouter.ai/?ref=tsa",
+          "available": true
+        }
+      ],
+      "first_seen_at": "2026-12-23"
+    },
+    {
       "id": "google-gemini-2-5-pro-preview",
       "name": "Gemini 2.5 Pro Preview 06-05",
       "category": "llm",
@@ -23154,6 +23167,36 @@
       "first_seen_at": "2026-12-19"
     },
     {
+      "id": "vertex_ai-gemini-helium-cyber-permissive",
+      "name": "Gemini Helium Cyber Permissive",
+      "category": "llm",
+      "description": "Google Gemini Helium Cyber Permissive — chat model.",
+      "description_pl": "Model Google — chat.",
+      "tags": [],
+      "capabilities": [
+        "function_calling",
+        "reasoning",
+        "vision"
+      ],
+      "context_k": 1049,
+      "updated_at": "2026-12-23",
+      "source": "litellm",
+      "providers": [
+        {
+          "provider_id": "google",
+          "pricing": {
+            "input_per_1m": 1.5,
+            "output_per_1m": 7.5,
+            "per_minute": 0.0023
+          },
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+          "affiliate_url": null,
+          "available": true
+        }
+      ],
+      "first_seen_at": "2026-12-23"
+    },
+    {
       "id": "~google-gemini-helium-latest",
       "name": "Gemini Helium Latest",
       "category": "llm",
@@ -24348,8 +24391,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.0329,
+            "output_per_1m": 0.1206
           },
           "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -24415,8 +24458,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.1,
+            "output_per_1m": 0.29
           },
           "url": "https://openrouter.ai/google/gemma-4-31b-it",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -25010,6 +25053,40 @@
       "first_seen_at": "2026-04-22"
     },
     {
+      "id": "z-ai-glm-4-5",
+      "name": "GLM 4.5",
+      "category": "llm",
+      "description": "GLM-4.5 is our latest flagship foundation model, purpose-built for agent-based applications. It leverages a Mixture-of-Experts (MoE) architecture and supports a context length of up to 128k tokens. GLM-4.5 delivers significantly enhanced capabilities in reasoning, code generation, and agent align...",
+      "tags": [],
+      "capabilities": [
+        "function_calling",
+        "reasoning"
+      ],
+      "context_k": 131,
+      "updated_at": "2026-12-23",
+      "source": "openrouter",
+      "providers": [
+        {
+          "provider_id": "openrouter",
+          "pricing": {},
+          "url": "https://openrouter.ai/z-ai/glm-4.5",
+          "affiliate_url": "https://openrouter.ai/?ref=tsa",
+          "available": true
+        },
+        {
+          "provider_id": "fireworks",
+          "pricing": {
+            "input_per_1m": 0.55,
+            "output_per_1m": 2.19
+          },
+          "url": "https://fireworks.ai/models/fireworks/glm-4p5",
+          "affiliate_url": null,
+          "available": true
+        }
+      ],
+      "first_seen_at": "2026-12-23"
+    },
+    {
       "id": "z-ai-glm-4-5-air",
       "name": "GLM 4.5 Air",
       "category": "llm",
@@ -25592,8 +25669,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.0698,
+            "output_per_1m": 1.32
           },
           "url": "https://openrouter.ai/z-ai/glm-5.3",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -25829,16 +25906,6 @@
           "url": "https://huggingface.co/zai-org/GLM-5.4",
           "affiliate_url": null,
           "available": true
-        },
-        {
-          "provider_id": "fireworks",
-          "pricing": {
-            "input_per_1m": 0.55,
-            "output_per_1m": 2.19
-          },
-          "url": "https://fireworks.ai/models/fireworks/glm-4p5",
-          "affiliate_url": null,
-          "available": true
         }
       ],
       "open_source": true,
@@ -26065,7 +26132,9 @@
           },
           "url": "https://openrouter.ai/~z-ai/glm-latest",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
-          "available": true
+          "available": true,
+          "free_api": true,
+          "free_type": "tier"
         }
       ],
       "first_seen_at": "2026-08-20"
@@ -28355,6 +28424,38 @@
         }
       ],
       "first_seen_at": "2026-03-08"
+    },
+    {
+      "id": "openai-gpt-4-5-preview",
+      "name": "GPT-4.5",
+      "category": "llm",
+      "description": "GPT-4.5 (Preview) is a research preview of OpenAI’s latest language model, designed to advance capabilities in reasoning, creativity, and multi-turn conversation. It builds on previous iterations with improvements in world knowledge, contextual coherence, and the ability to follow user intent mor...",
+      "tags": [],
+      "capabilities": [
+        "vision"
+      ],
+      "context_k": 128,
+      "updated_at": "2026-12-23",
+      "source": "openrouter",
+      "providers": [
+        {
+          "provider_id": "openrouter",
+          "pricing": {},
+          "url": "https://openrouter.ai/openai/gpt-4.5-preview",
+          "affiliate_url": "https://openrouter.ai/?ref=tsa",
+          "available": true
+        },
+        {
+          "provider_id": "openai",
+          "pricing": {
+            "notes": "Check current pricing"
+          },
+          "url": "https://platform.openai.com/docs/models/gpt-4-5",
+          "affiliate_url": null,
+          "available": true
+        }
+      ],
+      "first_seen_at": "2026-12-23"
     },
     {
       "id": "gpt-4o",
@@ -34356,15 +34457,6 @@
           "available": true
         },
         {
-          "provider_id": "fal",
-          "pricing": {
-            "notes": "Check fal.ai for current pricing"
-          },
-          "url": "https://fal.ai/models/fal-ai/minimax/video-01",
-          "affiliate_url": "https://fal.ai?ref=tsa",
-          "available": true
-        },
-        {
           "provider_id": "piapi",
           "pricing": {
             "per_video_6s": 0.28,
@@ -35558,8 +35650,7 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "per_1m_chars": 4.0
           },
           "url": "https://openrouter.ai/heygen/heygen-voice-1-turbo",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -37465,6 +37556,31 @@
       "first_seen_at": "2026-05-21"
     },
     {
+      "id": "image-editing-baby-version",
+      "name": "Image Editing Baby Version",
+      "category": "image_generation",
+      "description": "Transform any person into their baby version, while preserving the original pose and expression with childlike features.",
+      "tags": [],
+      "capabilities": [
+        "image_editing"
+      ],
+      "context_k": null,
+      "updated_at": "2026-12-23",
+      "source": "fal",
+      "providers": [
+        {
+          "provider_id": "fal",
+          "pricing": {
+            "notes": "Check fal.ai for current pricing"
+          },
+          "url": "https://fal.ai/models/fal-ai/image-editing/baby-version",
+          "affiliate_url": "https://fal.ai?ref=tsa",
+          "available": true
+        }
+      ],
+      "first_seen_at": "2026-12-23"
+    },
+    {
       "id": "image-editing-background-change",
       "name": "Image Editing Background Change",
       "category": "image_generation",
@@ -38728,8 +38844,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.1,
+            "output_per_1m": 0.4
           },
           "url": "https://openrouter.ai/prime-intellect/intellect-4",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -43150,8 +43266,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.08,
+            "output_per_1m": 0.2
           },
           "url": "https://openrouter.ai/liquid/lfm-3-1.7b",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -48935,7 +49051,7 @@
       "id": "hf-matilda-quokka-1-40b",
       "name": "Matilda Quokka 1 40B",
       "category": "llm",
-      "description": "Open-source model on HuggingFace. 4,701 downloads · 485 likes. License: apache-2.0.",
+      "description": "Open-source model on HuggingFace. 4,701 downloads · 487 likes. License: apache-2.0.",
       "tags": [
         "open-source",
         "local"
@@ -49824,7 +49940,7 @@
           "pricing": {
             "notes": "Check fal.ai for current pricing"
           },
-          "url": "https://fal.ai/models/fal-ai/minimax/video-01/image-to-video",
+          "url": "https://fal.ai/models/fal-ai/minimax/video-01",
           "affiliate_url": "https://fal.ai?ref=tsa",
           "available": true
         }
@@ -52552,31 +52668,16 @@
       "first_seen_at": "2026-09-23"
     },
     {
-      "id": "mistral-mistral-large-latest",
+      "id": "mistralai-mistral-large-2411",
       "name": "Mistral Large 2411",
       "category": "llm",
-      "description": "Mistral Mistral Large Latest — chat model.",
-      "description_pl": "Model Mistral — chat.",
+      "description": "Mistral Large 2 2411 is an update of [Mistral Large 2](/mistralai/mistral-large) released together with [Pixtral Large 2411](/mistralai/pixtral-large-2411)\n\nIt provides a significant upgrade on the previous [Mistral Large 24.07](/mistralai/mistral-large-2407), with notable improvements in long co...",
       "tags": [],
-      "capabilities": [
-        "function_calling",
-        "reasoning",
-        "vision"
-      ],
-      "context_k": 1049,
+      "capabilities": [],
+      "context_k": 128,
       "updated_at": "2026-12-23",
-      "source": "litellm",
+      "source": "openrouter",
       "providers": [
-        {
-          "provider_id": "mistral",
-          "pricing": {
-            "input_per_1m": 0.7,
-            "output_per_1m": 2.1
-          },
-          "url": "https://docs.mistral.ai/models/mistral-large-4-0",
-          "affiliate_url": null,
-          "available": true
-        },
         {
           "provider_id": "openrouter",
           "pricing": {},
@@ -52585,7 +52686,7 @@
           "available": true
         }
       ],
-      "first_seen_at": "2026-04-22"
+      "first_seen_at": "2026-12-23"
     },
     {
       "id": "mistral-mistral-large-2512",
@@ -52847,6 +52948,35 @@
         }
       ],
       "first_seen_at": "2026-10-07"
+    },
+    {
+      "id": "mistral-mistral-large-latest",
+      "name": "Mistral Large Latest",
+      "category": "llm",
+      "description": "Mistral Mistral Large Latest — chat model.",
+      "description_pl": "Model Mistral — chat.",
+      "tags": [],
+      "capabilities": [
+        "function_calling",
+        "reasoning",
+        "vision"
+      ],
+      "context_k": 1049,
+      "updated_at": "2026-12-23",
+      "source": "litellm",
+      "providers": [
+        {
+          "provider_id": "mistral",
+          "pricing": {
+            "input_per_1m": 0.7,
+            "output_per_1m": 2.1
+          },
+          "url": "https://docs.mistral.ai/models/mistral-large-4-0",
+          "affiliate_url": null,
+          "available": true
+        }
+      ],
+      "first_seen_at": "2026-04-22"
     },
     {
       "id": "mistral-mistral-medium",
@@ -55328,7 +55458,7 @@
       "id": "hf-muse-glimmer-1-5-30b",
       "name": "Muse Glimmer 1.5 30B",
       "category": "llm",
-      "description": "Open-source model on HuggingFace. 45,627 downloads · 1,626 likes. License: apache-2.0.",
+      "description": "Open-source model on HuggingFace. 45,627 downloads · 1,629 likes. License: apache-2.0.",
       "tags": [
         "open-source",
         "local"
@@ -56701,7 +56831,7 @@
       "id": "hf-nemochonk-flash-422b-a24b-preview",
       "name": "NemoChonk Flash 422B A24B Preview",
       "category": "llm",
-      "description": "Open-source model on HuggingFace. 8,832 downloads · 909 likes. License: other.",
+      "description": "Open-source model on HuggingFace. 8,832 downloads · 911 likes. License: other.",
       "tags": [
         "open-source",
         "local"
@@ -56722,7 +56852,7 @@
       "id": "hf-nemochonk-nano-95b-a7b-preview",
       "name": "NemoChonk Nano 95B A7B Preview",
       "category": "llm",
-      "description": "Open-source model on HuggingFace. 34,632 downloads · 2,519 likes. License: other.",
+      "description": "Open-source model on HuggingFace. 34,632 downloads · 2,523 likes. License: other.",
       "tags": [
         "open-source",
         "local"
@@ -56873,15 +57003,15 @@
         "function_calling",
         "reasoning"
       ],
-      "context_k": 1000,
+      "context_k": 262,
       "updated_at": "2026-12-23",
       "source": "openrouter",
       "providers": [
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.25,
+            "output_per_1m": 2.0
           },
           "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -57009,8 +57139,7 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.042
           },
           "url": "https://openrouter.ai/nvidia/nemotron-3.5-decision-8b",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -57037,8 +57166,7 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.015
           },
           "url": "https://openrouter.ai/nvidia/nemotron-3.5-embed-1b",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -57087,15 +57215,15 @@
         "function_calling",
         "reasoning"
       ],
-      "context_k": 1000,
+      "context_k": 262,
       "updated_at": "2026-12-23",
       "source": "openrouter",
       "providers": [
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.02,
+            "output_per_1m": 0.096
           },
           "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -57196,8 +57324,7 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.05
           },
           "url": "https://openrouter.ai/nvidia/nemotron-3.5-rerank-8b",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -57246,15 +57373,15 @@
         "reasoning",
         "vision"
       ],
-      "context_k": 1000,
+      "context_k": 1049,
       "updated_at": "2026-12-23",
       "source": "openrouter",
       "providers": [
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.06,
+            "output_per_1m": 0.35
           },
           "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -57337,7 +57464,7 @@
       "id": "hf-nemotron-labs-cascade-3-30b-a3b",
       "name": "Nemotron Labs Cascade 3 30B A3B",
       "category": "llm",
-      "description": "Open-source model on HuggingFace. 14,012 downloads · 904 likes. License: other.",
+      "description": "Open-source model on HuggingFace. 14,012 downloads · 909 likes. License: other.",
       "tags": [
         "open-source",
         "local"
@@ -59796,6 +59923,32 @@
       "first_seen_at": "2026-04-22"
     },
     {
+      "id": "ovi",
+      "name": "Ovi",
+      "category": "video_generation",
+      "description": "Ovi can generate videos with audio from image and text inputs.",
+      "tags": [],
+      "capabilities": [
+        "image_to_video",
+        "text_to_video"
+      ],
+      "context_k": null,
+      "updated_at": "2026-12-23",
+      "source": "fal",
+      "providers": [
+        {
+          "provider_id": "fal",
+          "pricing": {
+            "notes": "Check fal.ai for current pricing"
+          },
+          "url": "https://fal.ai/models/fal-ai/ovi/image-to-video",
+          "affiliate_url": "https://fal.ai?ref=tsa",
+          "available": true
+        }
+      ],
+      "first_seen_at": "2026-12-23"
+    },
+    {
       "id": "replicate-ovi-i2v",
       "name": "Ovi I2V",
       "category": "video_generation",
@@ -60444,8 +60597,8 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "input_per_1m": 0.07,
+            "output_per_1m": 0.5
           },
           "url": "https://openrouter.ai/particle-ai/particle-1",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -61061,6 +61214,31 @@
         }
       ],
       "first_seen_at": "2026-04-22"
+    },
+    {
+      "id": "phota",
+      "name": "Phota",
+      "category": "image_generation",
+      "description": "Phota's model empowers developers, photographers, and creators with personalized photograph generation and editing.",
+      "tags": [],
+      "capabilities": [
+        "image_editing"
+      ],
+      "context_k": null,
+      "updated_at": "2026-12-23",
+      "source": "fal",
+      "providers": [
+        {
+          "provider_id": "fal",
+          "pricing": {
+            "notes": "Check fal.ai for current pricing"
+          },
+          "url": "https://fal.ai/models/fal-ai/phota/edit",
+          "affiliate_url": "https://fal.ai?ref=tsa",
+          "available": true
+        }
+      ],
+      "first_seen_at": "2026-12-23"
     },
     {
       "id": "phota-enhance",
@@ -72020,7 +72198,7 @@
       "id": "hf-relic-y2k-20b-chat",
       "name": "Relic Y2K 20B Chat",
       "category": "llm",
-      "description": "Open-source model on HuggingFace. 3,354 downloads · 458 likes. License: apache-2.0.",
+      "description": "Open-source model on HuggingFace. 3,354 downloads · 461 likes. License: apache-2.0.",
       "tags": [
         "open-source",
         "local"
@@ -73460,8 +73638,7 @@
         {
           "provider_id": "openrouter",
           "pricing": {
-            "input_per_1m": 0,
-            "output_per_1m": 0
+            "notes": "Check openrouter.ai for pricing"
           },
           "url": "https://openrouter.ai/fish-audio/s3-pro",
           "affiliate_url": "https://openrouter.ai/?ref=tsa",
@@ -81465,6 +81642,7 @@
       ],
       "capabilities": [
         "audio_generation",
+        "image_to_video",
         "text_to_video"
       ],
       "updated_at": "2026-03-08",
@@ -81518,6 +81696,15 @@
           },
           "url": "https://kie.ai",
           "affiliate_url": "https://kie.ai?ref=tsa",
+          "available": true
+        },
+        {
+          "provider_id": "fal",
+          "pricing": {
+            "notes": "Check fal.ai for current pricing"
+          },
+          "url": "https://fal.ai/models/fal-ai/veo3/image-to-video",
+          "affiliate_url": "https://fal.ai?ref=tsa",
           "available": true
         },
         {
@@ -85164,7 +85351,7 @@
       "id": "hf-whisper-base",
       "name": "Whisper Base",
       "category": "audio_stt",
-      "description": "Open-source model on HuggingFace. 4,863,844 downloads · 311 likes. License: apache-2.0.",
+      "description": "Open-source model on HuggingFace. 4,863,844 downloads · 312 likes. License: apache-2.0.",
       "tags": [
         "open-source",
         "local"
@@ -85263,6 +85450,15 @@
           "available": true
         },
         {
+          "provider_id": "huggingface",
+          "pricing": {
+            "notes": "Via HF Inference API — check hf.co/pricing"
+          },
+          "url": "https://huggingface.co/openai/whisper-large-v3",
+          "affiliate_url": null,
+          "available": true
+        },
+        {
           "provider_id": "opencode",
           "pricing": {
             "notes": "pricing unknown — update PRICING dict"
@@ -85272,6 +85468,9 @@
           "available": true
         }
       ],
+      "open_source": true,
+      "local_available": true,
+      "local_tool": "faster-whisper / whisper.cpp",
       "first_seen_at": "2026-05-02"
     },
     {
@@ -85355,7 +85554,7 @@
       "id": "hf-whisper-small",
       "name": "Whisper Small",
       "category": "audio_stt",
-      "description": "Open-source model on HuggingFace. 5,684,519 downloads · 651 likes. License: apache-2.0.",
+      "description": "Open-source model on HuggingFace. 5,684,519 downloads · 652 likes. License: apache-2.0.",
       "tags": [
         "open-source",
         "local"
