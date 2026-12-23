@@ -950,10 +950,13 @@ def parse_openrouter(or_data: dict) -> list:
             image_out_cost = float(p.get("image_output", 0) or 0)
             has_pricing = bool(p)  # Tylko jeśli mamy jakiekolwiek dane cennikowe
 
-            # Zero token prices on a paid model: the real price is per second, image etc.
+            # A paid model priced per second, image etc.: prompt/completion are then 0,
+            # or (speech) hold that unit price rather than a token price.
             unit_price = None
-            if not free_api and prompt_cost == 0 and completion_cost == 0:
-                unit_price = _or_display_price(p.get("display_pricing") or [], category)
+            shown = p.get("display_pricing") or []
+            per_unit = category in ("audio_tts", "audio_stt") and any(i.get("kind") == "unit" for i in shown)
+            if not free_api and (per_unit or prompt_cost == 0 and completion_cost == 0):
+                unit_price = _or_display_price(shown, category)
 
             if unit_price:
                 pricing = unit_price
@@ -1539,7 +1542,7 @@ def main():
                 has_free_api = True
             pricing = p.get("pricing") or {}
             for key in ("input_per_1m", "per_image", "per_second", "per_video",
-                        "per_video_5s", "per_video_6s", "per_minute", "per_song", "per_megapixel"):
+                        "per_video_5s", "per_video_6s", "per_minute", "per_song", "per_megapixel", "per_1m_chars"):
                 if key in pricing:
                     v = pricing[key]
                     if best_price is None or v < best_price:

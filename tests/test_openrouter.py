@@ -10,7 +10,7 @@ spec.loader.exec_module(md)
 
 def item(sku, price, unit, multiplier=1, tiers=None):
     """One display_pricing entry, shaped as in openrouter-raw.json."""
-    out = {"sku_label": sku, "price": price, "unitLabel": unit, "displayMultiplier": multiplier}
+    out = {"kind": "unit", "sku_label": sku, "price": price, "unitLabel": unit, "displayMultiplier": multiplier}
     if tiers:
         out["tiers"] = [{"sku_label": label, "price": p} for label, p in tiers]
     return out
@@ -82,6 +82,15 @@ class Prices(unittest.TestCase):
             provider = priced(out, entry)
             self.assertEqual(provider["pricing"], {"notes": "Check openrouter.ai for pricing"})
             self.assertNotIn("free_api", provider)
+
+    def test_speech_token_price_is_not_read_from_a_per_unit_price(self):
+        hour = item("Audio Hours", "0.36", "/hour")
+        self.assertEqual(priced(["transcription"], hour, prompt="0.36")["pricing"], {"per_minute": 0.006})
+        bytes_ = {**item("UTF-8 Bytes", "0.000015", "/M UTF-8 bytes", 1000000), "kind": "unit"}
+        self.assertEqual(priced(["speech"], bytes_, prompt="0.000015")["pricing"],
+                         {"notes": "Check openrouter.ai for pricing"})
+        tokens = {**item("Input Price", "0.000001", "/M tokens", 1000000), "kind": "token"}
+        self.assertEqual(priced(["speech"], tokens, prompt="0.000001")["pricing"], {"input_per_1m": 1.0})
 
     def test_free_model_stays_free(self):
         for is_free, price in ((True, "0.000001"), (False, "0")):
