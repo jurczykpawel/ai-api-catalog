@@ -99,6 +99,67 @@ class Prices(unittest.TestCase):
             self.assertTrue(provider["free_api"])
 
 
+class Variants(unittest.TestCase):
+    def entry(self, variant=None, price="0.000002", name="Anthropic: Claude Sonnet 5.6"):
+        """One entry of a slug; variant and name suffix as in openrouter-raw.json."""
+        entry = raw("anthropic/claude-sonnet-5.6", ["text"], prompt=price,
+                    name=f"{name} ({variant})" if variant else name)
+        entry["endpoint"]["variant"] = variant.lower() if variant else "standard"
+        return entry
+
+    def test_standard_entry_wins_in_any_order(self):
+        standard = self.entry()
+        for other in (self.entry("batch", "0.000001"), self.entry("TEE", "0.000009")):
+            for entries in ((standard, other), (other, standard)):
+                model, = md.merge([], parse(*entries), [], [], [])
+                self.assertEqual(model["providers"][0]["pricing"], {"input_per_1m": 2.0})
+                self.assertEqual(model["name"], "Claude Sonnet 5.6")
+
+    def test_batch_only_model_stays_and_says_so(self):
+        model, = md.merge([], parse(self.entry("batch", "0.000001")), [], [], [])
+        self.assertEqual(model["providers"][0]["pricing"], {"input_per_1m": 1.0, "notes": "batch"})
+        self.assertEqual(model["name"], "Claude Sonnet 5.6")
+
+
+class Names(unittest.TestCase):
+    def listed(self, mid, name, source="litellm"):
+        return {"id": mid, "name": name, "category": "llm", "source": source,
+                "providers": [{"provider_id": "anthropic", "pricing": {}}]}
+
+    def names(self, listed, openrouter=(), manual=()):
+        return sorted(m["name"] for m in md.merge(listed, list(openrouter), [], [], list(manual)))
+
+    def test_openrouter_name_is_used(self):
+        for mid in ("anthropic-claude-opus-5-6", "claude-opus-5-6"):  # joined by id, by name
+            other = parse(raw("anthropic/claude-opus-5.6", ["text"], name="Anthropic: Claude Opus 5.6"))
+            self.assertEqual(self.names([self.listed(mid, "Claude Opus 5 6")], other), ["Claude Opus 5.6"], mid)
+
+    def test_version_dot_comes_from_the_id(self):
+        cases = {"claude-fable-5-1": ("Claude Fable 5 1", "Claude Fable 5.1"),
+                 "kimi-k2-5": ("Kimi K2 5", "Kimi K2.5"),
+                 "llama-3-2-11b": ("Llama 3 2 11B", "Llama 3.2 11B"),
+                 "gpt-4o-2024-08-06": ("Gpt 4O 08 06", "Gpt 4O 08 06"),  # a date
+                 "model-1-2-3": ("Model 1 2 3", "Model 1 2 3"),           # unclear
+                 "sdxl-1024-v1-0": ("Sdxl 1024 V1 0", "Sdxl 1024 V1.0"),
+                 "veo": ("Take 1 2", "Take 1 2")}                         # not in the id
+        for mid, (name, expected) in cases.items():
+            self.assertEqual(self.names([self.listed(mid, name)]), [expected], mid)
+
+    def test_name_of_a_loosely_matched_model_is_not_taken(self):
+        for slug, name in (("openai/gpt-4.5", "OpenAI: GPT 4.5"), ("openai/gpt-5.4-0314", "OpenAI: GPT 5.4 (older)")):
+            other = parse(raw(slug, ["text"], name=name))
+            self.assertEqual(self.names([self.listed("gpt-5-4", "Gpt 5.4")], other),
+                             ["Gpt 5.4" if "4.5" in name else "GPT 5.4"], name)
+
+    def test_hand_written_name_comes_first(self):
+        other = parse(raw("anthropic/claude-opus-5.6", ["text"], name="Anthropic: Claude Opus 5.6"))
+        manual = self.listed("claude-opus-5-6", "Claude Opus 5 6 (hand)", "manual")
+        for source in ("manual", "news-radar"):
+            manual["source"] = source
+            self.assertEqual(self.names([], [dict(m) for m in other], [dict(manual)]),
+                             ["Claude Opus 5 6 (hand)"], source)
+
+
 class Capabilities(unittest.TestCase):
     def litellm(self, mid, caps):
         return {"id": mid, "name": "Gemini 4 Carbon", "category": "llm", "source": "litellm",

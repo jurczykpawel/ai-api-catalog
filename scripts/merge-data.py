@@ -156,6 +156,26 @@ OR_SKIP_PATTERNS = [
 ]
 
 
+# Of several OpenRouter entries with one slug the merge keeps the first: ordinary calls go first
+OR_VARIANT_ORDER = {"tee": 1, "batch": 2}
+
+
+def _or_variant(data: dict) -> str | None:
+    return (data.get("endpoint") or {}).get("variant")
+
+
+# "Claude Opus 5 6", "Kimi K2 5": one version split in two; three numbers in a row are unclear
+_SPLIT_VERSION_RE = re.compile(r"(?<![\w.])(?<!\b\d )([A-Za-z]{0,2}\d) (\d)(?![\w.]| \d(?![\w.]))")
+
+
+def _dot_version(name: str, model_id: str) -> str:
+    """Puts the dot back where the ID shows the two numbers next to each other."""
+    def dotted(m):
+        in_id = re.search(rf"{m[1]}[-.]{m[2]}(?![\da-z])", model_id, re.I)
+        return f"{m[1]}.{m[2]}" if in_id else m[0]
+    return _SPLIT_VERSION_RE.sub(dotted, name)
+
+
 def slugify(name: str) -> str:
     slug = name.lower()
     slug = re.sub(r'[/:\\. ]', '-', slug)
@@ -898,7 +918,7 @@ def parse_openrouter(or_data: dict) -> list:
     # Pass 1: zbierz płatne slugi (do detekcji free_type)
     paid_slugs = _or_paid_slugs(raw_models)
 
-    for data in raw_models:
+    for data in sorted(raw_models, key=lambda m: OR_VARIANT_ORDER.get(_or_variant(m), 0)):
         # Obsługa obu formatów: v1 używa 'id', frontend używa 'slug'
         model_id_or = data.get("id") or data.get("slug", "")
         if not model_id_or:
@@ -986,6 +1006,10 @@ def parse_openrouter(or_data: dict) -> list:
         except (ValueError, TypeError):
             pass
 
+        # Reaches the catalog only when the model has no ordinary entry
+        if _or_variant(data) == "batch":
+            pricing["notes"] = ", ".join(filter(None, [pricing.get("notes"), "batch"]))
+
         # Context
         context_k = None
         ctx = data.get("context_length")
@@ -1011,9 +1035,7 @@ def parse_openrouter(or_data: dict) -> list:
         # Usuń prefix providera ("OpenAI: GPT-4o" → "GPT-4o")
         if ": " in display_name:
             display_name = display_name.split(": ", 1)[1].strip()
-        # Usuń "(free)" suffix
-        if is_free_tier:
-            display_name = re.sub(r'\s*\(free\)\s*$', '', display_name, flags=re.IGNORECASE).strip()
+        display_name = re.sub(r'\s*\((free|batch|tee)\)\s*$', '', display_name, flags=re.IGNORECASE).strip()
 
         internal_id = OR_TO_INTERNAL_ID.get(model_id_base) or OR_TO_INTERNAL_ID.get(model_id_or)
         if internal_id is None:
@@ -1025,6 +1047,7 @@ def parse_openrouter(or_data: dict) -> list:
 
         models.append({
             "_or_id": model_id_or,
+            "_or_name": display_name,
             "_internal_id": internal_id,
             "id": internal_id,
             "name": display_name,
@@ -1138,6 +1161,7 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
 
     # Manual ma najwyższy priorytet
     for m in manual_models:
+        m["_hand_named"] = True
         result_by_id[m["id"]] = m
 
     # LiteLLM
@@ -1164,6 +1188,8 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
             if internal_id in result_by_id:
                 existing = result_by_id[internal_id]
                 _add_capabilities(existing, m)
+                if m.get("_or_name"):
+                    existing.setdefault("_or_name", m["_or_name"])
                 existing_pids = {p["provider_id"] for p in existing.get("providers", [])}
                 for prov in m.get("providers", []):
                     if prov["provider_id"] not in existing_pids:
@@ -1263,6 +1289,13 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
                 return any(c.isupper() for c in name)
             if not _has_proper_case(winner.get("name", "")) and _has_proper_case(loser.get("name", "")):
                 winner["name"] = loser["name"]
+            # The match above ignores word order, so "GPT 4.5" meets "GPT 5.4": a name moves
+            # over only when the numbers agree
+            if re.findall(r"\d+", loser["name"]) == re.findall(r"\d+", winner["name"]):
+                if loser.get("_hand_named") and not winner.get("_hand_named"):
+                    winner["name"], winner["_hand_named"] = loser["name"], True
+                if loser.get("_or_name"):  # without "(older v0613)": the other entry's marker
+                    winner.setdefault("_or_name", re.sub(r"\s*\([^)]*\)", "", loser["_or_name"]))
             _add_capabilities(winner, loser)
             # Doklejamy unikalne providery z przegranego
             winner_pids = {p["provider_id"] for p in winner.get("providers", [])}
@@ -1284,12 +1317,15 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
     # Post-processing: czyść nazwy i usuń puste
     cleaned = []
     for m in result:
+        or_name, hand_named = m.pop("_or_name", None), m.pop("_hand_named", False)
         name = m.get("name", "").strip()
         if not name:
             continue  # Pomiń modele bez nazwy
         # Slug-like lowercase names (e.g. "o3", "o3-pro") → title-case them
         if name == name.lower() and not any(c in name for c in '/('):
             name = name.replace('-', ' ').replace('_', ' ').title()
+        if not hand_named:
+            name = or_name or _dot_version(name, m["id"])
         m["name"] = name
         # Nazwy za krótkie (1 znak) lub tylko cyfry — dodaj prefix z ID
         if len(name) <= 1 or (len(name) <= 3 and name.isdigit()):
