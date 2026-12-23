@@ -79,13 +79,17 @@ class HuggingFaceRadar(unittest.TestCase):
             model("mistralai/X-Uncensored"),
             model("mistralai/X-abliterated"),
             model("mistralai/Y", tags=[base, "base_model:quantized:mistralai/X"]),
-            model("mistralai/Z", tags=[base, "base_model:finetune:mistralai/X"]),
+            model("mistralai/Z", tags=["base_model:finetune:someone/X"]),
             model("mistralai/A", tags=[base, "base_model:adapter:mistralai/X"]),
             model("mistralai/M", tags=[base, "base_model:merge:mistralai/X"]),
             model("mistralai/Old", days=45),
             model("mistralai/NoCategory", pipeline="robotics"),
         ]
         self.assertEqual(self.run_fetch(), [])
+
+    def test_lab_finetune_of_its_own_base_enters(self):
+        self.lab = [model("nvidia/Cascade", tags=["base_model:nvidia/Base", "base_model:finetune:nvidia/Base"])]
+        self.assertEqual(self.run_fetch(), ["nvidia/Cascade"])
 
     def test_trending_needs_enough_likes(self):
         self.trending = [model("someone/Hit", likes=5000), model("someone/Meh", likes=10)]

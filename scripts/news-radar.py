@@ -24,7 +24,7 @@ FEEDS = [
     ("The Decoder",      "https://the-decoder.com/feed/"),
     ("HuggingFace Blog", "https://huggingface.co/blog/feed.xml"),
     ("TechCrunch AI",    "https://techcrunch.com/category/artificial-intelligence/feed/"),
-    ("The Verge AI",     "https://www.theverge.com/rss/index.xml"),
+    ("The Verge AI",     "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
     ("OpenAI Blog",      "https://openai.com/news/rss.xml"),
     ("Google AI",        "https://blog.google/innovation-and-ai/technology/ai/rss/"),
     ("Google Gemini",    "https://blog.google/products-and-platforms/products/gemini/rss/"),

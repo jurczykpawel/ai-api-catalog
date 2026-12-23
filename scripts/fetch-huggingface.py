@@ -81,7 +81,9 @@ def get_json(url: str, token: str | None = None):
 
 
 def is_base_model(m: dict) -> bool:
-    tags = m.get("tags", [])
+    org = m["id"].split("/")[0]
+    # wydanie dostrojone przez autora bazy to osobny, oficjalny model
+    tags = [t for t in m.get("tags", []) if not t.startswith(f"base_model:finetune:{org}/")]
     return (
         m.get("pipeline_tag") in PIPELINE_MAP
         and not m.get("private")
@@ -90,7 +92,7 @@ def is_base_model(m: dict) -> bool:
         and not any(DERIVATIVE_TAG.match(t) for t in tags)
         and not DERIVATIVE_NAME.search(m["id"].split("/")[-1])
         # przeróbki społeczności pod ComfyUI często nie mają tagu base_model
-        and not ("comfyui" in tags and m["id"].split("/")[0] not in LAB_ORGS)
+        and not ("comfyui" in tags and org not in LAB_ORGS)
     )
 
 
