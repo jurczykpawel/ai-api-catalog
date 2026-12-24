@@ -1,0 +1,84 @@
+name: Daily post — new AI models
+
+on:
+  workflow_run:
+    workflows: ['News Radar — collect model news']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write  # for `gh workflow run deploy.yml`: a GITHUB_TOKEN push starts no push workflows
+
+concurrency:
+  group: daily-post
+
+jobs:
+  post:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: blog/package-lock.json
+
+      - name: Install the blog checker and Claude Code
+        run: |
+          npm ci --prefix blog
+          npm install --global @anthropic-ai/claude-code@2.1.358
+
+      - name: Write the post
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 scripts/write-post.py
+
+      - name: Check the blog
+        run: npm run check:blog --prefix blog
+
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add blog/src/content/blog
+          if git diff --cached --quiet; then
+            echo "No new post — skipping commit"
+            exit 0
+          fi
+          git commit -m "feat(blog): daily post $(date -u +%Y-%m-%d)"
+          # the data workflows may push in the meantime
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep 20
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger Cloudflare Pages deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
+
+      - name: Notify ntfy on failure
+        if: failure()
+        run: |
+          curl -s -H "Authorization: Bearer ${{ secrets.NTFY_TOKEN }}" \
+               -H "Title: aiapi daily post FAILED" \
+               -H "Priority: high" \
+               -H "Tags: warning,robot" \
+               -d "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+               https://ntfy.szepiet.ovh/alerts-da13b58d3e16

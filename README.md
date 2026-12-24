@@ -190,6 +190,18 @@ npx wrangler pages dev dist                                       # serves addre
 
 `npm test` in `blog/` covers the rules and the assembled site.
 
+### Daily post
+
+`scripts/write-post.py` writes one post a day about newly released models from the articles in `data/news.json`: it picks up to three releases, reads their pages, writes Polish and English, and checks every quote and number against the pages before saving. A day without a release produces no file. `.github/workflows/daily-post.yml` runs it after the news radar and needs the `CLAUDE_CODE_OAUTH_TOKEN` secret (`claude setup-token`). The prompts are in `scripts/write-post-prompts/`.
+
+Locally, with [Claude Code](https://code.claude.com) installed and signed in:
+
+```bash
+python3 scripts/write-post.py --draft                                    # today (UTC), saved as a draft
+python3 scripts/write-post.py --date 2026-12-18 --content /tmp/posts     # another day, another folder
+python3 -m unittest tests.test_write_post                                # no network, no model
+```
+
 ---
 
 ## Contributing
