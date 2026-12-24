@@ -21,7 +21,7 @@ For the whole post:
 - `question_pl`, `question_en`: one short question to the reader that closes the post.
 - With several releases, the title and description give each one its own strongest fact, because a shared promise ("prices and access") must hold for every one of them: "Gemini Helium za 1,50 dolara, Mistral 5 z wagami do pobrania i głos z wideo w GPT-Live-1.2".
 
-Style: plain everyday words, concrete sentences, plain text only. In Polish use full Polish characters, correct commas, prices as "2 dolary za milion tokenów"; explain a technical term in a few words or pick the everyday one, and write ranking places as words ("trzecie miejsce"). The text talks about the news only.
+Style: plain everyday words, concrete sentences, plain text only. In Polish use full Polish characters, correct commas, a capital letter when you address the reader ("Ty", "Ci", "Twój"), prices as "2 dolary za milion tokenów"; explain a technical term in a few words or pick the everyday one, and write ranking places as words ("trzecie miejsce"). The text talks about the news only.
 
 When the message ends with your previous answer and remarks, fix exactly what the remarks point at (remove the claim or take the right one from the source) and return the whole post again.
 
