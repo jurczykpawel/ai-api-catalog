@@ -120,6 +120,9 @@ OR_UNIT_TO_PRICE = {
 
 # ── OR model ID → nasz internal ID (deduplication z LiteLLM) ────
 OR_TO_INTERNAL_ID = {
+    "kwaivgi/kling-v4.0":               "kling-v4",
+    "kwaivgi/kling-v3.0-pro":           "kling-video-v3-pro",
+    "kwaivgi/kling-v3.0-std":           "kling-video-v3-standard",
     "openai/gpt-4o":                    "gpt-4o",
     "openai/gpt-4o-mini":               "gpt-4o-mini",
     "openai/o1":                        "o1",
@@ -519,7 +522,47 @@ def parse_curated(data: dict, provider_id: str, affiliate_url: str | None = None
     return models
 
 
-def parse_fal(fal_data: dict) -> list:
+def _keep_first_release(model: dict, other: dict) -> None:
+    """The release date of a model is the earliest one any source gives."""
+    dates = [m["released"] for m in (model, other) if m.get("released")]
+    if dates:
+        model["released"] = min(dates)
+
+
+def _tiers(entry: dict, field: str) -> dict:
+    """{resolution: price} of one LiteLLM cost field; "" or "default" is the unnamed rate."""
+    tiers = {k[len(field) + 1:]: v for k, v in entry.items()
+             if k.startswith(field + "_") and isinstance(v, (int, float)) and v}
+    base = entry.get(field)
+    if base and (not tiers or base < min(tiers.values())):
+        tiers["default" if tiers else ""] = base
+    return tiers
+
+
+def _fal_price(entry: dict) -> dict | None:
+    """Cheapest tier as the price, the dearest one in notes; None without a usable price."""
+    clips = {f"{length} {res}": v for length, by_res in (entry.get("output_cost_per_video_clip") or {}).items()
+             for res, v in by_res.items() if v}
+    pixel = entry.get("output_cost_per_pixel")
+    for key, tiers in (("per_second", _tiers(entry, "output_cost_per_second")),
+                       ("per_image", _tiers(entry, "output_cost_per_image")),
+                       ("per_video", clips or ({"": entry["output_cost_per_video"]}
+                                               if entry.get("output_cost_per_video") else {})),
+                       ("per_megapixel", {"": pixel * 1_000_000} if pixel else {})):
+        if tiers:
+            low, high = min(tiers, key=tiers.get), max(tiers, key=tiers.get)
+            pricing = {key: round(tiers[low], 6)}
+            if tiers[high] > tiers[low]:
+                pricing["notes"] = f"{low}; {high}: ${tiers[high]:g}"
+            return pricing
+    return None
+
+
+# Which endpoint's price stands for the model: creation from scratch, then animating an image
+FAL_PRICE_ORDER = {"text-to-video": 0, "text-to-image": 0, "image-to-video": 1}
+
+
+def parse_fal(fal_data: dict, litellm_data: dict | None = None) -> list:
     """Konwertuje fal.ai raw JSON do naszego formatu.
 
     Warianty modelu (text-to-video / image-to-video itp.) są scalane
@@ -527,6 +570,7 @@ def parse_fal(fal_data: dict) -> list:
     providerze — różni się tylko endpoint.
     """
     by_id: dict = {}  # internal_id → model dict
+    endpoints: dict = {}  # internal_id → [(price order, endpoint_id)]
     raw = fal_data.get("models", [])
 
     for item in raw:
@@ -577,7 +621,11 @@ def parse_fal(fal_data: dict) -> list:
             # Budujemy ID ze ścieżki bez segmentów modalności
             internal_id = slugify("/".join(base_parts))
 
+        endpoints.setdefault(internal_id, []).append((FAL_PRICE_ORDER.get(cat_raw, 2), eid))
+        dated = {"released": meta["date"][:10]} if meta.get("date") else {}
+
         if internal_id in by_id:
+            _keep_first_release(by_id[internal_id], dated)
             # Scalamy capabilities wariantów tego samego modelu
             existing = by_id[internal_id]
             existing["name"] = existing["name"] or display_name
@@ -589,6 +637,7 @@ def parse_fal(fal_data: dict) -> list:
                 existing["description"] = description
         else:
             by_id[internal_id] = {
+                **dated,
                 "_fal_eid":      eid,
                 "_internal_id":  internal_id,
                 "id":            internal_id,
@@ -611,8 +660,13 @@ def parse_fal(fal_data: dict) -> list:
                 ]
             }
 
-    for model in by_id.values():
+    for internal_id, model in by_id.items():
         model["name"] = model["name"] or model["id"].replace("-", " ").title()
+        for _, eid in sorted(endpoints[internal_id], key=lambda e: e[0]):
+            price = _fal_price((litellm_data or {}).get(f"fal_ai/{eid}", {}))
+            if price:
+                model["providers"][0]["pricing"] = price
+                break
 
     return list(by_id.values())
 
@@ -1032,7 +1086,10 @@ def parse_openrouter(or_data: dict) -> list:
         display_name = (data.get("name") or data.get("short_name") or model_id_or).strip()
         # Usuń prefix providera ("OpenAI: GPT-4o" → "GPT-4o")
         if ": " in display_name:
-            display_name = display_name.split(": ", 1)[1].strip()
+            brand, display_name = (part.strip() for part in display_name.split(": ", 1))
+            # "Video 4.0", "Video O1", a bare "H3": without the maker's name these say nothing
+            if category == "video_generation" and re.match(r"Video |H\d+$", display_name):
+                display_name = f"{brand} {display_name.removeprefix('Video ')}"
         display_name = re.sub(r'\s*\((free|batch|tee)\)\s*$', '', display_name, flags=re.IGNORECASE).strip()
 
         internal_id = OR_TO_INTERNAL_ID.get(model_id_base) or OR_TO_INTERNAL_ID.get(model_id_or)
@@ -1043,7 +1100,10 @@ def parse_openrouter(or_data: dict) -> list:
         if len(description) > 300:
             description = description[:297] + "..."
 
+        created = data.get("created_at")
+
         models.append({
+            **({"released": created[:10]} if isinstance(created, str) else {}),
             "_or_id": model_id_or,
             "_or_name": display_name,
             "_internal_id": internal_id,
@@ -1186,6 +1246,7 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
             if internal_id in result_by_id:
                 existing = result_by_id[internal_id]
                 _add_capabilities(existing, m)
+                _keep_first_release(existing, m)
                 if m.get("_or_name"):
                     existing.setdefault("_or_name", m["_or_name"])
                 existing_pids = {p["provider_id"] for p in existing.get("providers", [])}
@@ -1290,6 +1351,7 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
             if loser.get("_or_name"):  # without "(older v0613)": the other entry's marker
                 winner.setdefault("_or_name", re.sub(r"\s*\([^)]*\)", "", loser["_or_name"]))
             _add_capabilities(winner, loser)
+            _keep_first_release(winner, loser)
             # Doklejamy unikalne providery z przegranego
             winner_pids = {p["provider_id"] for p in winner.get("providers", [])}
             for prov in loser.get("providers", []):
@@ -1389,7 +1451,7 @@ def main():
         return _guard(result, path_str, parser_fn, label, source_name)
 
     or_models       = load_optional(args.openrouter,  parse_openrouter,  "OpenRouter ", "openrouter")
-    fal_models      = load_optional(args.fal,          parse_fal,         "fal.ai     ", "fal")
+    fal_models      = load_optional(args.fal,          lambda d: parse_fal(d, litellm_raw),                                   "fal.ai     ", "fal")
     hf_models       = load_optional(args.huggingface,  parse_huggingface, "HuggingFace", "huggingface")
     aimlapi_models  = load_optional(args.aimlapi,      parse_aimlapi,     "AIMLAPI    ", "aimlapi")
     piapi_models    = load_optional(args.piapi,         lambda d: parse_curated(d, "piapi",     "https://piapi.ai/?ref=tsa"), "piapi.ai   ", "piapi")
