@@ -1,0 +1,100 @@
+---
+/** Head, header and footer shared with the catalog's look. */
+import { consentStyles, favicon, fonts, theme } from '../catalog';
+import { blogCopy, blogHome, feedPath, SITE, type Locale } from '../blog';
+import '../styles/blog.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  /** The same page in the other language, when it exists. */
+  twin?: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: object;
+}
+const { locale, title, description, path, twin, image = '/og/default.png', noindex, jsonLd } = Astro.props;
+const c = blogCopy[locale];
+const other = locale === 'pl' ? 'en' : 'pl';
+const alternates = twin ? { [locale]: path, [other]: twin } : { [locale]: path };
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · AI API</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={SITE + path} />
+    {Object.entries(alternates).map(([code, href]) => <link rel="alternate" hreflang={code} href={SITE + href} />)}
+    <link rel="alternate" hreflang="x-default" href={SITE + (alternates.en ?? path)} />
+    <link rel="alternate" type="application/rss+xml" title={`${c.title} (RSS)`} href={feedPath(locale)} />
+    <meta property="og:type" content={jsonLd ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={SITE + path} />
+    <meta property="og:locale" content={locale === 'pl' ? 'pl_PL' : 'en_US'} />
+    <meta property="og:image" content={SITE + image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    <Fragment set:html={favicon} />
+    <Fragment set:html={consentStyles} />
+    <script is:inline src="/_c/consent.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fonts} />
+    <style is:inline set:html={theme}></style>
+  </head>
+  <body>
+    <a class="skip" href="#main">{c.skip}</a>
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="logo" href="/" data-lang={locale}>
+          <span class="logo-mark" aria-hidden="true">AI</span>
+          <span class="logo-text">API Katalog<small>TechSkills Academy</small></span>
+        </a>
+        <nav>
+          <a href="/" data-lang={locale}>{c.catalog}</a>
+          <a href={blogHome(locale)} aria-current={path === blogHome(locale) ? 'page' : 'true'}>Blog</a>
+          <span class="langs" role="group" aria-label={c.language}>
+            {(['en', 'pl'] as const).map((code) => (
+              <a href={code === locale ? path : (twin ?? blogHome(code))} hreflang={code} lang={code} data-lang={code} aria-current={code === locale ? 'true' : undefined}>
+                {code.toUpperCase()}
+              </a>
+            ))}
+          </span>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <p>
+        {c.footer} <a href="https://techskills.academy">TechSkills Academy</a>. {c.note}
+      </p>
+      <p class="footer-links">
+        <a href="https://github.com/jurczykpawel/ai-api-catalog">GitHub</a>
+        <a href={feedPath(locale)}>RSS</a>
+        <a href="https://github.com/jurczykpawel/ai-api-catalog/issues/new?labels=data-error">{c.report}</a>
+        <a href="#" data-cc="show-preferences">Cookies</a>
+      </p>
+    </footer>
+    <script is:inline>
+      // The catalog opens in the language of the link that led there.
+      for (const type of ['click', 'auxclick'])
+        document.addEventListener(type, (event) => {
+          const link = event.target.closest('a[data-lang]');
+          if (link) localStorage.setItem('ai-catalog-lang', link.dataset.lang);
+        });
+    </script>
+  </body>
+</html>

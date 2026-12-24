@@ -1,0 +1,83 @@
+---
+/** One post: the news, the models with their prices, the sources. */
+import { render } from 'astro:content';
+import Layout from './Layout.astro';
+import { dataUpdated, modelCard } from '../catalog';
+import { blogCopy, blogHome, formatDate, isoDay, postsFor, SITE, type Locale, type Post } from '../blog';
+
+interface Props {
+  locale: Locale;
+  post: Post;
+}
+const { locale, post } = Astro.props;
+const c = blogCopy[locale];
+const { Content } = await render(post.entry);
+const twin = (await postsFor(locale === 'pl' ? 'en' : 'pl')).find(({ slug }) => slug === post.slug);
+const image = `/og${post.url}.png`;
+const models = post.models.map((id) => modelCard(id, locale));
+const publisher = { '@type': 'Organization', name: 'TechSkills Academy', url: 'https://techskills.academy' };
+---
+
+<Layout
+  locale={locale}
+  title={post.title}
+  description={post.description}
+  path={post.url}
+  twin={twin?.url}
+  image={image}
+  noindex={post.draft}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    inLanguage: locale,
+    datePublished: isoDay(post.date),
+    dateModified: isoDay(post.updated),
+    url: SITE + post.url,
+    mainEntityOfPage: SITE + post.url,
+    image: SITE + image,
+    author: publisher,
+    publisher,
+  }}
+>
+  <article class="page post">
+    <a class="back" href={blogHome(locale)}>{c.all}</a>
+    <h1>{post.title}</h1>
+    <p class="meta">
+      <time datetime={isoDay(post.date)}>{formatDate(post.date, locale)}</time>
+      {post.draft && <span class="draft">{c.draft}</span>}
+    </p>
+    <div class="text"><Content /></div>
+    {models.length > 0 && (
+      <section aria-labelledby="models">
+        <h2 id="models">{c.models}</h2>
+        {models.map((model) => (
+          <div class="box model">
+            <h3>{model.href ? <a href={model.href} data-lang={locale}>{model.name}</a> : model.name}</h3>
+            {!model.href && <p>{c.missing}</p>}
+            {model.offers.length > 0 && (
+              <dl>
+                {model.offers.map(({ name, price }) => (
+                  <div>
+                    <dt>{name}</dt>
+                    <dd>{price ? <><b>{price.text}</b> <span>{price.unit}</span></> : <span>{c.noPrice}</span>}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        ))}
+        {models.some((m) => m.offers.some((o) => o.price)) && <p class="small">{c.prices}: {formatDate(new Date(dataUpdated), locale)}.</p>}
+      </section>
+    )}
+    <section aria-labelledby="sources">
+      <h2 id="sources">{c.sources}</h2>
+      <ul class="sources">
+        {post.sources.map(({ name, url }) => (
+          <li><a href={url} rel="noopener">{name}</a></li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</Layout>

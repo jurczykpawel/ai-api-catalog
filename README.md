@@ -157,6 +157,28 @@ ai-api-catalog/
 
 ---
 
+## Blog
+
+Short news on new models live in `blog/` (Astro), served at `/blog` and `/en/blog`. Node 22.23.4 or newer.
+
+```bash
+cd blog && npm ci
+npm run new:post -- new-video-model   # drafts: src/content/blog/new-video-model.md (PL) and en/ (EN)
+```
+
+In both files fill `title` (20-60 characters), `description` (70-160), `date`, `sources` (at least one `name` + https `url`), `models` (ids from `data/models.json`, or `[]`) and the text, then set `draft: false`. `date`, `models` and the source addresses must be identical in both languages. `npm run check:blog` explains what is missing; the build runs it first.
+
+Preview the whole site, drafts included:
+
+```bash
+rm -rf dist && BLOG_DRAFTS=true bash scripts/build-site.sh dist   # from the repository root
+npx wrangler pages dev dist                                       # serves addresses like Cloudflare Pages
+```
+
+`npm test` in `blog/` covers the rules and the assembled site.
+
+---
+
 ## Contributing
 
 Contributions are welcome — especially pricing corrections and missing models.

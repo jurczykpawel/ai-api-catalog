@@ -1,0 +1,57 @@
+---
+/** Posts by day, newest first; the newest one stands out. */
+import Layout from './Layout.astro';
+import { modelCard } from '../catalog';
+import { blogCopy, blogHome, formatDate, isoDay, postsFor, type Locale, type Post } from '../blog';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = blogCopy[locale];
+const posts = await postsFor(locale);
+const days = new Map<string, Post[]>();
+for (const post of posts) days.set(isoDay(post.date), [...(days.get(isoDay(post.date)) ?? []), post]);
+---
+
+<Layout
+  locale={locale}
+  title={c.title}
+  description={c.description}
+  path={blogHome(locale)}
+  twin={blogHome(locale === 'pl' ? 'en' : 'pl')}
+  noindex={!posts.some((post) => !post.draft)}
+>
+  <div class="page">
+    <header class="list-head">
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
+    </header>
+    {[...days].map(([day, list], index) => (
+      <section class:list={['day', { latest: index === 0 }]} aria-labelledby={`d-${day}`}>
+        <h2 id={`d-${day}`}><time datetime={day}>{formatDate(list[0].date, locale)}</time></h2>
+        <ul>
+          {list.map((post) => (
+            <li>
+              <h3><a href={post.url}>{post.title}</a></h3>
+              <p>{post.description}</p>
+              {(post.models.length > 0 || post.draft) && (
+                <p class="tags">
+                  {post.draft && <span class="draft">{c.draft}</span>}
+                  {post.models.map((id) => <span>{modelCard(id, locale).name}</span>)}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    {!posts.length && (
+      <section class="box">
+        <h2>{c.empty}</h2>
+        <p>{c.emptyText}</p>
+      </section>
+    )}
+    <p><a class="button" href="/" data-lang={locale}>{c.openCatalog}</a></p>
+  </div>
+</Layout>

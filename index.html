@@ -224,6 +224,7 @@
     transition: color 0.15s;
   }
   .nav-link:hover { color: var(--text-1); }
+  .nav-blog { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; flex-shrink: 0; }
   .nav-link-gh {
     display: inline-flex;
     align-items: center;
@@ -1856,6 +1857,7 @@
       </a>
       <a href="https://techskills.academy" target="_blank" class="nav-link">TechSkills Academy →</a>
     </div>
+    <!-- BLOG-LINK -->
   </div>
 </nav>
 
@@ -2313,6 +2315,8 @@ function applyTranslations() {
   document.querySelectorAll('#sort-select option[data-i18n]').forEach(el => {
     el.textContent = tr(el.dataset.i18n);
   });
+  const blogLink = document.getElementById('nav-blog'); // added by scripts/build-site.sh
+  if (blogLink) blogLink.href = lang === 'pl' ? '/blog' : '/en/blog';
   // Lang buttons
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);

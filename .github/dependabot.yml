@@ -23,3 +23,12 @@ updates:
       actions:
         patterns:
           - "*"
+  - package-ecosystem: "npm"
+    directory: "/blog"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+    groups:
+      blog:
+        patterns:
+          - "*"
