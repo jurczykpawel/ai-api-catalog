@@ -1,6 +1,7 @@
 ---
 /** Posts by day, newest first; the newest one stands out. */
 import Layout from './Layout.astro';
+import PostPicture from './PostPicture.astro';
 import { modelCard } from '../catalog';
 import { blogCopy, blogHome, formatDate, isoDay, postsFor, type Locale, type Post } from '../blog';
 
@@ -32,15 +33,20 @@ for (const post of posts) days.set(isoDay(post.date), [...(days.get(isoDay(post.
         <h2 id={`d-${day}`}><time datetime={day}>{formatDate(list[0].date, locale)}</time></h2>
         <ul>
           {list.map((post) => (
-            <li>
-              <h3><a href={post.url}>{post.title}</a></h3>
-              <p>{post.description}</p>
-              {(post.models.length > 0 || post.draft) && (
-                <p class="tags">
-                  {post.draft && <span class="draft">{c.draft}</span>}
-                  {post.models.map((id) => <span>{modelCard(id, locale).name}</span>)}
-                </p>
-              )}
+            <li class:list={{ newest: post === posts[0] }}>
+              {post === posts[0]
+                ? <PostPicture post={post} locale={locale} sizes="(min-width: 794px) 746px, calc(100vw - 48px)" widths={[390, 720, 1200]} first />
+                : <PostPicture post={post} locale={locale} sizes="(min-width: 560px) 176px, 104px" widths={[128, 208, 352]} />}
+              <div>
+                <h3><a href={post.url}>{post.title}</a></h3>
+                <p>{post.description}</p>
+                {(post.models.length > 0 || post.draft) && (
+                  <p class="tags">
+                    {post.draft && <span class="draft">{c.draft}</span>}
+                    {post.models.map((id) => <span>{modelCard(id, locale).name}</span>)}
+                  </p>
+                )}
+              </div>
             </li>
           ))}
         </ul>

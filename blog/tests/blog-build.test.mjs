@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { tmp, pair } from './helpers.mjs';
+import { tmp, pair, write, picture } from './helpers.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/models.json'), 'utf8')).models;
@@ -41,12 +41,11 @@ test('a published post: pages, sources, catalog models, structured data and feed
   for (const [name, lang] of [['blog/real-news.html', 'pl'], ['en/blog/real-news.html', 'en']]) {
     const html = site.read(name);
     assert.match(html, new RegExp(`<html lang="${lang}"`));
-    for (const part of ['"@type":"BlogPosting"', 'hreflang="pl"', 'hreflang="en"', 'hreflang="x-default"', 'rel="canonical"', '/_c/consent.js', 'visitor-prefs-styles', 'data-cc="show-preferences"', 'https://example.com/news', `href="/#${priced.id}"`, priced.name, '$', 'gone-model', `og/${lang === 'en' ? 'en/' : ''}blog/real-news.png`])
+    for (const part of ['"@type":"BlogPosting"', 'hreflang="pl"', 'hreflang="en"', 'hreflang="x-default"', 'rel="canonical"', '/_c/consent.js', 'visitor-prefs-styles', 'data-cc="show-preferences"', 'https://example.com/news', `href="/#${priced.id}"`, priced.name, '$', 'gone-model'])
       assert.ok(html.includes(part), `${name} lacks ${part}`);
     assert.ok(!html.includes('href="/#gone-model"'));
     assert.doesNotMatch(html, /content="noindex/);
   }
-  for (const name of ['og/blog/real-news.png', 'og/en/blog/real-news.png']) assert.ok(site.has(name), name);
   for (const name of ['blog/rss.xml', 'en/blog/rss.xml', 'sitemap.xml', 'llms.txt']) assert.match(site.read(name), /blog\/real-news/);
   assert.match(site.read('robots.txt'), /Sitemap: https:\/\/aiapi\.techskills\.academy\/sitemap\.xml/);
 });
@@ -58,4 +57,64 @@ test('BLOG_DRAFTS=true shows drafts, marked and not indexed', () => {
   assert.match(site.read('index.html'), BLOG_LINK);
   assert.match(site.read('blog/preview-me.html'), /content="noindex/);
   assert.match(site.read('blog.html'), /preview-me/);
+});
+
+const meta = (html, property) => new RegExp(`property="${property}" content="([^"]*)"`).exec(html)?.[1];
+const local = (url) => url.replace('https://aiapi.techskills.academy/', '');
+const jsonLd = (html) => JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)[1]);
+const pictures = (html) => /<main.*<\/main>/s.exec(html)[0].match(/<img\b[^>]*>/g) ?? [];
+
+test('every post has a picture: the source one with its credit, or one drawn from the post', () => {
+  const content = tmp();
+  const image = picture(content);
+  for (const code of ['pl', 'en']) write(content, code, 'with-source', { date: '2026-12-21', image: image(code) });
+  pair(content, 'drawn-model', { models: [priced.id] });
+  pair(content, 'drawn-plain', { models: [] });
+  pair(content, 'hidden-draft', { draft: true });
+  const site = build(content);
+
+  const list = site.read('en/blog.html');
+  const shown = pictures(list);
+  assert.equal(shown.length, 3);
+  for (const img of shown) assert.match(img, /(?=.*\balt\b)(?=.*\bwidth=)(?=.*\bheight=)/);
+  assert.match(shown[0], /loading="eager"/);
+  assert.match(shown[0], /Screenshot from the announcement/);
+  for (const img of shown.slice(1)) assert.match(img, /loading="lazy"/);
+  assert.match(list, /type="image\/avif"/);
+
+  for (const [name, label] of [['blog/with-source.html', 'Źródło'], ['en/blog/with-source.html', 'Source']]) {
+    const html = site.read(name);
+    assert.match(html, new RegExp(`<figcaption[^>]*>${label}: <a href="https://example\\.com/news"[^>]*>Vendor Lab</a>`));
+    // 16:9 does not fit a 1200×630 card, so sharing keeps the title card.
+    assert.match(meta(html, 'og:image'), /\/og\/(en\/)?blog\/with-source\.png$/);
+    assert.ok(site.has(local(jsonLd(html).image)), 'JSON-LD picture');
+  }
+
+  const cards = ['drawn-model', 'drawn-plain'].map((slug) => {
+    const html = site.read(`en/blog/${slug}.html`);
+    assert.doesNotMatch(html, /<figcaption/);
+    assert.equal(pictures(html).length, 1);
+    const url = meta(html, 'og:image');
+    assert.equal(jsonLd(html).image, url);
+    const png = fs.readFileSync(path.join(site.out, local(url)));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+    return png;
+  });
+  assert.ok(!cards[0].equals(cards[1]), 'two posts, two pictures');
+
+  const items = site.read('en/blog/rss.xml').match(/<media:content url="[^"]+" medium="image"\/>/g);
+  assert.equal(items.length, 3);
+  for (const item of items) assert.ok(site.has(local(/url="([^"]+)"/.exec(item)[1])), item);
+  assert.deepEqual(fs.readdirSync(site.out, { recursive: true }).map(String).filter((f) => f.includes('hidden-draft')), []);
+});
+
+test('a source picture shaped like a share card is the share image', () => {
+  const content = tmp();
+  const image = picture(content, 'wide.png', 1200, 630);
+  for (const code of ['pl', 'en']) write(content, code, 'wide', { image: image(code) });
+  const site = build(content);
+  const html = site.read('en/blog/wide.html');
+  assert.match(meta(html, 'og:image'), /\/_astro\/.*\.png$/);
+  assert.ok(site.has(local(meta(html, 'og:image'))));
+  assert.equal(meta(html, 'og:image:alt'), 'Screenshot from the announcement');
 });

@@ -1,0 +1,29 @@
+---
+/** A drawn picture repeats what the text beside it says, so only a sourced one has an alt. */
+import { Picture } from 'astro:assets';
+import type { Locale, Post } from '../blog';
+import { pictureFile } from '../pictures';
+
+interface Props {
+  post: Post;
+  locale: Locale;
+  sizes: string;
+  widths: number[];
+  /** Above the fold: loaded at once. */
+  first?: boolean;
+}
+const { post, locale, sizes, widths, first } = Astro.props;
+const file = pictureFile(post, locale);
+---
+
+<Picture
+  src={file}
+  alt={post.image?.alt ?? ''}
+  formats={['avif']}
+  fallbackFormat="webp"
+  widths={widths}
+  sizes={sizes}
+  width={Math.min(file.width, widths.at(-1)!)}
+  loading={first ? 'eager' : 'lazy'}
+  fetchpriority={first ? 'high' : undefined}
+/>

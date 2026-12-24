@@ -6,7 +6,7 @@ import { contentDir } from '../blog-validation.mjs';
 // One Markdown file per language: <slug>.md (PL) and en/<slug>.md. Publishing rules: blog-validation.mjs.
 const blog = defineCollection({
   loader: glob({ pattern: ['*.md', 'en/*.md'], base: contentDir }),
-  schema: z.strictObject({
+  schema: ({ image }) => z.strictObject({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
@@ -14,6 +14,8 @@ const blog = defineCollection({
     draft: z.boolean().optional(),
     sources: z.array(z.strictObject({ name: z.string(), url: z.url() })).default([]),
     models: z.array(z.string()).default([]),
+    // A picture from a source; a post without one gets a drawing (scripts/make-art.mjs).
+    image: z.strictObject({ file: image(), alt: z.string(), source: z.strictObject({ name: z.string(), url: z.url() }) }).optional(),
   }),
 });
 

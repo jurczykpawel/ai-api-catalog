@@ -168,6 +168,19 @@ npm run new:post -- new-video-model   # drafts: src/content/blog/new-video-model
 
 In both files fill `title` (20-60 characters), `description` (70-160), `date`, `sources` (at least one `name` + https `url`), `models` (ids from `data/models.json`, or `[]`) and the text, then set `draft: false`. `date`, `models` and the source addresses must be identical in both languages. `npm run check:blog` explains what is missing; the build runs it first.
 
+Every post has a picture. Without an `image` field the build draws one from the post (model name and category motif, or the title when it lists no models). A picture from a source goes into `src/content/blog/images/` and into both files:
+
+```yaml
+image:
+  file: ./images/new-video-model.png   # in en/: ../images/new-video-model.png
+  alt: "What the picture shows, in the language of the file"
+  source:
+    name: "Vendor"
+    url: https://vendor.example/announcement   # must be one of `sources`
+```
+
+Take it from the model maker's announcement or press kit. For a newsroom article keep the drawn picture: newsroom photos have their own licences. The post shows the source under the picture. A 1200x630-shaped picture (at least 1200 px wide) is also the share image; other shapes keep the title card.
+
 Preview the whole site, drafts included:
 
 ```bash

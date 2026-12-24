@@ -1,4 +1,4 @@
-/** Share images: one per post with its title, and a default one for the lists. */
+/** Title cards for link previews: the lists, and posts whose source picture may not fit one. */
 import { OGImageRoute } from 'astro-og-canvas';
 import { blogCopy, formatDate, postsFor } from '../../blog';
 
@@ -6,7 +6,7 @@ const pages: Record<string, { title: string; description: string }> = {
   default: { title: blogCopy.en.title, description: 'AI API Catalog · aiapi.techskills.academy' },
 };
 for (const locale of ['pl', 'en'] as const)
-  for (const post of await postsFor(locale))
+  for (const post of (await postsFor(locale)).filter((p) => p.image))
     pages[post.url.slice(1)] = { title: post.title, description: `${formatDate(post.date, locale)} · aiapi.techskills.academy` };
 
 export const { getStaticPaths, GET } = await OGImageRoute({

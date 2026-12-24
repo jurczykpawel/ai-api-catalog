@@ -28,7 +28,7 @@ function readPost(file) {
 }
 
 /** { slug: { pl?: post, en?: post } } */
-function readPosts(dir) {
+export function readPosts(dir) {
   const posts = {};
   for (const code of locales) {
     const folder = code === 'pl' ? dir : path.join(dir, code);
@@ -61,10 +61,26 @@ function fieldProblems({ data, body }) {
   return out;
 }
 
+function imageProblems({ data }, file, dir) {
+  if (data.image === undefined) return [];
+  const { file: picture, alt, source } = data.image ?? {};
+  const out = [];
+  const full = typeof picture === 'string' ? path.resolve(dir, path.dirname(file), picture) : '';
+  if (!full.startsWith(path.resolve(dir, 'images') + path.sep) || !/\.(png|jpe?g|webp|avif)$/i.test(full) || !fs.existsSync(full))
+    out.push('`image.file`: point at a png, jpg, webp or avif file that exists in src/content/blog/images/');
+  if (!alt?.trim?.()) out.push('`image.alt`: describe the picture in the language of this file');
+  if (!source?.name?.trim?.()) out.push('`image.source`: add `name` and `url` of the page the picture comes from');
+  else if (![data.sources].flat().some((s) => s?.url === source.url))
+    out.push('`image.source.url` is not among `sources`; add the page there or use the page the picture comes from');
+  return out;
+}
+
 const shared = {
   date: (d) => d.date,
   models: (d) => JSON.stringify(d.models ?? []),
   sources: (d) => JSON.stringify((Array.isArray(d.sources) ? d.sources : []).map((s) => s?.url).sort()),
+  // The same file seen from the two folders, and the same page.
+  image: (d) => JSON.stringify([d.image?.file?.replace?.(/^(\.\.?\/)+/, ''), d.image?.source?.url]),
 };
 
 /** Every problem of the blog in `dir`, one line each, starting with the file to open. */
@@ -82,17 +98,15 @@ export function blogProblems(dir) {
     if (waiting.length === locales.length) continue; // a draft everywhere is work in progress
     for (const code of waiting) report(code, 'still `draft: true` while the other language is ready; publish both together');
     if (waiting.length) continue;
-    for (const code of locales) for (const message of fieldProblems(by[code])) report(code, message);
+    for (const code of locales) for (const message of [...fieldProblems(by[code]), ...imageProblems(by[code], path.relative('src/content/blog', fileOf(code, slug)), dir)]) report(code, message);
     for (const [field, pick] of Object.entries(shared))
       if (pick(by.pl.data) !== pick(by.en.data)) report('en', `\`${field}\` differs from the Polish file; make them the same`);
   }
   return out;
 }
 
-export function catalogIds() {
-  const file = new URL('../data/models.json', import.meta.url);
-  return new Set(JSON.parse(fs.readFileSync(file, 'utf8')).models.map((m) => m.id));
-}
+export const catalogModels = () => JSON.parse(fs.readFileSync(new URL('../data/models.json', import.meta.url), 'utf8')).models;
+export const catalogIds = () => new Set(catalogModels().map((m) => m.id));
 
 /** Catalog data changes every night, so a model that left it never stops a build. */
 export function blogWarnings(dir, ids = catalogIds()) {

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { blogProblems, blogWarnings } from '../blog-validation.mjs';
-import { tmp, write, pair } from './helpers.mjs';
+import { tmp, write, pair, picture } from './helpers.mjs';
 
 const problems = (setup) => {
   const dir = tmp();
@@ -57,4 +57,34 @@ test('a model that left the catalog is a warning, not a problem', () => {
   const warnings = blogWarnings(dir, new Set(['known-model']));
   assert.equal(warnings.length, 2);
   assert.match(warnings[0], /news\.md: model `gone-model` is not in data\/models\.json/);
+});
+
+const withPicture = (pl = {}, en = pl) => (dir) => {
+  const image = picture(dir);
+  write(dir, 'pl', 'news', { image: image('pl', pl) });
+  write(dir, 'en', 'news', { image: image('en', en) });
+};
+
+test('a picture with alt, file and a source from the post passes', () => {
+  assert.equal(problems(withPicture()), '');
+});
+
+test('the picture source must be one of the sources of the post', () => {
+  assert.equal(
+    problems(withPicture({ source: { name: 'Vendor', url: 'https://example.com/elsewhere' } })).split('\n')[0],
+    'src/content/blog/news.md: `image.source.url` is not among `sources`; add the page there or use the page the picture comes from',
+  );
+});
+
+test('picture alt, source name and file are required, each with advice', () => {
+  for (const [over, field] of [[{ alt: ' ' }, 'alt'], [{ alt: null }, 'alt'], [{ source: null }, 'source'], [{ source: { url: 'https://example.com/news' } }, 'source'], [{ file: './images/gone.png' }, 'file'], [{ file: null }, 'file'], [{ file: './shot.png' }, 'file']])
+    assert.match(problems(withPicture(over)), new RegExp(`news\\.md: \`image\\.${field}`), JSON.stringify(over));
+});
+
+test('both languages show the same picture from the same source', () => {
+  for (const setup of [
+    (d) => { const image = picture(d); write(d, 'pl', 'news', { image: image('pl') }); write(d, 'en', 'news'); },
+    (d) => { picture(d, 'other.png'); withPicture({}, { file: '../images/other.png' })(d); },
+    (d) => { const image = picture(d); const sources = [{ name: 'A', url: 'https://example.com/news' }, { name: 'B', url: 'https://example.com/b' }]; write(d, 'pl', 'news', { sources, image: image('pl') }); write(d, 'en', 'news', { sources, image: image('en', { source: { name: 'B', url: 'https://example.com/b' } }) }); },
+  ]) assert.match(problems(setup), /en\/news\.md: `image` differs/);
 });

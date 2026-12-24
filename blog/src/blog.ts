@@ -1,5 +1,6 @@
 /** Posts of one language. Drafts show only in dev and with BLOG_DRAFTS=true. */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { shareImage } from './pictures';
 
 export type Locale = 'pl' | 'en';
 export const SITE = 'https://aiapi.techskills.academy';
@@ -38,6 +39,7 @@ export const blogCopy = {
     missing: 'Tego modelu nie ma teraz w katalogu.',
     prices: 'Ceny z danych katalogu, stan na dzień',
     sources: 'Źródła',
+    source: 'Źródło',
     draft: 'Szkic, niewidoczny na stronie',
     skip: 'Przejdź do treści',
     language: 'Język',
@@ -59,6 +61,7 @@ export const blogCopy = {
     missing: 'This model is not in the catalog right now.',
     prices: 'Prices from catalog data as of',
     sources: 'Sources',
+    source: 'Source',
     draft: 'Draft, not on the live site',
     skip: 'Skip to content',
     language: 'Language',
@@ -72,13 +75,14 @@ const xml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;'
 
 export async function rssResponse(locale: Locale) {
   const c = blogCopy[locale];
-  const items = (await postsFor(locale)).map((post) => {
+  const items = (await postsFor(locale)).map(async (post) => {
     const url = SITE + post.url;
-    return `<item><title>${xml(post.title)}</title><link>${url}</link><guid>${url}</guid><description>${xml(post.description)}</description><pubDate>${post.date.toUTCString()}</pubDate></item>`;
+    const { cover } = await shareImage(post, locale);
+    return `<item><media:content url="${SITE + cover}" medium="image"/><title>${xml(post.title)}</title><link>${url}</link><guid>${url}</guid><description>${xml(post.description)}</description><pubDate>${post.date.toUTCString()}</pubDate></item>`;
   });
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${xml(c.title)} · AI API</title><link>${SITE + blogHome(locale)}</link><description>${xml(c.description)}</description><language>${locale}</language><atom:link href="${SITE + feedPath(locale)}" rel="self" type="application/rss+xml"/>${items.join('')}</channel></rss>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>${xml(c.title)} · AI API</title><link>${SITE + blogHome(locale)}</link><description>${xml(c.description)}</description><language>${locale}</language><atom:link href="${SITE + feedPath(locale)}" rel="self" type="application/rss+xml"/>${(await Promise.all(items)).join('')}</channel></rss>
 `,
     { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } },
   );
