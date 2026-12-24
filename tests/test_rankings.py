@@ -1,7 +1,12 @@
+import contextlib
 import importlib.util
+import io
+import json
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("build_rankings", ROOT / "scripts" / "build-rankings.py")
@@ -126,6 +131,30 @@ class Rankings(unittest.TestCase):
         for name in ("FLAGSHIP_MODELS", "CODING_MODELS", "REASONING_MODELS", "IMAGE_MODELS", "VIDEO_MODELS"):
             self.assertNotIn(name, html)
         self.assertIn("fetch('data/rankings.json')", html)
+
+
+class BoardDown(unittest.TestCase):
+    def test_other_lists_refresh_and_the_run_reports_failure(self):
+        entry = [{"id": "x", "rank": 1}] * br.MIN_MODELS
+        old = {name: {"date": "old", "models": entry} for name in br.PRESETS}
+
+        def rows(config, board):
+            if board == "expert":
+                raise TimeoutError("timed out")
+            return [{"leaderboard_publish_date": "new"}]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            models, out = Path(tmp, "models.json"), Path(tmp, "rankings.json")
+            models.write_text('{"models": []}')
+            out.write_text(json.dumps({"presets": old}))
+            with mock.patch.multiple(br, _get_json=lambda url: {}, fetch_rows=rows,
+                                     build_preset=lambda rows, *_: (entry if rows else [], [])), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                code = br.main(["", str(models), str(out)])
+            presets = json.loads(out.read_text())["presets"]
+        self.assertEqual(code, 1)
+        self.assertEqual({n: p["date"] for n, p in presets.items()},
+                         {n: "old" if n == "reasoning" else "new" for n in br.PRESETS})
 
 
 if __name__ == "__main__":

@@ -138,7 +138,7 @@ def keep_good(fresh, previous):
 
 def _get_json(url):
     request = urllib.request.Request(url, headers={"User-Agent": "ai-api-catalog"})
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
 
 
@@ -166,7 +166,11 @@ def main(argv):
     fresh, boards = {}, {}
     for name, (config, board, category, reasoning) in PRESETS.items():
         if (config, board) not in boards:
-            boards[config, board] = fetch_rows(config, board)
+            try:
+                boards[config, board] = fetch_rows(config, board)
+            except OSError as e:  # one board down: its lists stay as they were, the others refresh
+                print(f"  ⚠ {config}/{board}: {e}")
+                boards[config, board] = []
         rows = boards[config, board]
         chosen, skipped = build_preset(rows, models, info, category, date.today(), reasoning)
         fresh[name] = {"date": max((r["leaderboard_publish_date"] for r in rows), default=None),
