@@ -22,7 +22,7 @@ URL2 = "https://vendor.example/live"
 PAGE = """<html><head><script>var x = 999;</script></head><body><nav>Menu 777</nav><article>
 <h1>Introducing Helium</h1>
 <p>Helium costs $2.00 per million input tokens and has a   1M token context window.</p>
-<p>Developers can use it through the &ldquo;Helium API&rdquo; from today.</p>
+<p>Developers can use it through the &ldquo;Helium API&rdquo; from today. It replaces Claude Sonnet 5.6.</p>
 <p>""" + "It is a general model for everyday work with text and code. " * 8 + """</p>
 </article><footer>Footer 555</footer></body></html>"""
 
@@ -146,6 +146,7 @@ class WritePost(unittest.TestCase):
         post = (self.content / "helium-a-new-model-from-vendor.md").read_text()
         self.assertIn(f"Źródło: [Vendor]({URL})", post)
         self.assertIn(f"Źródło: [Vendor]({URL2})", post)
+        self.assertEqual(post.count("\n## "), 2)
 
     def assert_repaired(self, bad, expected):
         self.drafts = [bad, draft()]
@@ -179,6 +180,9 @@ class WritePost(unittest.TestCase):
         self.drafts = [draft(topic(quote='has a 1M token context window. Developers can use it through the "Helium API"'))]
         self.assertEqual(self.run_day(), 0)
         self.assertEqual(self.roles().count("write"), 1)
+
+    def test_model_name_becomes_a_heading_so_it_is_checked(self):
+        self.assert_repaired(draft({**topic(), "model_names": ["[Helium](x)"]}), "plain text")
 
     def test_verifier_remark_is_repaired(self):
         self.verdicts = [[{"topic": 1, "sentence": "Vendor wydał model", "problem": "not in the source"}]]

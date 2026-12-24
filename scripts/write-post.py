@@ -159,7 +159,7 @@ def problems(draft: dict, topics: list) -> list[dict]:
     everything = set().union(*(source_numbers(t["material"]) for t in topics))
     head = [draft[f"{f}_{lang}"] for f in ("title", "description", "question") for lang in ("pl", "en")]
     parts = [(0, head, everything)]
-    parts += [(n, d["paragraphs_pl"] + d["paragraphs_en"], source_numbers(t["material"]))
+    parts += [(n, d["paragraphs_pl"] + d["paragraphs_en"] + d["model_names"], source_numbers(t["material"]))
               for n, (t, d) in enumerate(zip(topics, draft["topics"]), 1)]
     for n, texts, known in parts:
         for text in texts:
@@ -286,6 +286,10 @@ def save(content: Path, day: date, topics: list, draft: dict, is_draft: bool) ->
         head += [f"models: {quote(models)}"] + (["draft: true"] if is_draft else [])
         body = []
         for topic, part in zip(topics, draft["topics"]):
+            if len(topics) > 1 and part["model_names"]:
+                names = part["model_names"]
+                joined = f" {'i' if lang == 'pl' else 'and'} ".join(filter(None, [", ".join(names[:-1]), names[-1]]))
+                body.append(f"## {joined}")
             body += part[f"paragraphs_{lang}"]
             if len(topics) > 1:
                 url, name = next(iter(topic["names"].items()))
