@@ -1,4 +1,4 @@
-name: News Radar — detect & add new models
+name: News Radar — collect model news
 
 on:
   schedule:
@@ -19,96 +19,37 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Step 1 — fetch RSS and detect candidates
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Collect articles
+        run: python3 scripts/news-radar.py --alert-file /tmp/news-alert.txt
+
+      - name: Notify ntfy on a silent source
         run: |
-          python3 scripts/news-radar.py --hours 26
-          echo "Candidates saved to /tmp/news-radar-proposals.json"
+          [ -s /tmp/news-alert.txt ] || exit 0
+          curl -s --fail -H "Authorization: Bearer ${{ secrets.NTFY_TOKEN }}" \
+               -H "Title: aiapi news radar — źródło milczy" \
+               -H "Priority: default" \
+               -H "Tags: warning,wrench" \
+               --data-binary @/tmp/news-alert.txt \
+               https://ntfy.szepiet.ovh/alerts-da13b58d3e16
 
-      - name: Step 2 — verify candidates
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: |
-          COUNT=$(python3 -c "import json; d=json.load(open('/tmp/news-radar-proposals.json')); print(len(d))")
-          echo "Candidates to verify: $COUNT"
-          if [ "$COUNT" -eq 0 ]; then
-            echo "No candidates — skipping verification"
-            echo "[]" > /tmp/verified-proposals.json
-          else
-            python3 scripts/verify-models.py
-          fi
-
-      - name: Step 3 — apply ADD proposals to models-manual.json
-        id: apply
-        run: |
-          COUNT=$(python3 -c "import json; d=json.load(open('/tmp/verified-proposals.json')); print(len(d))")
-          echo "add_count=$COUNT" >> $GITHUB_OUTPUT
-          if [ "$COUNT" -eq 0 ]; then
-            echo "No new models to add — done."
-          else
-            python3 scripts/apply-proposals.py
-          fi
-
-      - name: Step 4 — rebuild models.json
-        if: steps.apply.outputs.add_count != '0'
-        env:
-          FIREWORKS_API_KEY: ${{ secrets.FIREWORKS_API_KEY }}
-          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
-        run: bash scripts/update-litellm.sh
-
-      - name: Step 5 — validate schema
-        if: steps.apply.outputs.add_count != '0'
-        id: validate
-        run: |
-          python3 scripts/validate-schema.py data/models.json
-          echo "valid=true" >> $GITHUB_OUTPUT
-
-      - name: Step 6 — commit and push
-        if: steps.apply.outputs.add_count != '0' && steps.validate.outputs.valid == 'true'
+      - name: Commit and push
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/news.json
           if git diff --cached --quiet; then
-            echo "No data changes — skipping commit"
+            echo "No changes — skipping commit"
           else
-            ADDED=$(python3 -c "import json; d=json.load(open('/tmp/verified-proposals.json')); print(', '.join(m['name'] for m in d))")
-            git commit -m "feat(radar): add ${{ steps.apply.outputs.add_count }} new model(s) — $ADDED"
+            git commit -m "chore(radar): update model news $(date -u +%Y-%m-%d)"
             git push
           fi
 
-      - name: On validation failure — save to pending-review
-        if: failure() && steps.apply.outputs.add_count != '0'
+      - name: Notify ntfy on failure
+        if: failure()
         run: |
-          git checkout -- data/models-manual.json data/models.json 2>/dev/null || true
-          python3 - <<'EOF'
-          import json
-          from pathlib import Path
-          from datetime import datetime
-
-          pending_path = Path("data/pending-review.json")
-          existing = json.loads(pending_path.read_text()) if pending_path.exists() else {"models": []}
-
-          new_entries = json.loads(Path("/tmp/verified-proposals.json").read_text())
-          for e in new_entries:
-              e["pending_since"] = datetime.now().strftime("%Y-%m-%d")
-              e["pending_reason"] = "validation_failed"
-
-          existing_ids = {m["id"] for m in existing["models"]}
-          to_add = [e for e in new_entries if e["id"] not in existing_ids]
-          existing["models"].extend(to_add)
-
-          pending_path.write_text(json.dumps(existing, ensure_ascii=False, indent=2))
-          print(f"Saved {len(to_add)} entries to pending-review.json")
-          EOF
-
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/pending-review.json
-          git diff --cached --quiet || git commit -m "chore(radar): save failed validation to pending-review"
-          git push || true
+          curl -s -H "Authorization: Bearer ${{ secrets.NTFY_TOKEN }}" \
+               -H "Title: aiapi news radar FAILED" \
+               -H "Priority: high" \
+               -H "Tags: warning,robot" \
+               -d "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+               https://ntfy.szepiet.ovh/alerts-da13b58d3e16
