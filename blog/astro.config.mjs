@@ -5,6 +5,8 @@ import { makeArt } from './scripts/make-art.mjs';
 export default defineConfig({
   site: 'https://aiapi.techskills.academy',
   trailingSlash: 'never',
+  // Posts are cached here, so copies that share node_modules do not mix each other's content.
+  cacheDir: './.astro/cache',
   integrations: [
     {
       name: 'post-art',
