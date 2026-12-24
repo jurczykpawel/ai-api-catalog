@@ -9341,7 +9341,7 @@
         "supports_tool_parameters": true,
         "supports_reasoning": true,
         "supports_multipart": true,
-        "limit_rpm": 200,
+        "limit_rpm": 750,
         "limit_rpd": null,
         "has_completions": false,
         "has_chat_completions": true,
@@ -9947,431 +9947,6 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-12-18T16:30:41.412Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "~google/gemini-helium-latest",
-      "hf_slug": null,
-      "updated_at": "2026-12-18T17:10:09.430Z",
-      "created_at": "2026-12-18T16:45:38.539Z",
-      "hf_updated_at": null,
-      "name": "Google: Gemini Helium Latest",
-      "short_name": "Gemini Helium Latest",
-      "author": "google",
-      "author_display_name": "Google",
-      "author_icon_uri": null,
-      "description": "This model always redirects to the latest model in the Gemini Helium family.",
-      "model_version_group_id": "53bf98ea-c68f-471f-95cd-a59b3a9881bb",
-      "context_length": 1048576,
-      "input_modalities": [
-        "audio",
-        "file",
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Router",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "~google/gemini-helium-latest",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "is_mandatory_reasoning": true,
-        "supports_reasoning_effort": true,
-        "supported_reasoning_efforts": [
-          "xhigh",
-          "high",
-          "medium",
-          "low",
-          "minimal"
-        ]
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "is_mandatory_reasoning": true,
-          "supports_reasoning_effort": true,
-          "supported_reasoning_efforts": [
-            "xhigh",
-            "high",
-            "medium",
-            "low",
-            "minimal"
-          ]
-        },
-        "chat_template_config": {}
-      },
-      "default_parameters": {
-        "temperature": null,
-        "top_p": null,
-        "top_k": null,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "default_order": [
-        "google-vertex",
-        "google-ai-studio"
-      ],
-      "quick_start_example_type": "reasoning",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "tilde-latest-~google/gemini-helium-latest",
-        "name": "Google | google/gemini-helium-20261218",
-        "context_length": 1048576,
-        "model": {
-          "slug": "~google/gemini-helium-latest",
-          "hf_slug": null,
-          "updated_at": "2026-12-18T17:10:09.430Z",
-          "created_at": "2026-12-18T16:45:38.539Z",
-          "hf_updated_at": null,
-          "name": "Google: Gemini Helium Latest",
-          "short_name": "Gemini Helium Latest",
-          "author": "google",
-          "author_display_name": "Google",
-          "author_icon_uri": null,
-          "description": "This model always redirects to the latest model in the Gemini Helium family.",
-          "model_version_group_id": "53bf98ea-c68f-471f-95cd-a59b3a9881bb",
-          "context_length": 1048576,
-          "input_modalities": [
-            "audio",
-            "file",
-            "image",
-            "text",
-            "video"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Router",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "~google/gemini-helium-latest",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "is_mandatory_reasoning": true,
-            "supports_reasoning_effort": true,
-            "supported_reasoning_efforts": [
-              "xhigh",
-              "high",
-              "medium",
-              "low",
-              "minimal"
-            ]
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "is_mandatory_reasoning": true,
-              "supports_reasoning_effort": true,
-              "supported_reasoning_efforts": [
-                "xhigh",
-                "high",
-                "medium",
-                "low",
-                "minimal"
-              ]
-            },
-            "chat_template_config": {}
-          },
-          "default_parameters": {
-            "temperature": null,
-            "top_p": null,
-            "top_k": null,
-            "frequency_penalty": null,
-            "presence_penalty": null,
-            "repetition_penalty": null
-          },
-          "default_order": [
-            "google-vertex",
-            "google-ai-studio"
-          ],
-          "quick_start_example_type": "reasoning",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "~google/gemini-helium-latest",
-        "model_variant_permaslug": "~google/gemini-helium-latest",
-        "adapter_name": "GoogleVertexGeminiAdapter",
-        "provider_name": "Google",
-        "provider_info": {
-          "name": "Google",
-          "displayName": "Google Vertex",
-          "slug": "google-vertex",
-          "baseUrl": "not_used",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": true,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://cloud.google.com/terms/",
-            "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-            "requiresUserIDs": true
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "GoogleVertexGeminiAdapter",
-          "statusPageUrl": "https://status.cloud.google.com/products/sdXM79fz1FS6ekNpu37K/history",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/google-vertex.svg?v=6d7a5327",
-            "monoUrl": "/images/icons/brands/google-vertex-mono.svg?v=b8d73631"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "gemini"
-        },
-        "provider_permaslug": "google-vertex",
-        "provider_display_name": "Google Vertex",
-        "provider_slug": "google-vertex/global",
-        "derived_service_tier": null,
-        "provider_model_id": "gemini-helium",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 65536,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "seed",
-          "response_format",
-          "tools",
-          "tool_choice",
-          "structured_outputs",
-          "stop"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": true,
-          "verifiedZdr": true,
-          "termsOfServiceURL": "https://cloud.google.com/terms/",
-          "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-          "requiresUserIDs": true
-        },
-        "pricing": {
-          "prompt": "0.0000015",
-          "completion": "0.0000075",
-          "image": "0.0000015",
-          "audio": "0.0000015",
-          "input_audio_cache": "0.000000075",
-          "input_cache_read": "0.000000075",
-          "web_search": "0.014",
-          "internal_reasoning": "0.0000075",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.0000015",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.0000075",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.000000075",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Image Input",
-              "price": "0.0000015",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio",
-              "price": "0.0000015",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio Cache",
-              "price": "0.000000075",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "unit",
-              "sku_label": "Web Search",
-              "price": "0.014",
-              "displayMultiplier": 1000,
-              "unitLabel": "/1K calls",
-              "isServerTool": true
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.0000015",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.0000075",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.000000075",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Image Input",
-            "price": "0.0000015",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio",
-            "price": "0.0000015",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio Cache",
-            "price": "0.000000075",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "unit",
-            "sku_label": "Web Search",
-            "price": "0.014",
-            "displayMultiplier": 1000,
-            "unitLabel": "/1K calls",
-            "isServerTool": true
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": 300,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_native_web_search": true,
-          "supports_base64_video_input": true,
-          "supports_video_urls": true,
-          "supports_input_audio": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": "global",
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-12-17T15:50:19.151Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -11052,6 +10627,431 @@
           "tool_choice",
           "stop",
           "structured_outputs"
+        ],
+        "excluded_parameters": [],
+        "is_byok": false,
+        "moderation_required": false,
+        "data_policy": {
+          "training": false,
+          "trainingOpenRouter": false,
+          "retainsPrompts": false,
+          "canPublish": false,
+          "safetyRetention": true,
+          "verifiedZdr": true,
+          "termsOfServiceURL": "https://cloud.google.com/terms/",
+          "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
+          "requiresUserIDs": true
+        },
+        "pricing": {
+          "prompt": "0.0000015",
+          "completion": "0.0000075",
+          "image": "0.0000015",
+          "audio": "0.0000015",
+          "input_audio_cache": "0.000000075",
+          "input_cache_read": "0.000000075",
+          "web_search": "0.014",
+          "internal_reasoning": "0.0000075",
+          "discount": 0,
+          "display_pricing": [
+            {
+              "kind": "token",
+              "sku_label": "Input Price",
+              "price": "0.0000015",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.0000075",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000075",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Image Input",
+              "price": "0.0000015",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Input Audio",
+              "price": "0.0000015",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Input Audio Cache",
+              "price": "0.000000075",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "unit",
+              "sku_label": "Web Search",
+              "price": "0.014",
+              "displayMultiplier": 1000,
+              "unitLabel": "/1K calls",
+              "isServerTool": true
+            }
+          ]
+        },
+        "server_tool_costs_discount_exempt": true,
+        "display_pricing": [
+          {
+            "kind": "token",
+            "sku_label": "Input Price",
+            "price": "0.0000015",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.0000075",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000075",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Image Input",
+            "price": "0.0000015",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Input Audio",
+            "price": "0.0000015",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Input Audio Cache",
+            "price": "0.000000075",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "unit",
+            "sku_label": "Web Search",
+            "price": "0.014",
+            "displayMultiplier": 1000,
+            "unitLabel": "/1K calls",
+            "isServerTool": true
+          }
+        ],
+        "is_pricing_unresolved": false,
+        "is_hidden": false,
+        "is_private": false,
+        "is_byok_only": false,
+        "is_provisional": false,
+        "is_deranked": false,
+        "is_disabled": false,
+        "is_hipaa_eligible": false,
+        "supports_tool_parameters": true,
+        "supports_reasoning": true,
+        "supports_multipart": true,
+        "limit_rpm": 300,
+        "limit_rpd": null,
+        "has_completions": false,
+        "has_chat_completions": true,
+        "features": {
+          "supports_file_urls": true,
+          "supports_native_web_search": true,
+          "supports_base64_video_input": true,
+          "supports_video_urls": true,
+          "supports_input_audio": true,
+          "supports_tool_choice": {
+            "literal_none": true,
+            "literal_auto": true,
+            "literal_required": true,
+            "type_function": true
+          }
+        },
+        "supported_video_parameters": null,
+        "supported_image_parameters": null,
+        "supported_stt_parameters": null,
+        "supported_tts_output_parameters": null,
+        "supported_parameter_descriptors": null,
+        "provider_region": "global",
+        "declared_region": null,
+        "deprecation_date": null,
+        "discount_to_user": 0,
+        "allowed_passthrough_parameters": [],
+        "required_attestation_types": [],
+        "created_at": "2026-12-17T15:50:19.151Z",
+        "status": 0
+      },
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "~google/gemini-helium-latest",
+      "hf_slug": null,
+      "updated_at": "2026-12-18T17:10:09.430Z",
+      "created_at": "2026-12-18T16:45:38.539Z",
+      "hf_updated_at": null,
+      "name": "Google: Gemini Helium Latest",
+      "short_name": "Gemini Helium Latest",
+      "author": "google",
+      "author_display_name": "Google",
+      "author_icon_uri": null,
+      "description": "This model always redirects to the latest model in the Gemini Helium family.",
+      "model_version_group_id": "53bf98ea-c68f-471f-95cd-a59b3a9881bb",
+      "context_length": 1048576,
+      "input_modalities": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Router",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "~google/gemini-helium-latest",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "is_mandatory_reasoning": true,
+        "supports_reasoning_effort": true,
+        "supported_reasoning_efforts": [
+          "xhigh",
+          "high",
+          "medium",
+          "low",
+          "minimal"
+        ]
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "is_mandatory_reasoning": true,
+          "supports_reasoning_effort": true,
+          "supported_reasoning_efforts": [
+            "xhigh",
+            "high",
+            "medium",
+            "low",
+            "minimal"
+          ]
+        },
+        "chat_template_config": {}
+      },
+      "default_parameters": {
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "default_order": [
+        "google-vertex",
+        "google-ai-studio"
+      ],
+      "quick_start_example_type": "reasoning",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": {
+        "id": "tilde-latest-~google/gemini-helium-latest",
+        "name": "Google | google/gemini-helium-20261218",
+        "context_length": 1048576,
+        "model": {
+          "slug": "~google/gemini-helium-latest",
+          "hf_slug": null,
+          "updated_at": "2026-12-18T17:10:09.430Z",
+          "created_at": "2026-12-18T16:45:38.539Z",
+          "hf_updated_at": null,
+          "name": "Google: Gemini Helium Latest",
+          "short_name": "Gemini Helium Latest",
+          "author": "google",
+          "author_display_name": "Google",
+          "author_icon_uri": null,
+          "description": "This model always redirects to the latest model in the Gemini Helium family.",
+          "model_version_group_id": "53bf98ea-c68f-471f-95cd-a59b3a9881bb",
+          "context_length": 1048576,
+          "input_modalities": [
+            "audio",
+            "file",
+            "image",
+            "text",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "has_text_output": true,
+          "group": "Router",
+          "instruct_type": null,
+          "default_system": null,
+          "default_stops": [],
+          "hidden": false,
+          "router": null,
+          "warning_message": null,
+          "promotion_message": null,
+          "routing_error_message": null,
+          "required_attestation_types": [],
+          "is_private": false,
+          "permaslug": "~google/gemini-helium-latest",
+          "supports_reasoning": true,
+          "reasoning_config": {
+            "start_token": null,
+            "end_token": null,
+            "is_mandatory_reasoning": true,
+            "supports_reasoning_effort": true,
+            "supported_reasoning_efforts": [
+              "xhigh",
+              "high",
+              "medium",
+              "low",
+              "minimal"
+            ]
+          },
+          "features": {
+            "reasoning_config": {
+              "start_token": null,
+              "end_token": null,
+              "is_mandatory_reasoning": true,
+              "supports_reasoning_effort": true,
+              "supported_reasoning_efforts": [
+                "xhigh",
+                "high",
+                "medium",
+                "low",
+                "minimal"
+              ]
+            },
+            "chat_template_config": {}
+          },
+          "default_parameters": {
+            "temperature": null,
+            "top_p": null,
+            "top_k": null,
+            "frequency_penalty": null,
+            "presence_penalty": null,
+            "repetition_penalty": null
+          },
+          "default_order": [
+            "google-vertex",
+            "google-ai-studio"
+          ],
+          "quick_start_example_type": "reasoning",
+          "previews_by_modality": {},
+          "preview_thumbnail_url": null,
+          "preview_audio": null,
+          "author_flagship_modalities": [],
+          "is_trainable_text": null,
+          "is_trainable_image": null,
+          "knowledge_cutoff": null,
+          "limit_rpm": null,
+          "limit_rpd": null
+        },
+        "model_variant_slug": "~google/gemini-helium-latest",
+        "model_variant_permaslug": "~google/gemini-helium-latest",
+        "adapter_name": "GoogleVertexGeminiAdapter",
+        "provider_name": "Google",
+        "provider_info": {
+          "name": "Google",
+          "displayName": "Google Vertex",
+          "slug": "google-vertex",
+          "baseUrl": "not_used",
+          "dataPolicy": {
+            "training": false,
+            "trainingOpenRouter": false,
+            "retainsPrompts": false,
+            "canPublish": false,
+            "safetyRetention": false,
+            "verifiedZdr": true,
+            "hasRecordedPolicy": true,
+            "termsOfServiceURL": "https://cloud.google.com/terms/",
+            "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
+            "requiresUserIDs": true
+          },
+          "headquarters": "US",
+          "hasChatCompletions": true,
+          "hasCompletions": false,
+          "isAbortable": false,
+          "moderationRequired": false,
+          "requiredAttestationTypes": [],
+          "adapterName": "GoogleVertexGeminiAdapter",
+          "statusPageUrl": "https://status.cloud.google.com/products/sdXM79fz1FS6ekNpu37K/history",
+          "byokEnabled": true,
+          "isByokOnly": false,
+          "isPrivate": false,
+          "isProvisional": false,
+          "icon": {
+            "kind": "registry",
+            "treatment": "color",
+            "url": "/images/icons/brands/google-vertex.svg?v=6d7a5327",
+            "monoUrl": "/images/icons/brands/google-vertex-mono.svg?v=b8d73631"
+          },
+          "sendClientIp": false,
+          "pricingStrategy": "gemini"
+        },
+        "provider_permaslug": "google-vertex",
+        "provider_display_name": "Google Vertex",
+        "provider_slug": "google-vertex/global",
+        "derived_service_tier": null,
+        "provider_model_id": "gemini-helium",
+        "quantization": "unknown",
+        "variant": "standard",
+        "is_free": false,
+        "can_abort": false,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 65536,
+        "max_tokens_per_image": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "seed",
+          "response_format",
+          "tools",
+          "tool_choice",
+          "structured_outputs",
+          "stop"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -13766,7 +13766,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-16T20:39:06.286Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -17702,22 +17702,22 @@
           "privacyPolicyURL": "https://morphllm.com/privacy"
         },
         "pricing": {
-          "prompt": "0.000000024",
-          "completion": "0.000000091",
+          "prompt": "0.000000025",
+          "completion": "0.00000015",
           "input_cache_read": "0.000000001",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000024",
+              "price": "0.000000025",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000091",
+              "price": "0.00000015",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -17735,14 +17735,14 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000024",
+            "price": "0.000000025",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000091",
+            "price": "0.00000015",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -37456,7 +37456,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-20T15:13:37.314Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -77029,7 +77029,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-15T15:51:20.100Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -89756,7 +89756,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-12T19:23:44.571Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -110817,16 +110817,15 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "top_k",
-          "logit_bias",
-          "frequency_penalty",
-          "presence_penalty",
-          "repetition_penalty",
-          "parallel_tool_calls",
           "seed",
+          "presence_penalty",
+          "top_k",
+          "frequency_penalty",
           "logprobs",
           "top_logprobs",
-          "min_p"
+          "min_p",
+          "repetition_penalty",
+          "logit_bias"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -121556,7 +121555,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-21T17:33:49.496Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -156044,362 +156043,6 @@
       "updated_at": "2026-08-11T06:24:45.691Z",
       "created_at": "2026-07-16T15:30:58.110Z",
       "hf_updated_at": null,
-      "name": "MoonshotAI: Kimi K3 (TEE)",
-      "short_name": "Kimi K3 (TEE)",
-      "author": "moonshotai",
-      "author_display_name": "moonshotai",
-      "author_icon_uri": null,
-      "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at navigating large repositories, using tools, debugging, and iterating against images, logs, tests, and runtime feedback. Its architecture uses KDA and Attention Residuals for computational efficiency.",
-      "model_version_group_id": "4c6ad0bc-8b01-4b5f-8466-129136e36ef7",
-      "context_length": 1048576,
-      "input_modalities": [
-        "text",
-        "image",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Other",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": "",
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "moonshotai/kimi-k3-20260715",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "is_mandatory_reasoning": false,
-        "supports_reasoning_effort": true,
-        "supported_reasoning_efforts": [
-          "low",
-          "high",
-          "max"
-        ],
-        "default_reasoning_effort": "max",
-        "default_reasoning_enabled": true,
-        "reasoning_return_mechanism": "reasoning-content"
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "is_mandatory_reasoning": false,
-          "supports_reasoning_effort": true,
-          "supported_reasoning_efforts": [
-            "low",
-            "high",
-            "max"
-          ],
-          "default_reasoning_effort": "max",
-          "default_reasoning_enabled": true,
-          "reasoning_return_mechanism": "reasoning-content"
-        },
-        "chat_template_config": {}
-      },
-      "default_parameters": {
-        "temperature": null,
-        "top_p": 0.95,
-        "top_k": null,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "default_order": [],
-      "quick_start_example_type": "reasoning",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": true,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": 0,
-      "limit_rpd": 0,
-      "endpoint": {
-        "id": "c8926d0f-5806-40ab-a579-78146c13547d",
-        "name": "Chutes | moonshotai/kimi-k3-20260715:tee",
-        "context_length": 1048576,
-        "model": {
-          "slug": "moonshotai/kimi-k3",
-          "hf_slug": "moonshotai/Kimi-K3",
-          "updated_at": "2026-08-11T06:24:45.691696+00:00",
-          "created_at": "2026-07-16T15:30:58.11+00:00",
-          "hf_updated_at": null,
-          "name": "MoonshotAI: Kimi K3",
-          "short_name": "Kimi K3",
-          "author": "moonshotai",
-          "author_display_name": "moonshotai",
-          "author_icon_uri": null,
-          "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at navigating large repositories, using tools, debugging, and iterating against images, logs, tests, and runtime feedback. Its architecture uses KDA and Attention Residuals for computational efficiency.",
-          "model_version_group_id": "4c6ad0bc-8b01-4b5f-8466-129136e36ef7",
-          "context_length": 1048576,
-          "input_modalities": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Other",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": "",
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "moonshotai/kimi-k3-20260715",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "is_mandatory_reasoning": false,
-            "supports_reasoning_effort": true,
-            "supported_reasoning_efforts": [
-              "low",
-              "high",
-              "max"
-            ],
-            "default_reasoning_effort": "max",
-            "default_reasoning_enabled": true,
-            "reasoning_return_mechanism": "reasoning-content"
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "is_mandatory_reasoning": false,
-              "supports_reasoning_effort": true,
-              "supported_reasoning_efforts": [
-                "low",
-                "high",
-                "max"
-              ],
-              "default_reasoning_effort": "max",
-              "default_reasoning_enabled": true,
-              "reasoning_return_mechanism": "reasoning-content"
-            },
-            "chat_template_config": {}
-          },
-          "default_parameters": {
-            "temperature": null,
-            "top_p": 0.95,
-            "top_k": null,
-            "frequency_penalty": null,
-            "presence_penalty": null,
-            "repetition_penalty": null
-          },
-          "default_order": [],
-          "quick_start_example_type": "reasoning",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": true,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": 0,
-          "limit_rpd": 0
-        },
-        "model_variant_slug": "moonshotai/kimi-k3:tee",
-        "model_variant_permaslug": "moonshotai/kimi-k3-20260715:tee",
-        "adapter_name": "ChutesTeeAdapter",
-        "provider_name": "Chutes",
-        "provider_info": {
-          "name": "Chutes",
-          "displayName": "Chutes",
-          "slug": "chutes",
-          "baseUrl": "https://llm.chutes.ai/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": true,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://chutes.ai/tos",
-            "privacyPolicyURL": "https://chutes.ai/privacy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": true,
-          "isAbortable": true,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "ChutesTeeAdapter",
-          "statusPageUrl": null,
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "favicon",
-            "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "openai_chat_completions"
-        },
-        "provider_permaslug": "chutes",
-        "provider_display_name": "Chutes",
-        "provider_slug": "chutes/mxfp4",
-        "derived_service_tier": null,
-        "provider_model_id": "moonshotai/Kimi-K3-TEE",
-        "quantization": "mxfp4",
-        "variant": "tee",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 65535,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "top_k",
-          "repetition_penalty",
-          "response_format",
-          "structured_outputs",
-          "tools",
-          "logprobs",
-          "top_logprobs"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": true,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://chutes.ai/tos",
-          "privacyPolicyURL": "https://chutes.ai/privacy"
-        },
-        "pricing": {
-          "prompt": "0.00000185",
-          "completion": "0.0000095",
-          "input_cache_read": "0.000000140045",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.00000185",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.0000095",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.000000140045",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.00000185",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.0000095",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.000000140045",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": true,
-        "has_chat_completions": true,
-        "features": {
-          "supports_base64_video_input": false,
-          "supports_video_urls": false,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-12-07T17:12:00.105Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "moonshotai/kimi-k3",
-      "hf_slug": "moonshotai/Kimi-K3",
-      "updated_at": "2026-08-11T06:24:45.691Z",
-      "created_at": "2026-07-16T15:30:58.110Z",
-      "hf_updated_at": null,
       "name": "MoonshotAI: Kimi K3 (batch)",
       "short_name": "Kimi K3 (batch)",
       "author": "moonshotai",
@@ -156750,6 +156393,362 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-22T14:33:14.760Z",
+        "status": 0
+      },
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "moonshotai/kimi-k3",
+      "hf_slug": "moonshotai/Kimi-K3",
+      "updated_at": "2026-08-11T06:24:45.691Z",
+      "created_at": "2026-07-16T15:30:58.110Z",
+      "hf_updated_at": null,
+      "name": "MoonshotAI: Kimi K3 (TEE)",
+      "short_name": "Kimi K3 (TEE)",
+      "author": "moonshotai",
+      "author_display_name": "moonshotai",
+      "author_icon_uri": null,
+      "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at navigating large repositories, using tools, debugging, and iterating against images, logs, tests, and runtime feedback. Its architecture uses KDA and Attention Residuals for computational efficiency.",
+      "model_version_group_id": "4c6ad0bc-8b01-4b5f-8466-129136e36ef7",
+      "context_length": 1048576,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Other",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": "",
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "moonshotai/kimi-k3-20260715",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "is_mandatory_reasoning": false,
+        "supports_reasoning_effort": true,
+        "supported_reasoning_efforts": [
+          "low",
+          "high",
+          "max"
+        ],
+        "default_reasoning_effort": "max",
+        "default_reasoning_enabled": true,
+        "reasoning_return_mechanism": "reasoning-content"
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "is_mandatory_reasoning": false,
+          "supports_reasoning_effort": true,
+          "supported_reasoning_efforts": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_reasoning_effort": "max",
+          "default_reasoning_enabled": true,
+          "reasoning_return_mechanism": "reasoning-content"
+        },
+        "chat_template_config": {}
+      },
+      "default_parameters": {
+        "temperature": null,
+        "top_p": 0.95,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "default_order": [],
+      "quick_start_example_type": "reasoning",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": true,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": 0,
+      "limit_rpd": 0,
+      "endpoint": {
+        "id": "c8926d0f-5806-40ab-a579-78146c13547d",
+        "name": "Chutes | moonshotai/kimi-k3-20260715:tee",
+        "context_length": 1048576,
+        "model": {
+          "slug": "moonshotai/kimi-k3",
+          "hf_slug": "moonshotai/Kimi-K3",
+          "updated_at": "2026-08-11T06:24:45.691696+00:00",
+          "created_at": "2026-07-16T15:30:58.11+00:00",
+          "hf_updated_at": null,
+          "name": "MoonshotAI: Kimi K3",
+          "short_name": "Kimi K3",
+          "author": "moonshotai",
+          "author_display_name": "moonshotai",
+          "author_icon_uri": null,
+          "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at navigating large repositories, using tools, debugging, and iterating against images, logs, tests, and runtime feedback. Its architecture uses KDA and Attention Residuals for computational efficiency.",
+          "model_version_group_id": "4c6ad0bc-8b01-4b5f-8466-129136e36ef7",
+          "context_length": 1048576,
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "has_text_output": true,
+          "group": "Other",
+          "instruct_type": null,
+          "default_system": null,
+          "default_stops": [],
+          "hidden": false,
+          "router": null,
+          "warning_message": "",
+          "promotion_message": null,
+          "routing_error_message": null,
+          "required_attestation_types": [],
+          "is_private": false,
+          "permaslug": "moonshotai/kimi-k3-20260715",
+          "supports_reasoning": true,
+          "reasoning_config": {
+            "start_token": null,
+            "end_token": null,
+            "is_mandatory_reasoning": false,
+            "supports_reasoning_effort": true,
+            "supported_reasoning_efforts": [
+              "low",
+              "high",
+              "max"
+            ],
+            "default_reasoning_effort": "max",
+            "default_reasoning_enabled": true,
+            "reasoning_return_mechanism": "reasoning-content"
+          },
+          "features": {
+            "reasoning_config": {
+              "start_token": null,
+              "end_token": null,
+              "is_mandatory_reasoning": false,
+              "supports_reasoning_effort": true,
+              "supported_reasoning_efforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "default_reasoning_effort": "max",
+              "default_reasoning_enabled": true,
+              "reasoning_return_mechanism": "reasoning-content"
+            },
+            "chat_template_config": {}
+          },
+          "default_parameters": {
+            "temperature": null,
+            "top_p": 0.95,
+            "top_k": null,
+            "frequency_penalty": null,
+            "presence_penalty": null,
+            "repetition_penalty": null
+          },
+          "default_order": [],
+          "quick_start_example_type": "reasoning",
+          "previews_by_modality": {},
+          "preview_thumbnail_url": null,
+          "preview_audio": null,
+          "author_flagship_modalities": [],
+          "is_trainable_text": true,
+          "is_trainable_image": null,
+          "knowledge_cutoff": null,
+          "limit_rpm": 0,
+          "limit_rpd": 0
+        },
+        "model_variant_slug": "moonshotai/kimi-k3:tee",
+        "model_variant_permaslug": "moonshotai/kimi-k3-20260715:tee",
+        "adapter_name": "ChutesTeeAdapter",
+        "provider_name": "Chutes",
+        "provider_info": {
+          "name": "Chutes",
+          "displayName": "Chutes",
+          "slug": "chutes",
+          "baseUrl": "https://llm.chutes.ai/v1",
+          "dataPolicy": {
+            "training": false,
+            "trainingOpenRouter": false,
+            "retainsPrompts": true,
+            "canPublish": false,
+            "safetyRetention": false,
+            "verifiedZdr": false,
+            "hasRecordedPolicy": true,
+            "termsOfServiceURL": "https://chutes.ai/tos",
+            "privacyPolicyURL": "https://chutes.ai/privacy",
+            "requiresUserIDs": false
+          },
+          "headquarters": "US",
+          "hasChatCompletions": true,
+          "hasCompletions": true,
+          "isAbortable": true,
+          "moderationRequired": false,
+          "requiredAttestationTypes": [],
+          "adapterName": "ChutesTeeAdapter",
+          "statusPageUrl": null,
+          "byokEnabled": true,
+          "isByokOnly": false,
+          "isPrivate": false,
+          "isProvisional": false,
+          "icon": {
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
+          },
+          "sendClientIp": false,
+          "pricingStrategy": "openai_chat_completions"
+        },
+        "provider_permaslug": "chutes",
+        "provider_display_name": "Chutes",
+        "provider_slug": "chutes/mxfp4",
+        "derived_service_tier": null,
+        "provider_model_id": "moonshotai/Kimi-K3-TEE",
+        "quantization": "mxfp4",
+        "variant": "tee",
+        "is_free": false,
+        "can_abort": true,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 65535,
+        "max_tokens_per_image": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "stop",
+          "frequency_penalty",
+          "presence_penalty",
+          "seed",
+          "top_k",
+          "repetition_penalty",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "logprobs",
+          "top_logprobs"
+        ],
+        "excluded_parameters": [],
+        "is_byok": false,
+        "moderation_required": false,
+        "data_policy": {
+          "training": false,
+          "trainingOpenRouter": false,
+          "retainsPrompts": true,
+          "canPublish": false,
+          "safetyRetention": false,
+          "verifiedZdr": false,
+          "termsOfServiceURL": "https://chutes.ai/tos",
+          "privacyPolicyURL": "https://chutes.ai/privacy"
+        },
+        "pricing": {
+          "prompt": "0.0000023",
+          "completion": "0.000012",
+          "input_cache_read": "0.00000017411",
+          "discount": 0,
+          "display_pricing": [
+            {
+              "kind": "token",
+              "sku_label": "Input Price",
+              "price": "0.0000023",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.000012",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.00000017411",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            }
+          ]
+        },
+        "server_tool_costs_discount_exempt": true,
+        "display_pricing": [
+          {
+            "kind": "token",
+            "sku_label": "Input Price",
+            "price": "0.0000023",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.000012",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.00000017411",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          }
+        ],
+        "is_pricing_unresolved": false,
+        "is_hidden": false,
+        "is_private": false,
+        "is_byok_only": false,
+        "is_provisional": false,
+        "is_deranked": false,
+        "is_disabled": false,
+        "is_hipaa_eligible": false,
+        "supports_tool_parameters": true,
+        "supports_reasoning": true,
+        "supports_multipart": true,
+        "limit_rpm": null,
+        "limit_rpd": null,
+        "has_completions": true,
+        "has_chat_completions": true,
+        "features": {
+          "supports_base64_video_input": false,
+          "supports_video_urls": false,
+          "supports_tool_choice": {
+            "literal_none": true,
+            "literal_auto": true,
+            "literal_required": true,
+            "type_function": true
+          }
+        },
+        "supported_video_parameters": null,
+        "supported_image_parameters": null,
+        "supported_stt_parameters": null,
+        "supported_tts_output_parameters": null,
+        "supported_parameter_descriptors": null,
+        "provider_region": null,
+        "declared_region": null,
+        "deprecation_date": null,
+        "discount_to_user": 0,
+        "allowed_passthrough_parameters": [],
+        "required_attestation_types": [],
+        "created_at": "2026-12-07T17:12:00.105Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -169255,7 +169254,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-06-18T03:41:22.084Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -188797,29 +188796,29 @@
           "privacyPolicyURL": "https://chutes.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.00000185",
-          "completion": "0.0000095",
-          "input_cache_read": "0.000000140045",
+          "prompt": "0.0000023",
+          "completion": "0.000012",
+          "input_cache_read": "0.00000017411",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000185",
+              "price": "0.0000023",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000095",
+              "price": "0.000012",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000140045",
+              "price": "0.00000017411",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -188830,21 +188829,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000185",
+            "price": "0.0000023",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000095",
+            "price": "0.000012",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000140045",
+            "price": "0.00000017411",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -256750,7 +256749,7 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "a8c75362-5b0c-47e2-ab82-b3ef21cc7fa3",
+        "id": "c5f28cee-55a1-4903-83bf-b5b2ad92718f",
         "name": "OpenAI | openai/gpt-4.1-mini-2025-04-14",
         "context_length": 1047576,
         "model": {
@@ -256814,7 +256813,7 @@
           "name": "OpenAI",
           "displayName": "OpenAI",
           "slug": "openai",
-          "baseUrl": "https://api.openai.com/v1",
+          "baseUrl": "https://eu.api.openai.com/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -256850,7 +256849,7 @@
         },
         "provider_permaslug": "openai",
         "provider_display_name": "OpenAI",
-        "provider_slug": "openai/zdr",
+        "provider_slug": "openai/zdr/eu",
         "derived_service_tier": null,
         "provider_model_id": "gpt-4.1-mini-2025-04-14",
         "quantization": "unknown",
@@ -256894,7 +256893,7 @@
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "4e-7",
+              "price": "0.0000004",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -256908,7 +256907,7 @@
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "1e-7",
+              "price": "0.0000001",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -256927,7 +256926,7 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "4e-7",
+            "price": "0.0000004",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -256941,7 +256940,7 @@
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "1e-7",
+            "price": "0.0000001",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -256984,7 +256983,7 @@
         "supported_stt_parameters": null,
         "supported_tts_output_parameters": null,
         "supported_parameter_descriptors": null,
-        "provider_region": null,
+        "provider_region": "eu",
         "declared_region": null,
         "deprecation_date": "2027-01-14T13:00:00.000Z",
         "discount_to_user": 0,
@@ -256992,7 +256991,7 @@
         "required_attestation_types": [
           "openai_zdr_access"
         ],
-        "created_at": "2026-11-30T18:35:40.521Z",
+        "created_at": "2026-12-24T17:02:23.747Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -261494,7 +261493,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2025-02-27T15:14:02.952Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -266176,7 +266175,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2024-11-07T21:18:58.219Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -267543,7 +267542,7 @@
         "supports_tool_parameters": true,
         "supports_reasoning": false,
         "supports_multipart": true,
-        "limit_rpm": 700,
+        "limit_rpm": 1020,
         "limit_rpd": null,
         "has_completions": false,
         "has_chat_completions": true,
@@ -268185,7 +268184,7 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "fe16ba9d-3c61-4165-ab8f-21899100fab2",
+        "id": "a1f299e6-4072-4d75-9040-6b2ed9d20bb0",
         "name": "OpenAI | openai/gpt-4o-mini",
         "context_length": 128000,
         "model": {
@@ -268249,7 +268248,7 @@
           "name": "OpenAI",
           "displayName": "OpenAI",
           "slug": "openai",
-          "baseUrl": "https://api.openai.com/v1",
+          "baseUrl": "https://eu.api.openai.com/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -268285,7 +268284,7 @@
         },
         "provider_permaslug": "openai",
         "provider_display_name": "OpenAI",
-        "provider_slug": "openai/zdr",
+        "provider_slug": "openai/zdr/eu",
         "derived_service_tier": null,
         "provider_model_id": "gpt-4o-mini",
         "quantization": "unknown",
@@ -268336,21 +268335,21 @@
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "1.5e-7",
+              "price": "0.00000015",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "6e-7",
+              "price": "0.0000006",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "7.5e-8",
+              "price": "0.000000075",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -268361,21 +268360,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "1.5e-7",
+            "price": "0.00000015",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "6e-7",
+            "price": "0.0000006",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "7.5e-8",
+            "price": "0.000000075",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -268408,7 +268407,7 @@
         "supported_stt_parameters": null,
         "supported_tts_output_parameters": null,
         "supported_parameter_descriptors": null,
-        "provider_region": null,
+        "provider_region": "eu",
         "declared_region": null,
         "deprecation_date": null,
         "discount_to_user": 0,
@@ -268416,7 +268415,7 @@
         "required_attestation_types": [
           "openai_zdr_access"
         ],
-        "created_at": "2026-11-30T18:40:51.101Z",
+        "created_at": "2026-12-24T16:50:13.185Z",
         "status": 0
       },
       "display_required_attestation_types": [],
