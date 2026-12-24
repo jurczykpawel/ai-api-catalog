@@ -5,7 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { contentDir, locales, rules } from '../blog-validation.mjs';
 
 const guide = `Title ${rules.title.join('–')} characters, description ${rules.description.join('–')}, about 80 words or more.
-Fill sources (name and https url), list model ids from data/models.json, then set draft: false in BOTH files.`;
+Fill sources (name and https url), list model ids from data/models.json, then set draft: false in BOTH files.
+Optional picture from the model maker's announcement or press kit (otherwise one is drawn at build time):
+image:
+  file: ./images/name.png      # in en/: ../images/name.png; the file lives in src/content/blog/images/
+  alt: "what the picture shows, in this language"
+  source: { name: "Vendor", url: "https://… one of the sources above" }`;
 
 export function newPost(dir, slug, today = new Date().toISOString().slice(0, 10)) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('The slug is the page address: lowercase letters, digits and hyphens, e.g. new-video-model');

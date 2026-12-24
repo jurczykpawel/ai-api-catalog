@@ -2,6 +2,8 @@
 /** One post: the news, the models with their prices, the sources. */
 import { render } from 'astro:content';
 import Layout from './Layout.astro';
+import PostPicture from './PostPicture.astro';
+import { shareImage } from '../pictures';
 import { dataUpdated, modelCard } from '../catalog';
 import { blogCopy, blogHome, formatDate, isoDay, postsFor, SITE, type Locale, type Post } from '../blog';
 
@@ -13,7 +15,8 @@ const { locale, post } = Astro.props;
 const c = blogCopy[locale];
 const { Content } = await render(post.entry);
 const twin = (await postsFor(locale === 'pl' ? 'en' : 'pl')).find(({ slug }) => slug === post.slug);
-const image = `/og${post.url}.png`;
+const share = await shareImage(post, locale);
+const source = post.image?.source;
 const models = post.models.map((id) => modelCard(id, locale));
 const publisher = { '@type': 'Organization', name: 'TechSkills Academy', url: 'https://techskills.academy' };
 ---
@@ -24,7 +27,8 @@ const publisher = { '@type': 'Organization', name: 'TechSkills Academy', url: 'h
   description={post.description}
   path={post.url}
   twin={twin?.url}
-  image={image}
+  image={share.og}
+  imageAlt={share.alt}
   noindex={post.draft}
   jsonLd={{
     '@context': 'https://schema.org',
@@ -36,7 +40,7 @@ const publisher = { '@type': 'Organization', name: 'TechSkills Academy', url: 'h
     dateModified: isoDay(post.updated),
     url: SITE + post.url,
     mainEntityOfPage: SITE + post.url,
-    image: SITE + image,
+    image: SITE + share.cover,
     author: publisher,
     publisher,
   }}
@@ -48,6 +52,10 @@ const publisher = { '@type': 'Organization', name: 'TechSkills Academy', url: 'h
       <time datetime={isoDay(post.date)}>{formatDate(post.date, locale)}</time>
       {post.draft && <span class="draft">{c.draft}</span>}
     </p>
+    <figure>
+      <PostPicture post={post} locale={locale} sizes="(min-width: 794px) 746px, calc(100vw - 48px)" widths={[390, 720, 1200]} first />
+      {source && <figcaption>{c.source}: <a href={source.url} rel="noopener">{source.name}</a></figcaption>}
+    </figure>
     <div class="text"><Content /></div>
     {models.length > 0 && (
       <section aria-labelledby="models">
