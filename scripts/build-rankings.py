@@ -2,7 +2,8 @@
 """Build data/rankings.json: the compare presets, ordered by the Arena leaderboard.
 
 Sources: lmarena-ai/leaderboard-dataset on Hugging Face (CC BY 4.0) for the order,
-models.dev for release dates and model families.
+models.dev for release dates and model families
+(image and video fall back to the dates the merge took from fal.ai and OpenRouter).
 Usage: build-rankings.py [models.json] [rankings.json]
 Exits non-zero when a source fails or a list comes out too short, so the caller can alert.
 """
@@ -94,7 +95,10 @@ def build_preset(rows, models, info, category, today, require_reasoning=False):
         if family in families or per_org.get(organization, 0) >= PER_ORGANIZATION:
             continue
 
-        newer = _fresh_successor(key, known, info, catalog, rated, today)
+        if category == "llm":
+            newer = _fresh_successor(key, known, info, catalog, rated, today)
+        else:
+            newer = _fresh_media(r["model_name"], info, catalog, rated, today)
         entries = catalog.get(newer or key)
         if not entries:
             reason = f"in catalog as {elsewhere[key]}" if key in elsewhere else "not in catalog"
@@ -121,6 +125,33 @@ def _fresh_successor(key, known, info, catalog, rated, today):
              and info[k]["released"] > known["released"]
              and (today - info[k]["released"]).days <= FRESH_DAYS]
     return max(newer)[1] if newer else None
+
+
+def _shape(key):
+    """A media model name without its version: "Preview" does not make another model."""
+    return re.sub(r"\d", "", key.replace("preview", ""))
+
+
+def _version(name):
+    numbers = [int(n) for n in re.findall(r"\d+", clean_name(name))]
+    while numbers and not numbers[-1]:  # "4.0" is "4"
+        numbers.pop()
+    return numbers
+
+
+def _fresh_media(name, info, catalog, rated, today):
+    """Image and video: key of a higher version of the same name, just released and sold through an API."""
+    shape, old, newer = _shape(model_key(name)), _version(name), []
+    for key, entries in catalog.items():
+        live = [m for m in entries if any(p.get("available") for p in m["providers"])]
+        if not live or _shape(key) != shape or key.replace("preview", "") in rated:
+            continue
+        released = info[key]["released"] if key in info else min(
+            (date.fromisoformat(m["released"]) for m in live if m.get("released")), default=None)
+        version = _version(live[0]["name"])
+        if released and version > old and (today - released).days <= FRESH_DAYS:
+            newer.append((version, "preview" not in key, released, key))
+    return max(newer)[-1] if newer else None
 
 
 def keep_good(fresh, previous):

@@ -133,6 +133,46 @@ class Rankings(unittest.TestCase):
         self.assertIn("fetch('data/rankings.json')", html)
 
 
+def video(name, released=None, available=True):
+    return {**model(name, name, "video_generation"), **({"released": released} if released else {}),
+            "providers": [{"provider_id": "fal", "available": available, "pricing": {}}]}
+
+
+class FreshMedia(unittest.TestCase):
+    """models.dev does not know these: the date comes from the catalog, the family from the name."""
+
+    def chosen(self, rated, *models):
+        out = pick([row(1, rated, "kling")], list(models), category="video_generation")
+        return [(e["id"], e["awaiting_rank"]) for e in out]
+
+    def test_fresh_preview_takes_the_place_of_the_rated_version(self):
+        self.assertEqual(self.chosen("kling-4.0-20261103", video("Kling 4.0", "2026-10-16"),
+                                     video("Kling 4.5 Preview", "2026-12-14")), [("Kling 4.5 Preview", True)])
+
+    def test_older_version_added_later_does_not_replace(self):
+        self.assertEqual(self.chosen("Kling 4.0", video("Kling 4.0", "2026-10-16"),
+                                     video("Kling 3.5", "2026-12-20"), video("Kling 4", "2026-12-20")),
+                         [("Kling 4.0", False)])
+
+    def test_flash_does_not_replace_the_main_model(self):
+        self.assertEqual(self.chosen("Kling 4.0", video("Kling 4.0"), video("Kling 4.5 Flash", "2026-12-14")),
+                         [("Kling 4.0", False)])
+
+    def test_needs_a_recent_date_and_an_api_offer(self):
+        self.assertEqual(self.chosen("Kling 4.0", video("Kling 4.0"), video("Kling 4.5", "2026-10-01"),
+                                     video("Kling 4.6", "2026-12-14", available=False), video("Kling 4.7")),
+                         [("Kling 4.0", False)])
+
+    def test_highest_version_and_the_final_release_over_its_preview(self):
+        models = [video("Kling 4.0"), video("Kling 4.5", "2026-12-01"),
+                  video("Kling 4.5 Preview", "2026-12-14"), video("Kling 4.2", "2026-12-20")]
+        self.assertEqual(self.chosen("Kling 4.0", *models), [("Kling 4.5", True)])
+
+    def test_language_models_ignore_the_catalog_date(self):
+        models = [model("a", "Alpha 1"), {**model("b", "Alpha 2"), "released": "2026-12-20"}]
+        self.assertEqual(ids(pick([row(1, "Alpha 1", "a")], models)), ["a"])
+
+
 class BoardDown(unittest.TestCase):
     def test_other_lists_refresh_and_the_run_reports_failure(self):
         entry = [{"id": "x", "rank": 1}] * br.MIN_MODELS
