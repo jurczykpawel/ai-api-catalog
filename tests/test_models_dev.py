@@ -1,8 +1,10 @@
 import contextlib
 import importlib.util
 import io
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -60,6 +62,11 @@ class Matching(unittest.TestCase):
                       {"us.moonshotai.kimi-k3.1": offer("Kimi K3.1 Pro Highspeed (US)")})
         self.assertEqual(got, [])
 
+    def test_a_dated_entry_is_not_found_by_its_undated_id(self):
+        models = [model("qwen-qwen3-8-max", "Qwen3.8 Max (0803)"), model("fireworks-qwen3p8-max", "Qwen 3.8 Max")]
+        add(models, "alibaba", {"qwen3.8-max": offer("Qwen3.8 Max")})
+        self.assertEqual([len(m["providers"]) for m in models], [0, 1])
+
     def test_two_possible_models_are_skipped(self):
         models = [model("a-glm-5", "GLM 5"), model("glm-5", "Glm-5")]
         self.assertEqual(add(models, "zai", {"glm-5": offer("GLM 5")}), [])
@@ -92,6 +99,42 @@ class Offers(unittest.TestCase):
         models = [model("gpt-6", "GPT-6")]
         add(models, "openai", {"gpt-7": offer("GPT-7")})
         self.assertEqual(len(models), 1)
+
+
+class OpenCode(unittest.TestCase):
+    UNKNOWN = {"notes": "pricing unknown — update PRICING dict"}
+
+    def priced(self, api_id, offers, pricing=None):
+        raw = {"models": [{"id": api_id.replace(".", "-"), "name": "N", "category": "llm", "_api_id": api_id,
+                           "pricing": pricing or dict(self.UNKNOWN)}]}
+        models = md.parse_curated(raw, "opencode")
+        md.price_opencode(models, {"providers": {"opencode": {"models": offers}}})
+        self.assertEqual(models[0]["pricing"], models[0]["providers"][0]["pricing"])  # both are published
+        return models[0]["providers"][0]["pricing"]
+
+    def test_the_exact_api_id_gives_the_price_and_drops_the_note(self):
+        self.assertEqual(self.priced("glm-5.3", {"glm-5.3": offer("GLM", 1, 4)}), {"input_per_1m": 1, "output_per_1m": 4})
+
+    def test_without_a_usable_price_the_visitor_gets_a_neutral_text(self):
+        for offers in [{}, {"glm-5-3": offer("GLM")}, {"glm-5.3-fast": offer("GLM")}, {"glm-5.3": offer("GLM", 0, 0)},
+                       {"glm-5.3": offer("GLM", status="deprecated")}]:
+            self.assertEqual(self.priced("glm-5.3", offers), {"notes": "See price on opencode.ai"}, offers)
+        self.assertEqual(self.priced("glm-5.3", {}, {"input_per_1m": 2}), {"input_per_1m": 2})
+
+    def test_opencode_prices_never_reach_other_offers_or_models_by_name(self):
+        models = [model("glm-5-3", "GLM 5.3", [{"provider_id": "zai", "pricing": {}}])]
+        self.assertEqual(add(models, "opencode", {"glm-5.3": offer("GLM 5.3")}), [{"provider_id": "zai", "pricing": {}}])
+
+    def test_the_fetched_file_carries_the_neutral_text(self):
+        source = _load("fetch_opencode", "fetch-opencode.py")
+        api = io.BytesIO(b'{"data": [{"id": "brand-new-model"}]}')
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("urllib.request.urlopen", return_value=api), \
+                contextlib.redirect_stdout(io.StringIO()):
+            got = source.fetch(f"{tmp}/raw.json")
+        self.assertEqual(got[0]["pricing"], {"notes": "See price on opencode.ai"})
+
+    def test_the_source_is_fetched(self):
+        self.assertIn("opencode", fetch.PROVIDERS)
 
 
 class Fetch(unittest.TestCase):

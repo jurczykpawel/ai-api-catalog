@@ -142,7 +142,7 @@ def fetch(output_path: str):
                 pricing = {"input_per_1m": 0.0, "output_per_1m": 0.0, "notes": "Free"}
             else:
                 missing_pricing.append(mid)
-                pricing = {"notes": "pricing unknown — update PRICING dict"}
+                pricing = {"notes": "See price on opencode.ai"}
 
         # Normalize ID for our catalog: replace dots with dashes
         catalog_id = mid.replace(".", "-")

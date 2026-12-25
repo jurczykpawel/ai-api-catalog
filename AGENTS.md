@@ -10,24 +10,24 @@ Instructions for AI agents on how to query the catalog and make provider decisio
 
 ### Step 1 — Discovery (when you don't know the exact model ID)
 
-Fetch the lightweight index (~600 KB), search locally, find the ID:
+Fetch the lightweight index (~1.1 MB), search locally, find the ID:
 
 ```
 GET /data/models-index.json
 ```
 
-Each entry contains: `id`, `name`, `category`, `capabilities`, `providers[]`, `best_price`, `tags`, `open_source`.
+Each entry contains: `id`, `name`, `category`, `capabilities`, `providers[]`, `best_price`, `tags`, `open_source`, `local_available`, `free_api`.
+`best_price` is the lowest number among the available offers, in that offer's own unit (per 1M tokens, per image, per second...).
 
 Example: searching for Seedance 2
 ```python
 index = fetch("/data/models-index.json")["models"]
 matches = [m for m in index if "seedance" in m["name"].lower()]
-# → [{"id": "seedance-2-0", "name": "Seedance 2.0", "category": "video_generation",
-#      "capabilities": ["text_to_video", "image_to_video"],
-#      "providers": ["piapi", "kie"], "best_price": 0.04}]
+# → [..., {"id": "seedance-2", "name": "Seedance 2.0", "category": "video_generation",
+#           "providers": ["piapi", "wavespeed", "aimlapi", "kie", "openrouter", ...], ...}, ...]
 ```
 
-Cache the index — it only changes weekly.
+Cache the index — it changes at most daily.
 
 ### Step 2 — Get full model details (pricing, links, notes)
 
@@ -36,10 +36,11 @@ GET /data/models/{id}.json
 ```
 
 ```
-GET /data/models/seedance-2-0.json
+GET /data/models/seedance-2.json
 ```
 
-Returns the complete model object including all providers with pricing, URLs, availability, and notes.
+Returns the complete model object including all providers with pricing, URLs, availability, and notes. A file exists for every model whose ID is a plain file name (letters, digits, `. _ ~ -`);
+any other model is only in `/data/models.json`.
 
 ---
 
@@ -49,32 +50,32 @@ Returns the complete model object including all providers with pricing, URLs, av
 
 ```json
 {
-  "id": "seedance-2-0",
+  "id": "seedance-2",
   "name": "Seedance 2.0",
   "category": "video_generation",
-  "description": "ByteDance video generation model...",
-  "capabilities": ["text_to_video", "image_to_video"],
-  "open_source": false,
-  "local_available": false,
+  "description": "...",
+  "capabilities": ["image_to_video", "text_to_video", "vision"],
   "providers": [
     {
       "provider_id": "piapi",
-      "pricing": { "per_video_5s": 0.40 },
+      "pricing": { "per_second": 0.08, "notes": "Wersja Fast" },
       "url": "https://piapi.ai/seedance-2-0",
-      "affiliate_url": "https://piapi.ai/?ref=tsa",
-      "available": true,
-      "notes": "5-second video"
+      "affiliate_url": "https://piapi.ai?ref=tsa",
+      "available": true
     },
     {
       "provider_id": "kie",
-      "pricing": { "per_image": 0.04 },
-      "url": "https://kie.ai/seedance",
+      "pricing": { "notes": "Sprawdź aktualną cenę" },
+      "url": "https://kie.ai",
+      "affiliate_url": "https://kie.ai?ref=tsa",
       "available": true
     }
   ],
-  "updated_at": "2026-03-09"
+  "updated_at": "2026-03-08"
 }
 ```
+
+A provider can be listed more than once (one offer per variant), and an offer can carry only `notes`.
 
 ### Categories
 
@@ -102,6 +103,8 @@ Returns the complete model object including all providers with pricing, URLs, av
 | `output_per_1m` | USD per 1M output tokens |
 | `per_image` | USD per image |
 | `per_second` | USD per second of video |
+| `per_video` | USD per video |
+| `cache_read_per_1m`, `cache_write_per_1m` | USD per 1M cached input tokens |
 | `per_video_5s` | USD per 5-second video clip |
 | `per_video_6s` | USD per 6-second video clip |
 | `per_minute` | USD per minute (audio) |
@@ -121,7 +124,7 @@ Returns the complete model object including all providers with pricing, URLs, av
 
 Example decision logic:
 ```python
-model = fetch("/data/models/seedance-2-0.json")
+model = fetch("/data/models/seedance-2.json")
 
 available = [p for p in model["providers"] if p["available"]]
 
@@ -203,7 +206,7 @@ In pages use `var(--role)`, and `color-mix()` for a transparent shade. `blog/tes
 
 ## Data freshness
 
-- Updated weekly via `bash scripts/update-litellm.sh`
+- Updated daily via `bash scripts/update-litellm.sh`
 - `/data/rankings.json`: flagship, coding, reasoning, image and video lists, ordered by the Arena leaderboard (CC BY 4.0)
 - `updated_at` field on each model and in index root
 - Prices are approximate — verify on provider's website before production use
