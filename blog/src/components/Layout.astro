@@ -1,6 +1,6 @@
 ---
 /** Head, header and footer shared with the catalog's look. */
-import { consentStyles, favicon, fonts, theme } from '../catalog';
+import { consentStyles, favicon, theme } from '../catalog';
 import { blogCopy, blogHome, feedPath, SITE, type Locale } from '../blog';
 import '../styles/blog.css';
 
@@ -49,9 +49,6 @@ const alternates = twin ? { [locale]: path, [other]: twin } : { [locale]: path }
     <Fragment set:html={favicon} />
     <Fragment set:html={consentStyles} />
     <script is:inline src="/_c/consent.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={fonts} />
     <style is:inline set:html={theme}></style>
   </head>
   <body>

@@ -189,6 +189,18 @@ Use static files for simple lookups. Use FastAPI for complex filtering when avai
 
 ---
 
+## Brand: how to change colors and fonts
+
+Every color and font of the catalog and its blog is set in one file, `theme.css`, by role (`--bg`, `--text-1`, `--accent`, `--cta`, `--cat-*`, `--font-display`...). Pages, the 404, the consent banner, the blog, its drawn pictures, link previews and the favicon all read it.
+
+1. Edit the values in `theme.css`. They come from the TechSkills Academy design system (`tsa-design-system`, `tokens/brand-tsa.css`, the dark `--bd-*` and `--b-font-*` fields). A new font goes into `fonts/` as WOFF2 with its OFL license, with its `@font-face` in `theme.css`.
+2. Run `npm test --prefix blog`, then `rm -rf dist && bash scripts/build-site.sh dist` and look at it with `npx wrangler pages dev dist`. The build carries the values on to the pictures and `favicon.svg`; no other command is needed.
+3. Push to `main` publishes.
+
+In pages use `var(--role)`, and `color-mix()` for a transparent shade. `blog/tests/theme.test.mjs` fails on a color or font name written outside `theme.css`. Provider colors in `data/providers.json` are the providers' own.
+
+---
+
 ## Data freshness
 
 - Updated weekly via `bash scripts/update-litellm.sh`

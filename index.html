@@ -5,35 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Katalog API modeli AI — TechSkills Academy</title>
 <meta name="description" content="Kompletny katalog modeli AI dostępnych przez API. Porównaj ceny, dostawców i możliwości — od LLM po generowanie wideo i audio.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23008aff'/><rect x='6' y='6' width='8' height='8' rx='2' fill='white' opacity='.9'/><rect x='18' y='6' width='8' height='8' rx='2' fill='white' opacity='.6'/><rect x='6' y='18' width='8' height='8' rx='2' fill='white' opacity='.6'/><rect x='18' y='18' width='8' height='8' rx='2' fill='white' opacity='.3'/></svg>">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <!-- Consent + analytics: shared module (trackstack site-consent, plain script). Language follows the page switch. -->
 <script>document.documentElement.lang = localStorage.getItem('ai-catalog-lang') === 'pl' ? 'pl' : 'en';</script>
-<script type="application/json" id="visitor-prefs-styles">"#cc-main{--cc-font-family:'DM Sans',system-ui,sans-serif;--cc-bg:#0f1018;--cc-primary-color:#eef0f8;--cc-secondary-color:#8a8f9e;--cc-btn-primary-bg:#008aff;--cc-btn-primary-color:#fff;--cc-btn-primary-border-color:#008aff;--cc-btn-primary-hover-bg:#1a96ff;--cc-btn-primary-hover-border-color:#1a96ff;--cc-btn-secondary-bg:#1e1f2e;--cc-btn-secondary-color:#eef0f8;--cc-btn-secondary-border-color:#1e1f2e;--cc-btn-secondary-hover-bg:#161724;--cc-btn-secondary-hover-color:#eef0f8;--cc-btn-secondary-hover-border-color:#161724;--cc-separator-border-color:rgba(255,255,255,.1);--cc-toggle-on-bg:#008aff;--cc-toggle-off-bg:#3a3d52;--cc-cookie-category-block-bg:#161724;--cc-cookie-category-block-border:rgba(255,255,255,.06);--cc-cookie-category-block-hover-bg:#1e1f2e;--cc-cookie-category-expanded-block-bg:#161724;--cc-overlay-bg:rgba(9,9,15,.7);--cc-footer-bg:#0f1018;--cc-footer-border-color:rgba(255,255,255,.06)}"</script>
+<script type="application/json" id="visitor-prefs-styles">"#cc-main{--cc-font-family:var(--font-text);--cc-bg:var(--surface);--cc-primary-color:var(--text-1);--cc-secondary-color:var(--text-2);--cc-btn-primary-bg:var(--cta);--cc-btn-primary-color:var(--on-cta);--cc-btn-primary-border-color:var(--cta);--cc-btn-primary-hover-bg:var(--cta-h);--cc-btn-primary-hover-border-color:var(--cta-h);--cc-btn-secondary-bg:var(--surface-3);--cc-btn-secondary-color:var(--text-1);--cc-btn-secondary-border-color:var(--surface-3);--cc-btn-secondary-hover-bg:var(--surface-2);--cc-btn-secondary-hover-color:var(--text-1);--cc-btn-secondary-hover-border-color:var(--surface-2);--cc-separator-border-color:var(--border-md);--cc-toggle-on-bg:var(--accent);--cc-toggle-off-bg:var(--surface-3);--cc-cookie-category-block-bg:var(--surface-2);--cc-cookie-category-block-border:var(--border);--cc-cookie-category-block-hover-bg:var(--surface-3);--cc-cookie-category-expanded-block-bg:var(--surface-2);--cc-overlay-bg:color-mix(in srgb, var(--bg) 70%, transparent);--cc-footer-bg:var(--surface);--cc-footer-border-color:var(--border)}"</script>
 <script src="/_c/consent.js"></script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<!-- Brand colors and fonts. -->
+<link rel="stylesheet" href="/theme.css">
 <style>
-  :root {
-    --bg:         #09090f;
-    --surface:    #0f1018;
-    --surface-2:  #161724;
-    --surface-3:  #1e1f2e;
-    --border:     rgba(255,255,255,0.06);
-    --border-md:  rgba(255,255,255,0.10);
-    --border-acc: rgba(0,138,255,0.25);
-    --text-1:     #eef0f8;
-    --text-2:     #8a8f9e;
-    --text-3:     #767c98;
-    --accent:     #008aff;
-    --accent-h:   #1a96ff;
-    --accent-glow:rgba(0,138,255,0.12);
-    --green:      #00c48c;
-    --amber:      #f59e0b;
-    --red:        #f43f5e;
-  }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -52,7 +32,7 @@
   body {
     background: var(--bg);
     color: var(--text-1);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 15px;
     line-height: 1.6;
     min-height: 100vh;
@@ -79,7 +59,7 @@
     transform: translateX(-50%);
     width: 800px;
     height: 500px;
-    background: radial-gradient(ellipse at center, rgba(0,138,255,0.06) 0%, transparent 70%);
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 6%, transparent) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
   }
@@ -91,7 +71,7 @@
     z-index: 100;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    background: rgba(9,9,15,0.85);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
     border-bottom: 1px solid var(--border);
   }
 
@@ -121,16 +101,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 800;
     font-size: 14px;
-    color: white;
+    color: var(--on-accent);
     letter-spacing: -0.5px;
     flex-shrink: 0;
   }
 
   .logo-text {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 15px;
     color: var(--text-1);
@@ -167,7 +147,7 @@
     border-radius: 10px;
     padding: 9px 16px 9px 38px;
     color: var(--text-1);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 14px;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
@@ -241,7 +221,7 @@
 
   .nav-badge {
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     background: var(--accent-glow);
     color: var(--accent);
     border: 1px solid var(--border-acc);
@@ -281,7 +261,7 @@
   }
 
   .filter-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 11px;
     letter-spacing: 0.08em;
@@ -310,7 +290,7 @@
     color: var(--text-2);
     font-size: 13.5px;
     background: transparent;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     text-align: left;
     width: 100%;
   }
@@ -336,7 +316,7 @@
   .cat-pill .cat-count {
     margin-left: auto;
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-3);
     background: var(--surface-3);
     border-radius: 4px;
@@ -344,7 +324,7 @@
   }
 
   .cat-pill.active .cat-count {
-    background: rgba(0,138,255,0.2);
+    background: color-mix(in srgb, var(--accent) 4%, transparent);
     color: var(--accent);
   }
 
@@ -474,7 +454,7 @@
 
   .toggle-switch.on::after {
     transform: translateX(16px);
-    background: white;
+    background: var(--on-accent);
   }
 
   .reset-btn {
@@ -483,7 +463,7 @@
     border: 1px solid var(--border);
     border-radius: 7px;
     color: var(--text-3);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 12px;
     cursor: pointer;
     transition: all 0.15s;
@@ -514,7 +494,7 @@
   }
 
   .results-count span {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-2);
     font-weight: 500;
   }
@@ -536,10 +516,10 @@
     font-size: 12px;
     color: var(--accent);
     cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
   }
 
-  .filter-chip:hover { background: rgba(0,138,255,0.2); }
+  .filter-chip:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
 
   .sort-select {
     background: var(--surface);
@@ -547,7 +527,7 @@
     border-radius: 8px;
     padding: 7px 12px;
     color: var(--text-2);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 13px;
     outline: none;
     cursor: pointer;
@@ -565,7 +545,7 @@
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-3);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 12px;
     cursor: pointer;
     transition: border-color 0.15s, background 0.15s, color 0.15s;
@@ -573,8 +553,8 @@
   }
   .toolbar-toggle:hover { border-color: var(--border-md); color: var(--text-2); }
   .toolbar-toggle.active {
-    background: rgba(0,138,255,0.12);
-    border-color: rgba(0,138,255,0.4);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
     color: var(--accent);
   }
   .toolbar-toggle:focus-visible {
@@ -621,7 +601,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(0,138,255,0.04) 0%, transparent 60%);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 4%, transparent) 0%, transparent 60%);
     opacity: 0;
     transition: opacity 0.2s;
     border-radius: inherit;
@@ -684,31 +664,31 @@
     border: 1px solid var(--border);
   }
 
-  .badge-cap.vision  { color: #a78bfa; border-color: rgba(167,139,250,0.2); background: rgba(167,139,250,0.08); }
-  .badge-cap.reason  { color: #f59e0b; border-color: rgba(245,158,11,0.2); background: rgba(245,158,11,0.08); }
-  .badge-cap.search  { color: #00c48c; border-color: rgba(0,196,140,0.2); background: rgba(0,196,140,0.08); }
-  .badge-cap.oss     { color: #34d399; border-color: rgba(52,211,153,0.22); background: rgba(52,211,153,0.08); }
-  .badge-cap.local   { color: #60a5fa; border-color: rgba(96,165,250,0.22); background: rgba(96,165,250,0.08); }
-  .badge-cap.free      { color: #4ade80; border-color: rgba(74,222,128,0.25); background: rgba(74,222,128,0.08); font-weight: 600; }
-  .badge-cap.free.tier { color: #fbbf24; border-color: rgba(251,191,36,0.25); background: rgba(251,191,36,0.08); }
+  .badge-cap.vision  { color: var(--tone-violet); border-color: color-mix(in srgb, var(--tone-violet) 20%, transparent); background: color-mix(in srgb, var(--tone-violet) 8%, transparent); }
+  .badge-cap.reason  { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 20%, transparent); background: color-mix(in srgb, var(--amber) 8%, transparent); }
+  .badge-cap.search  { color: var(--green); border-color: color-mix(in srgb, var(--green) 20%, transparent); background: color-mix(in srgb, var(--green) 8%, transparent); }
+  .badge-cap.oss     { color: var(--tone-emerald); border-color: color-mix(in srgb, var(--tone-emerald) 22%, transparent); background: color-mix(in srgb, var(--tone-emerald) 8%, transparent); }
+  .badge-cap.local   { color: var(--tone-blue); border-color: color-mix(in srgb, var(--tone-blue) 22%, transparent); background: color-mix(in srgb, var(--tone-blue) 8%, transparent); }
+  .badge-cap.free      { color: var(--tone-lime); border-color: color-mix(in srgb, var(--tone-lime) 25%, transparent); background: color-mix(in srgb, var(--tone-lime) 8%, transparent); font-weight: 600; }
+  .badge-cap.free.tier { color: var(--tone-gold); border-color: color-mix(in srgb, var(--tone-gold) 25%, transparent); background: color-mix(in srgb, var(--tone-gold) 8%, transparent); }
 
   .provider-count {
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-3);
     flex-shrink: 0;
     white-space: nowrap;
   }
   .provider-count.local-only {
-    color: #60a5fa;
-    font-family: 'DM Sans', sans-serif;
+    color: var(--tone-blue);
+    font-family: var(--font-text);
     font-size: 11px;
     letter-spacing: 0.02em;
   }
   .local-only-card { opacity: 0.82; }
 
   .card-name {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 17px;
     color: var(--text-1);
@@ -751,7 +731,7 @@
   }
 
   .price-value {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 15px;
     font-weight: 500;
     color: var(--green);
@@ -763,7 +743,7 @@
   .price-unit {
     font-size: 11px;
     color: var(--text-3);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
   }
 
   .card-cta {
@@ -797,7 +777,7 @@
   .source-tag {
     font-size: 10px;
     color: var(--text-3);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
   }
 
   /* ── EMPTY STATE ── */
@@ -809,7 +789,7 @@
   }
 
   #empty .empty-icon { font-size: 40px; margin-bottom: 16px; opacity: 0.5; }
-  #empty h3 { font-family: 'Syne', sans-serif; font-size: 18px; color: var(--text-2); margin-bottom: 8px; }
+  #empty h3 { font-family: var(--font-display); font-size: 18px; color: var(--text-2); margin-bottom: 8px; }
   #empty p { font-size: 14px; }
 
   /* ── MODAL ── */
@@ -818,7 +798,7 @@
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: rgba(9,9,15,0.96);
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     align-items: center;
@@ -861,7 +841,7 @@
   }
 
   .modal-name {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 800;
     font-size: 24px;
     color: var(--text-1);
@@ -914,8 +894,8 @@
     color: var(--text-1);
   }
   .modal-copy-link.copied {
-    color: #4caf50;
-    border-color: #4caf50;
+    color: var(--green);
+    border-color: var(--green);
   }
 
   .modal-desc {
@@ -956,7 +936,7 @@
   }
 
   .table-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 13px;
     color: var(--text-3);
@@ -974,7 +954,7 @@
   .provider-table th {
     text-align: left;
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-3);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -1016,7 +996,7 @@
   .prov-type { font-size: 11px; color: var(--text-3); }
 
   .price-cell {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 13.5px;
     color: var(--green);
     white-space: nowrap;
@@ -1028,7 +1008,7 @@
     font-size: 11px;
     color: var(--text-3);
     margin-top: 2px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
   }
 
   .best-badge {
@@ -1036,9 +1016,9 @@
     align-items: center;
     gap: 3px;
     font-size: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    background: rgba(0,196,140,0.1);
-    border: 1px solid rgba(0,196,140,0.2);
+    font-family: var(--font-mono);
+    background: color-mix(in srgb, var(--green) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);
     color: var(--green);
     border-radius: 4px;
     padding: 2px 6px;
@@ -1066,12 +1046,12 @@
   }
 
   .link-btn.affiliate {
-    border-color: rgba(245,158,11,0.25);
-    background: rgba(245,158,11,0.06);
+    border-color: color-mix(in srgb, var(--amber) 25%, transparent);
+    background: color-mix(in srgb, var(--amber) 6%, transparent);
     color: var(--amber);
   }
 
-  .link-btn.affiliate:hover { background: rgba(245,158,11,0.12); }
+  .link-btn.affiliate:hover { background: color-mix(in srgb, var(--amber) 12%, transparent); }
 
   .unavailable { opacity: 0.4; }
 
@@ -1164,7 +1144,7 @@
   }
 
   .hero-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(28px, 4vw, 48px);
     color: var(--text-1);
@@ -1200,7 +1180,7 @@
   }
 
   .stat-value {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 800;
     font-size: 28px;
     color: var(--text-1);
@@ -1230,7 +1210,7 @@
   .footer-copy a:hover { color: var(--accent-h); }
 
   .footer-update {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-3);
     display: flex;
@@ -1254,9 +1234,9 @@
     color: var(--text-3);
     white-space: nowrap;
   }
-  .footer-src-added   { color: #4ade80; border-color: #4ade8033; }
+  .footer-src-added   { color: var(--tone-lime); border-color: color-mix(in srgb, var(--tone-lime) 20%, transparent); }
   .footer-src-updated { color: var(--accent); border-color: var(--border-acc); }
-  .footer-src-removed { color: #f87171; border-color: #f8717133; }
+  .footer-src-removed { color: var(--tone-rose); border-color: color-mix(in srgb, var(--tone-rose) 20%, transparent); }
   .footer-src-sep { width: 1px; height: 12px; background: var(--border-md); align-self: center; }
 
   /* ── LANG TOGGLE ── */
@@ -1275,7 +1255,7 @@
     background: transparent;
     border: none;
     color: var(--text-3);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 500;
     padding: 3px 8px;
@@ -1311,7 +1291,7 @@
     border: 1px solid var(--border);
     border-radius: 5px;
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-2);
   }
 
@@ -1329,7 +1309,7 @@
     border: 1px solid var(--border);
     border-radius: 4px;
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-3);
     white-space: nowrap;
   }
@@ -1354,11 +1334,11 @@
     align-items: center;
     gap: 8px;
     padding: 12px 24px;
-    background: var(--accent);
+    background: var(--cta);
     border: none;
     border-radius: 10px;
-    color: white;
-    font-family: 'Syne', sans-serif;
+    color: var(--on-cta);
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 15px;
     cursor: pointer;
@@ -1367,7 +1347,7 @@
   }
 
   .hero-compare-btn:hover {
-    background: var(--accent-h);
+    background: var(--cta-h);
     transform: translateY(-1px);
   }
 
@@ -1387,7 +1367,7 @@
     border-radius: 8px;
     color: var(--text-2);
     font-size: 13px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     cursor: pointer;
     transition: all 0.15s;
     text-decoration: none;
@@ -1412,7 +1392,7 @@
   .compare-section.active { display: block; }
 
   .compare-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 800;
     font-size: 24px;
     color: var(--text-1);
@@ -1466,13 +1446,13 @@
 
   .preset-card.active {
     border-color: var(--accent);
-    background: linear-gradient(160deg, rgba(0,138,255,0.08) 0%, var(--surface) 100%);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 8%, transparent) 0%, var(--surface) 100%);
   }
 
   .preset-card-icon { font-size: 20px; margin-bottom: 8px; }
 
   .preset-card-name {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 15px;
     color: var(--text-1);
@@ -1482,7 +1462,7 @@
   .preset-card-count {
     font-size: 12px;
     color: var(--text-3);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
   }
 
   .preset-card-models {
@@ -1519,7 +1499,7 @@
     border-radius: 8px;
     font-size: 13px;
     color: var(--text-1);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
   }
 
   .compare-chip-dot {
@@ -1554,7 +1534,7 @@
     color: var(--text-3);
     cursor: pointer;
     transition: all 0.15s;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     position: relative;
   }
 
@@ -1576,7 +1556,7 @@
     background: var(--surface);
     border: 1px solid var(--border-md);
     border-radius: 10px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    box-shadow: 0 8px 32px var(--shadow);
     z-index: 50;
     scrollbar-width: thin;
     scrollbar-color: var(--surface-3) transparent;
@@ -1591,7 +1571,7 @@
     border: none;
     border-bottom: 1px solid var(--border);
     color: var(--text-1);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 13px;
     outline: none;
     border-radius: 10px 10px 0 0;
@@ -1615,7 +1595,7 @@
 
   .compare-search-item-price {
     margin-left: auto;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--green);
   }
@@ -1639,7 +1619,7 @@
   .compare-table th {
     text-align: left;
     font-size: 11px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     color: var(--text-3);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -1663,7 +1643,7 @@
   .compare-table tr:hover td { background: var(--surface-2); }
 
   .compare-model-name {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 14px;
     color: var(--text-1);
@@ -1679,15 +1659,15 @@
   }
 
   .compare-price {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 14px;
     color: var(--green);
     white-space: nowrap;
   }
 
   .compare-price.cheapest-cell {
-    background: rgba(0,196,140,0.15);
-    border: 1px solid rgba(0,196,140,0.35);
+    background: color-mix(in srgb, var(--green) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
     border-radius: 6px;
     padding: 4px 8px;
     margin: -4px -8px;
@@ -1701,7 +1681,7 @@
   }
 
   .compare-price-secondary {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-3);
     margin-top: 2px;
@@ -1739,7 +1719,7 @@
     border: 1px solid var(--border);
     border-radius: 8px;
     color: var(--text-2);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 13px;
     cursor: pointer;
     transition: all 0.15s;
@@ -1760,7 +1740,7 @@
     border: 1px solid var(--border);
     border-radius: 7px;
     color: var(--text-2);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-text);
     font-size: 12px;
     cursor: pointer;
     transition: all 0.15s;
@@ -2051,7 +2031,7 @@
         <span data-i18n="reportError">Report error</span>
       </a>
       <a href="#" data-cc="show-preferences" class="footer-report-link" data-i18n="cookieSettings">Cookies</a>
-      <br><span class="footer-eco" style="opacity:.7;font-size:.85em;">Part of the <a href="https://techskills.academy">techskills.academy</a> ecosystem · <a href="https://techskills.academy/narzedzia">Tools</a> · <a href="https://techskills.academy/#ekosystem">Open source</a></span>
+      <br><span class="footer-eco" style="font-size:.85em;">Part of the <a href="https://techskills.academy">techskills.academy</a> ecosystem · <a href="https://techskills.academy/narzedzia">Tools</a> · <a href="https://techskills.academy/#ekosystem">Open source</a></span>
     </div>
     <div class="footer-update">
       <div class="footer-update-date" id="footer-date"></div>
@@ -2687,7 +2667,7 @@ function renderLoadMore() {
   btn.id = 'load-more-btn';
   btn.style.cssText = 'grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0 8px;';
   btn.innerHTML = `
-    <button onclick="loadMore()" style="padding:10px 28px;background:var(--surface-2);border:1px solid var(--border-md);border-radius:8px;color:var(--text-2);font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:border-color .15s,color .15s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border-md)';this.style.color='var(--text-2)'">
+    <button onclick="loadMore()" style="padding:10px 28px;background:var(--surface-2);border:1px solid var(--border-md);border-radius:8px;color:var(--text-2);font-family:var(--font-text);font-size:14px;cursor:pointer;transition:border-color .15s,color .15s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border-md)';this.style.color='var(--text-2)'">
       Pokaż więcej <span style="color:var(--text-3);font-size:12px">(${remaining} pozostałych)</span>
     </button>
     <div style="font-size:11px;color:var(--text-3)">${shown} z ${currentModels.length}</div>`;
@@ -2872,7 +2852,7 @@ function openModal(modelId) {
   const tbody = document.getElementById('modal-tbody');
   tbody.innerHTML = '';
   model.providers.forEach(p => {
-    const prov = allProviders[p.provider_id] || { name: p.provider_id, logo_color: '#666', type: '' };
+    const prov = allProviders[p.provider_id] || { name: p.provider_id, logo_color: 'var(--text-3)', type: '' };
     const formatted = formatPrice(p.pricing, model.category);
     const priceVal = getPriceValue(p.pricing, model.category);
     const isBest = priceVal !== null && priceVal === bestVal && p.available;
@@ -2889,7 +2869,7 @@ function openModal(modelId) {
     } else {
       priceHtml = `
         <td><div class="price-cell" style="${p.available ? '' : 'color:var(--text-3)'}">${escHtml(formatted.value)}${isBest ? ` <span class="best-badge">${tr('cheapest')}</span>` : ''}</div></td>
-        <td><span style="font-size:12px;color:var(--text-3);font-family:'JetBrains Mono',monospace;">${escHtml(formatted.unit)}</span></td>
+        <td><span style="font-size:12px;color:var(--text-3);font-family:var(--font-mono);">${escHtml(formatted.unit)}</span></td>
       `;
     }
 
@@ -2904,13 +2884,13 @@ function openModal(modelId) {
     // For LLM also show output price
     let outputHtml = '';
     if (p.pricing && p.pricing.output_per_1m !== undefined) {
-      outputHtml = `<div class="price-note">out: <span style="font-family:'JetBrains Mono',monospace;">$${p.pricing.output_per_1m.toFixed(2)}</span> / 1M</div>`;
+      outputHtml = `<div class="price-note">out: <span style="font-family:var(--font-mono);">$${p.pricing.output_per_1m.toFixed(2)}</span> / 1M</div>`;
     }
 
     row.innerHTML = `
       <td>
         <div class="prov-name-cell">
-          <div class="prov-dot" style="background:${prov.logo_color || '#666'}"></div>
+          <div class="prov-dot" style="background:${prov.logo_color || 'var(--text-3)'}"></div>
           <div>
             <div class="prov-name">${escHtml(prov.name)}</div>
             <div class="prov-type">${prov.type === 'aggregator' ? tr('typeAggregator') : prov.type === 'direct' ? tr('typeDirect') : ''}</div>
@@ -3425,7 +3405,7 @@ function buildPresets() {
       if (!m) return '';
       const prov = m.providers.find(p => p.available) || m.providers[0];
       const provInfo = allProviders[prov?.provider_id] || {};
-      return `<div class="preset-card-dot" style="background:${provInfo.logo_color || '#666'}"></div>`;
+      return `<div class="preset-card-dot" style="background:${provInfo.logo_color || 'var(--text-3)'}"></div>`;
     }).join('');
 
     const card = document.createElement('div');
@@ -3498,7 +3478,7 @@ function renderCompareBar() {
     const bestProv = getBestProvider(m);
     const provInfo = allProviders[bestProv?.provider_id] || {};
     html += `<div class="compare-chip">
-      <div class="compare-chip-dot" style="background:${provInfo.logo_color || '#666'}"></div>
+      <div class="compare-chip-dot" style="background:${provInfo.logo_color || 'var(--text-3)'}"></div>
       ${escHtml(m.name)}
       <button class="compare-chip-remove" onclick="removeModelFromCompare('${escAttr(id)}')" aria-label="Remove ${escHtml(m.name)}">×</button>
     </div>`;
@@ -3563,7 +3543,7 @@ function filterCompareSearch(query) {
     const fp = bp ? formatPrice(bp.pricing, m.category, true) : { value: '—' };
     const provInfo = allProviders[bp?.provider_id] || {};
     return `<div class="compare-search-item" onclick="event.stopPropagation();addModelToCompare('${escAttr(m.id)}');document.getElementById('compare-search-dropdown').classList.remove('open')">
-      <div class="compare-chip-dot" style="background:${provInfo.logo_color || '#666'};display:inline-block"></div>
+      <div class="compare-chip-dot" style="background:${provInfo.logo_color || 'var(--text-3)'};display:inline-block"></div>
       ${escHtml(m.name)}
       <span class="compare-search-item-price">${fp.value}</span>
     </div>`;
@@ -3617,7 +3597,7 @@ function renderCompareTable() {
       <div class="compare-model-name" onclick="openModal('${escAttr(r.model.id)}')">${escHtml(r.model.name)}</div>
       ${isAwaitingRank(r.model.id) ? `<div class="compare-awaiting">${tr('awaitingRank')}</div>` : ''}
       <div class="compare-model-provider">
-        <span class="compare-chip-dot" style="background:${r.provInfo.logo_color || '#666'};display:inline-block;vertical-align:middle;margin-right:4px"></span>
+        <span class="compare-chip-dot" style="background:${r.provInfo.logo_color || 'var(--text-3)'};display:inline-block;vertical-align:middle;margin-right:4px"></span>
         ${escHtml(r.provInfo.name || r.provider?.provider_id || '—')}
         ${r.model.providers.length > 1 ? `<span style="color:var(--text-3);font-size:10px">+${r.model.providers.length - 1}</span>` : ''}
       </div>
@@ -3632,7 +3612,7 @@ function renderCompareTable() {
       const isCheapestOut = out != null && out === cheapestOutput && rows.length > 1;
       html += `<td><div class="compare-price${isCheapestOut ? ' cheapest-cell' : ''}">${out != null ? '$' + out.toFixed(2) : '—'}${isCheapestOut ? ' <span class="best-badge">' + tr('cheapest') + '</span>' : ''}</div></td>`;
 
-      html += `<td><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-2)">${r.model.context_k ? r.model.context_k + 'k' : '—'}</span></td>`;
+      html += `<td><span style="font-family:var(--font-mono);font-size:13px;color:var(--text-2)">${r.model.context_k ? r.model.context_k + 'k' : '—'}</span></td>`;
       html += `<td>${capBadges}</td>`;
     } else {
       const formatted = formatPrice(r.pricing, r.model.category);

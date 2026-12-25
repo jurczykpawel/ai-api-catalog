@@ -19,6 +19,7 @@ EXCLUDE=(.git .github .pre-commit-config.yaml __pycache__ '*.pyc' 'data/*-raw.js
 case "$OUT/" in "$ROOT"/*) EXCLUDE+=("/${OUT#"$ROOT"/}") ;; esac
 rsync -a "${EXCLUDE[@]/#/--exclude=}" "$ROOT/" "$OUT/"
 rsync -a "$BLOG/" "$OUT/"
+node "$ROOT/blog/scripts/theme.mjs" "$OUT"  # favicon.svg in the colors of theme.css
 
 # Cache-bust the data files the catalog fetches.
 V=$(date -u +%Y%m%d%H%M) perl -pi -e "s/fetch\('(data\/[^']*)'\)/fetch('\$1?v=\$ENV{V}')/g" "$OUT/index.html"

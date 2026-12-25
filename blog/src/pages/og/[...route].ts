@@ -1,6 +1,10 @@
 /** Title cards for link previews: the lists, and posts whose source picture may not fit one. */
 import { OGImageRoute } from 'astro-og-canvas';
 import { blogCopy, formatDate, postsFor } from '../../blog';
+import { family, fontFile, readTheme } from '../../../scripts/theme.mjs';
+
+const theme = readTheme();
+const channels = (name: string) => theme[name].match(/\w\w/g)!.map((h) => parseInt(h, 16)) as [number, number, number];
 
 const pages: Record<string, { title: string; description: string }> = {
   default: { title: blogCopy.en.title, description: 'AI API Catalog · aiapi.techskills.academy' },
@@ -15,13 +19,13 @@ export const { getStaticPaths, GET } = await OGImageRoute({
   getImageOptions: (_path, page: (typeof pages)[string]) => ({
     title: page.title,
     description: page.description,
-    bgGradient: [[9, 9, 15]],
-    border: { color: [0, 138, 255], width: 16, side: 'inline-start' },
+    bgGradient: [channels('bg')],
+    border: { color: channels('accent'), width: 16, side: 'inline-start' },
     padding: 80,
-    fonts: ['./fonts/Syne-700.ttf', './fonts/DMSans-400.ttf'],
+    fonts: [fontFile('font-display'), fontFile('font-text')],
     font: {
-      title: { families: ['Syne'], weight: 'Bold', size: 68, lineHeight: 1.15, color: [238, 240, 248] },
-      description: { families: ['DM Sans'], size: 30, color: [138, 143, 158] },
+      title: { families: [family('font-display')], weight: 'Bold', size: 68, lineHeight: 1.15, color: channels('text-1') },
+      description: { families: [family('font-text')], size: 30, color: channels('text-2') },
     },
   }),
 });

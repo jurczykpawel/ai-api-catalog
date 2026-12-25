@@ -1,0 +1,68 @@
+/* The brand of the catalog and its blog: every color and font is set here, by role.
+   Values: TechSkills Academy (dark). How to change the brand: AGENTS.md, "Brand". */
+
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 500 800; font-display: swap; src: url(/fonts/geologica-var.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/source-sans-3-var.woff2) format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/source-code-pro-var.woff2) format("woff2"); }
+@font-face { font-family: "Geologica fallback"; src: local("Arial"), local("Helvetica Neue"); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Source Sans fallback"; src: local("Arial"), local("Helvetica Neue"); size-adjust: 91%; ascent-override: 108%; descent-override: 30%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: dark;
+
+  /* fonts */
+  --font-display: "Geologica", "Geologica fallback", system-ui, sans-serif;
+  --font-text:    "Source Sans 3", "Source Sans fallback", system-ui, sans-serif;
+  --font-mono:    "Source Code Pro", ui-monospace, Menlo, monospace;
+
+  /* backgrounds, from the page up */
+  --bg:         #0e0e12;
+  --surface:    #141418;
+  --surface-2:  #1a1a20;
+  --surface-3:  #222229;
+
+  /* text */
+  --text-1:     #f5f5f0;
+  --text-2:     #c4c2bc;
+  --text-3:     #8f8fa6;
+
+  /* accent: links, active states, structure */
+  --accent:      #5b8def;
+  --accent-h:    #7ba4f5;
+  --on-accent:   #0e0e12;
+  --accent-glow: color-mix(in srgb, var(--accent) 10%, transparent);
+  --border-acc:  color-mix(in srgb, var(--accent) 25%, transparent);
+
+  /* main call to action */
+  --cta:    #f59e0b;
+  --cta-h:  #fbbf24;
+  --on-cta: #0e0e12;
+
+  /* lines and shadow */
+  --border:    rgba(255, 255, 255, 0.06);
+  --border-md: rgba(255, 255, 255, 0.10);
+  --shadow:    rgba(0, 0, 0, 0.5);
+
+  /* states */
+  --green: #00c48c;
+  --amber: #f59e0b;
+  --red:   #ef4444;
+
+  /* badge tones */
+  --tone-violet:  #a78bfa;
+  --tone-emerald: #34d399;
+  --tone-blue:    #60a5fa;
+  --tone-lime:    #4ade80;
+  --tone-gold:    #fbbf24;
+  --tone-rose:    #f87171;
+
+  /* model categories, in the blog's drawn pictures */
+  --cat-llm:              var(--accent);
+  --cat-image_generation: #00c48c;
+  --cat-video_generation: #f59e0b;
+  --cat-audio_tts:        #f43f5e;
+  --cat-audio_stt:        #22c3e6;
+  --cat-music_generation: #a78bfa;
+  --cat-embedding:        #c6d64a;
+  --cat-other:            #8f8fa6;
+}

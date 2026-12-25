@@ -10,9 +10,8 @@ const cut = (pattern: RegExp) => {
   if (!found) throw new Error(`index.html: nothing matches ${pattern}`);
   return found[0];
 };
-export const theme = cut(/:root\s*\{[^}]*\}/);
+export const theme = read('theme.css');
 export const favicon = cut(/<link rel="icon".*">/);
-export const fonts = cut(/https:\/\/fonts\.googleapis\.com\/css2[^"]*/);
 export const consentStyles = cut(/<script type="application\/json" id="visitor-prefs-styles">.*<\/script>/);
 
 interface Model {
