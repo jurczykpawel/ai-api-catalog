@@ -18,7 +18,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
-from itertools import takewhile
+from itertools import permutations, takewhile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -274,13 +274,17 @@ def catalog_ids(names: list) -> list[str]:
     return list(dict.fromkeys(by_name[slugify(n)] for n in names if slugify(n) in by_name))
 
 
+def address(first: list, *rest: list) -> str:
+    """The model's name; models released together share the words they start with."""
+    return "-".join(first + [w for other in rest for w in other[sum(1 for _ in takewhile(lambda p: p[0] == p[1], zip(first, other))):]])
+
+
 def save(content: Path, day: date, topic: dict, draft: dict, is_draft: bool) -> list[Path]:
     """Both files, or none when a post about this model already has the address."""
-    # The address is the model's name; models released together share the words they start with.
-    first, *rest = [slugify(n).split("-") for n in draft["model_names"]]
-    slug = "-".join(first + [w for other in rest for w in other[len(list(takewhile(lambda pair: pair[0] == pair[1], zip(first, other)))):]])
+    # The writer may name the same models in another order.
+    slug, *others = [address(*order) for order in permutations(slugify(n).split("-") for n in draft["model_names"])]
     targets = [("pl", content / f"{slug}.md"), ("en", content / "en" / f"{slug}.md")]
-    if any(file.exists() for _, file in targets):
+    if any((folder / f"{s}.md").exists() for s in (slug, *others) for folder in (content, content / "en")):
         print(f"  ↷ {slug}: already on the blog, skipped")
         return []
     models = catalog_ids(draft["model_names"])
@@ -315,18 +319,13 @@ def run(day: date, news: Path, content: Path, is_draft: bool) -> int:
     topics = fetch_topics(chosen, candidates)
     with ThreadPoolExecutor(3) as pool:
         drafts = list(pool.map(lambda topic: write_checked(topic, day), topics))
-    written = 0
     for topic, draft in zip(topics, drafts):
-        files = save(content, day, topic, draft, is_draft) if draft else []
-        written += bool(files)
-        for file in files:
+        for file in save(content, day, topic, draft, is_draft) if draft else []:
             print(f"✓ {file}")
-    if not written:
-        print(f"✗ none of the {len(chosen)} chosen topics gave a post", file=sys.stderr)
-        return 1
-    if written < len(chosen):
-        print(f"⚠ {len(chosen) - written} of {len(chosen)} topics gave no post", file=sys.stderr)
-    return 0
+    failed = len(chosen) - sum(draft is not None for draft in drafts)  # a repeat is no failure
+    if failed:
+        print(f"⚠ {failed} of {len(chosen)} topics gave no post", file=sys.stderr)
+    return int(failed == len(chosen))
 
 
 def main():

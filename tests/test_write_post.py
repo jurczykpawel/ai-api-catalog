@@ -186,7 +186,7 @@ class WritePost(unittest.TestCase):
     def test_an_existing_address_of_the_model_is_a_repeat(self):
         self.content.mkdir()
         (self.content / f"{POST}.md").write_text("old")
-        self.assertEqual(self.run_day(), 1)
+        self.assertEqual(self.run_day(), 0)  # nothing broke, so no alert
         self.assertEqual((self.files(), self.read(POST)), ([f"{POST}.md"], "old"))
         self.assertIn("already", self.output)
 
@@ -196,6 +196,15 @@ class WritePost(unittest.TestCase):
         self.pages[URL] = PAGE.replace("</article>", "<p>Mistral 5 Nano and Flash.</p></article>")
         self.assertEqual(self.run_day(), 0)
         self.assertEqual(self.files(), ["en/mistral-5-nano-flash.md", "mistral-5-nano-flash.md"])
+
+    def test_models_named_in_another_order_are_a_repeat(self):
+        self.content.mkdir()
+        (self.content / "mistral-5-flash-nano.md").write_text("old")
+        self.drafts[URL] = [draft("Mistral 5 Nano", model_names=["Mistral 5 Nano", "Mistral 5 Flash"],
+                                  pl="Mistral 5.", en="Mistral 5.")]
+        self.pages[URL] = PAGE.replace("</article>", "<p>Mistral 5 Nano and Flash.</p></article>")
+        self.assertEqual(self.run_day(), 0)
+        self.assertEqual(self.files(), ["mistral-5-flash-nano.md"])
 
     def assert_repaired(self, bad, expected):
         self.drafts[URL] = [bad, draft()]
