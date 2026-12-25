@@ -28,5 +28,7 @@ V=$(date -u +%Y%m%d%H%M) perl -pi -e "s/fetch\('(data\/[^']*)'\)/fetch('\$1?v=\$
 if compgen -G "$BLOG/blog/*.html" >/dev/null; then
   perl -pi -e 's|<!-- BLOG-LINK -->|<a href="/en/blog" class="nav-link nav-blog" id="nav-blog">Blog</a>|' "$OUT/index.html"
   grep -q 'id="nav-blog"' "$OUT/index.html" || { echo "index.html lost its BLOG-LINK marker" >&2; exit 1; }
+else  # Pages keeps serving a removed page from its cache for a week; a redirect wins over that copy
+  printf '%s / 302\n' /blog '/blog/*' /en/blog '/en/blog/*' > "$OUT/_redirects"
 fi
 echo "Site assembled in $OUT"
