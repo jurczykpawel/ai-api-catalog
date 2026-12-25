@@ -32,6 +32,7 @@ PRESETS = {
     "video": ("text_to_video", "overall", "video_generation", False),
 }
 MAX_MODELS, MIN_MODELS, PER_ORGANIZATION, FRESH_DAYS = 8, 4, 2, 60
+EFFORTS = ("minimal", "low", "medium", "high", "xhigh", "max")
 FIRST_PARTY = ("openai", "anthropic", "google", "xai", "deepseek", "mistral", "moonshotai",
                "alibaba", "meta", "minimax", "zai")
 
@@ -40,6 +41,12 @@ def clean_name(name):
     """Drop variant markers: "(Max)", "(720p)", a snapshot date suffix."""
     name = re.sub(r"\([^)]*\)", "", name)
     return re.sub(r"[-\s]+(20\d{6}|[01]\d[0-3]\d)$", "", name.strip()).strip()
+
+
+def effort(name):
+    """Position of the reasoning mode in "(High)", "(xHigh, 32K)"; None when the name gives none."""
+    modes = [m.strip().lower() for group in re.findall(r"\(([^)]*)\)", name) for m in group.split(",")]
+    return next((EFFORTS.index(m) for m in modes if m in EFFORTS), None)
 
 
 def model_key(name):
@@ -85,7 +92,7 @@ def build_preset(rows, models, info, category, today, require_reasoning=False):
             catalog.setdefault(key, []).append(m)
 
     rows = sorted(rows, key=lambda r: r["rank"])
-    rated = {model_key(r["model_name"]) for r in rows}
+    ratings = [(model_key(r["model_name"]), effort(r["model_name"])) for r in rows]
     chosen, skipped, seen, families, per_org = [], [], set(), set(), {}
     for r in rows:
         if len(chosen) >= MAX_MODELS:
@@ -99,8 +106,11 @@ def build_preset(rows, models, info, category, today, require_reasoning=False):
         if family in families or per_org.get(organization, 0) >= PER_ORGANIZATION:
             continue
 
+        # A rating in a weaker mode than this row's says nothing about which model is better
+        mode = effort(r["model_name"]) or 0
+        rated = {k for k, e in ratings if e is None or e >= mode}
         if category == "llm":
-            newer = _fresh_successor(key, known, info, catalog, rated, today)
+            newer = _fresh_successor(r["model_name"], known, info, catalog, rated, today)
         else:
             newer = _fresh_media(r["model_name"], info, catalog, rated, today)
         entries = catalog.get(newer or key)
@@ -118,15 +128,16 @@ def build_preset(rows, models, info, category, today, require_reasoning=False):
     return chosen, skipped
 
 
-def _fresh_successor(key, known, info, catalog, rated, today):
-    """Key of a just released, not yet rated model of the same family and class, if any."""
+def _fresh_successor(name, known, info, catalog, rated, today):
+    """Key of a just released model of the same family and class, not yet rated in as strong a mode, if any."""
     if not known:
         return None
-    shape = re.sub(r"\d", "", key)  # "mini", "healthcare", "flash" make a different shape
+    shape = re.sub(r"\d", "", model_key(name))  # "mini", "healthcare", "flash" make a different shape
     newer = [(info[k]["released"], k) for k in catalog
              if k in info and k not in rated and re.sub(r"\d", "", k) == shape
              and info[k]["family"] == known["family"]
              and info[k]["released"] > known["released"]
+             and _version(catalog[k][0]["name"]) >= _version(name)  # models.dev re-dates old models
              and (today - info[k]["released"]).days <= FRESH_DAYS]
     return max(newer)[1] if newer else None
 

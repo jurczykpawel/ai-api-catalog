@@ -67,6 +67,27 @@ class Rankings(unittest.TestCase):
         self.assertEqual(ids(out), ["claude-opus-5-5"])
         self.assertFalse(out[0]["awaiting_rank"])
 
+    def test_newer_model_rated_only_in_a_weaker_mode_still_awaits(self):
+        def out(old, *newer):
+            rows = [row(6, f"Claude Opus 5.5{old}", "anthropic")]
+            rows += [row(40 + i, f"Claude Opus 5.6{mode}", "anthropic") for i, mode in enumerate(newer)]
+            return [(e["id"], e["rank"], e["awaiting_rank"]) for e in pick(rows, OPUS, OPUS_DEV)]
+
+        waiting, rated = [("claude-opus-5-6", 6, True)], [("claude-opus-5-5", 6, False)]
+        self.assertEqual(out(" (High)", " (Medium)"), waiting)
+        self.assertEqual(out(" (Max)", " (Medium)", " (xHigh)"), waiting)
+        self.assertEqual(out(" (High)", " (Medium)", " (High)"), rated)
+        self.assertEqual(out(" (High, 32K)", " (max)"), rated)
+        self.assertEqual(out(" (High)", ""), rated)  # no mode given: the rating counts
+        self.assertEqual(out("", " (Medium)"), rated)
+
+    def test_lower_version_listed_with_a_later_date_does_not_replace(self):
+        info = dev(("DeepSeek V4.1 Flash", "deepseek-flash", "2026-10-17"),
+                   ("DeepSeek V4 Flash", "deepseek-flash", "2026-12-14"))
+        models = [model("new", "DeepSeek V4.1 Flash"), model("old", "DeepSeek V4 Flash 0423")]
+        rows = [row(20, "DeepSeek V4.1 Flash (Max)", "deepseek"), row(50, "DeepSeek V4 Flash (High)", "deepseek")]
+        self.assertEqual(ids(pick(rows, models, info)), ["new"])
+
     def test_release_older_than_60_days_does_not_replace(self):
         info = dev(("Claude Opus 5.5", "claude-opus", "2026-07-01"),
                    ("Claude Opus 5.6", "claude-opus", "2026-10-01"))
