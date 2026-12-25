@@ -197,5 +197,66 @@ class BoardDown(unittest.TestCase):
                          {n: "old" if n == "reasoning" else "new" for n in br.PRESETS})
 
 
+class ParquetBoards(unittest.TestCase):
+    """The network is faked at urlopen; a "parquet" file is JSON unless a test uses pyarrow."""
+
+    def setUp(self):
+        if hasattr(br, "_config_rows"):
+            br._config_rows.cache_clear()
+        self.urls = []
+
+    def net(self, files):
+        def urlopen(request, timeout):
+            self.urls.append(url := request.full_url)
+            if "/tree/main/" in url:
+                folder = url.rsplit("/", 1)[1]
+                names = ["full-0.parquet", *reversed(files)]
+                return io.BytesIO(json.dumps([{"path": f"{folder}/{n}"} for n in names]).encode())
+            return io.BytesIO(files.get(url.rsplit("/", 1)[1], b"{}"))
+        return mock.patch.object(br.urllib.request, "urlopen", urlopen)
+
+    def test_category_rows_of_all_latest_files_from_one_download(self):
+        files = {f"latest-{i}.parquet": json.dumps([{"category": c, "rank": i} for c in ("overall", "expert")]).encode()
+                 for i in (0, 1)}
+        with self.net(files), mock.patch.object(br, "_read_parquet", json.loads, create=True):
+            self.assertEqual([r["rank"] for r in br.fetch_rows("text", "overall")], [0, 1])
+            self.assertEqual(br.fetch_rows("text", "expert"), [{"category": "expert", "rank": i} for i in (0, 1)])
+        self.assertEqual(len(self.urls), 3)  # the listing and two files, once for both categories
+
+    def test_damaged_file_keeps_the_previous_list(self):
+        def broken(data):
+            raise ValueError("not a parquet file")
+
+        old = {name: {"date": "old", "models": [{"id": "x", "rank": 1}] * br.MIN_MODELS} for name in br.PRESETS}
+        with tempfile.TemporaryDirectory() as tmp:
+            models, out = Path(tmp, "models.json"), Path(tmp, "rankings.json")
+            models.write_text('{"models": []}')
+            out.write_text(json.dumps({"presets": old}))
+            with self.net({"latest-0.parquet": b"junk"}), contextlib.redirect_stdout(io.StringIO()), \
+                    mock.patch.multiple(br, create=True, _read_parquet=broken, _get_json=br._get_json), \
+                    mock.patch.object(br, "dev_index", lambda data: {}):
+                self.assertEqual(br.main(["", str(models), str(out)]), 1)
+            self.assertEqual(json.loads(out.read_text())["presets"], old)
+
+    @unittest.skipUnless(importlib.util.find_spec("pyarrow"), "pyarrow not installed")
+    def test_reads_parquet_with_text_dates_and_rejects_bad_files(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        def parquet(table):
+            sink = io.BytesIO()
+            pq.write_table(pa.table(table), sink)
+            return sink.getvalue()
+
+        table = {"model_name": ["A"], "organization": ["a"], "rank": [1], "category": ["overall"],
+                 "leaderboard_publish_date": [date(2026, 12, 23)]}
+        self.assertEqual(br._read_parquet(parquet(table))[0]["leaderboard_publish_date"], "2026-12-23")
+        del table["rank"]
+        for data in (b"junk", parquet(table)):
+            br._config_rows.cache_clear()
+            with self.net({"latest-0.parquet": data}), self.assertRaises(OSError):
+                br.fetch_rows("text", "overall")
+
+
 if __name__ == "__main__":
     unittest.main()

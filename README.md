@@ -255,7 +255,7 @@ For models that exist in LiteLLM but are missing a provider entry, use `data/pro
 ## Tech stack
 
 - **Frontend:** vanilla JavaScript, [Tailwind CSS](https://tailwindcss.com/) (CDN), [Syne](https://fonts.google.com/specimen/Syne) + [DM Sans](https://fonts.google.com/specimen/DM+Sans) + [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono)
-- **Data pipeline:** Python 3 scripts (stdlib only — no pip install required)
+- **Data pipeline:** Python 3 scripts (stdlib only; the Arena rankings also need `pip install pyarrow==27.0.0`)
 - **Primary data sources:** [LiteLLM model prices](https://github.com/BerriAI/litellm), [OpenRouter API](https://openrouter.ai/api/frontend/models), [fal.ai API](https://fal.ai)
 - **Automation:** GitHub Actions for daily updates and news radar pipeline
 - **Hosting:** nginx static file serving

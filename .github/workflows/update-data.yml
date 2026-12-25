@@ -20,6 +20,10 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install parquet reader (rankings)
+        continue-on-error: true  # without it only the rankings stay as they were
+        run: pip install pyarrow==27.0.0
+
       - name: Setup SSH (mikrus)
         uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
         with:

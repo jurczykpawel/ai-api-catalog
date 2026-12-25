@@ -7,16 +7,20 @@ models.dev for release dates and model families
 Usage: build-rankings.py [models.json] [rankings.json]
 Exits non-zero when a source fails or a list comes out too short, so the caller can alert.
 """
+import http.client
+import io
 import json
 import re
 import sys
-import urllib.parse
 import urllib.request
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
-ARENA_API = "https://datasets-server.huggingface.co/filter"
 ARENA_DATASET = "lmarena-ai/leaderboard-dataset"
+ARENA_TREE = f"https://huggingface.co/api/datasets/{ARENA_DATASET}/tree/main/"
+ARENA_FILES = f"https://huggingface.co/datasets/{ARENA_DATASET}/resolve/main/"
+ARENA_COLUMNS = {"model_name", "organization", "rank", "category", "leaderboard_publish_date"}
 MODELS_DEV = "https://models.dev/api.json"
 
 # preset: (leaderboard config, leaderboard category, catalog category, reasoning models only)
@@ -167,23 +171,45 @@ def keep_good(fresh, previous):
     return merged, short
 
 
-def _get_json(url):
+def _get(url):
     request = urllib.request.Request(url, headers={"User-Agent": "ai-api-catalog"})
     with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+        return response.read()
+
+
+def _get_json(url):
+    return json.loads(_get(url))
+
+
+def _read_parquet(data):
+    """Rows of one leaderboard file, dates as YYYY-MM-DD text."""
+    import pyarrow.parquet as pq  # only the refresh needs it; tests and the site run without
+
+    table = pq.read_table(io.BytesIO(data))
+    if missing := ARENA_COLUMNS - set(table.column_names):
+        raise ValueError(f"missing columns: {', '.join(sorted(missing))}")
+    rows = table.to_pylist()
+    for row in rows:
+        if isinstance(day := row["leaderboard_publish_date"], date):
+            row["leaderboard_publish_date"] = day.isoformat()[:10]
+    return rows
+
+
+@lru_cache(maxsize=None)
+def _config_rows(config):
+    """All rows of the latest split, downloaded once per config; any failure is an OSError."""
+    try:
+        paths = sorted(e["path"] for e in _get_json(ARENA_TREE + config)
+                       if re.fullmatch(r"latest-.*\.parquet", e["path"].rsplit("/", 1)[-1]))
+        if not paths:
+            raise ValueError("no latest-*.parquet files")
+        return [row for path in paths for row in _read_parquet(_get(ARENA_FILES + path))]
+    except (ValueError, KeyError, TypeError, http.client.HTTPException) as e:
+        raise OSError(f"unreadable leaderboard: {e}") from e
 
 
 def fetch_rows(config, category):
-    rows, total = [], 1
-    while len(rows) < total:
-        page = _get_json(ARENA_API + "?" + urllib.parse.urlencode({
-            "dataset": ARENA_DATASET, "config": config, "split": "latest",
-            "where": f"\"category\"='{category}'", "offset": len(rows), "length": 100}))
-        if not page["rows"]:
-            break
-        rows += [r["row"] for r in page["rows"]]
-        total = page["num_rows_total"]
-    return rows
+    return [r for r in _config_rows(config) if r["category"] == category]
 
 
 def main(argv):
