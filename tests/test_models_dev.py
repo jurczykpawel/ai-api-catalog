@@ -1,8 +1,10 @@
 import contextlib
 import importlib.util
 import io
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -122,6 +124,14 @@ class OpenCode(unittest.TestCase):
     def test_opencode_prices_never_reach_other_offers_or_models_by_name(self):
         models = [model("glm-5-3", "GLM 5.3", [{"provider_id": "zai", "pricing": {}}])]
         self.assertEqual(add(models, "opencode", {"glm-5.3": offer("GLM 5.3")}), [{"provider_id": "zai", "pricing": {}}])
+
+    def test_the_fetched_file_carries_the_neutral_text(self):
+        source = _load("fetch_opencode", "fetch-opencode.py")
+        api = io.BytesIO(b'{"data": [{"id": "brand-new-model"}]}')
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("urllib.request.urlopen", return_value=api), \
+                contextlib.redirect_stdout(io.StringIO()):
+            got = source.fetch(f"{tmp}/raw.json")
+        self.assertEqual(got[0]["pricing"], {"notes": "See price on opencode.ai"})
 
     def test_the_source_is_fetched(self):
         self.assertIn("opencode", fetch.PROVIDERS)
