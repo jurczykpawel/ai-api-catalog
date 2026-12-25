@@ -150,6 +150,9 @@ OR_TO_INTERNAL_ID = {
     "perplexity/sonar":                 "perplexity-sonar",
 }
 
+# OpenCode API ids whose name is spelled unlike the catalog's entry ("Qwen3.8" / "Qwen 3.8")
+OPENCODE_TO_INTERNAL_ID = {"qwen3.8-max": "fireworks-qwen3p8-max"}
+
 # ── OR modele do pominięcia (stare, duplikaty routery) ───────────
 OR_SKIP_PATTERNS = [
     ":extended", ":nitro", ":floor",
@@ -175,6 +178,14 @@ def _dot_version(name: str, model_id: str) -> str:
         in_id = re.search(rf"{m[1]}[-.]{m[2]}(?![\da-z])", model_id, re.I)
         return f"{m[1]}.{m[2]}" if in_id else m[0]
     return _SPLIT_VERSION_RE.sub(dotted, name)
+
+
+# A suffix in parentheses that names another release or price; any other one is ignored when matching
+_OWN_ENTRY_RE = re.compile(r"fast|basic|base|vector|older v\d+|20\d\d-\d\d-\d\d|\d\d-20\d\d|(?:0[1-9]|1[0-2])(?:[0-2]\d|3[01])")
+
+
+def _own_marks(name: str) -> tuple:
+    return tuple(s for s in re.findall(r"\(([^)]*)\)", name.lower()) if _OWN_ENTRY_RE.fullmatch(s))
 
 
 def slugify(name: str) -> str:
@@ -1301,6 +1312,8 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
     if fireworks_models:
         _merge_source(fireworks_models, "fireworks", "_internal_id")
     if opencode_models:
+        for m in opencode_models:
+            m["_internal_id"] = OPENCODE_TO_INTERNAL_ID.get(m.get("_api_id"), m["_internal_id"])
         _merge_source(opencode_models, "opencode", "_internal_id")
 
     result = list(result_by_id.values())
@@ -1327,7 +1340,7 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
         norm = re.sub(r'\([^)]*\)', '', norm)
         # Word order does not matter ("claude haiku 4 5" == "claude 4 5 haiku"),
         # the order of numbers does ("glm 4 5" != "glm 5 4")
-        key = (tuple(sorted(norm.split())), tuple(re.findall(r'\d+', norm)))
+        key = (tuple(sorted(norm.split())), tuple(re.findall(r'\d+', norm)), _own_marks(m["name"]))
         if key not in by_norm_name:
             by_norm_name[key] = m
         else:
@@ -1349,7 +1362,8 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
             if loser.get("_hand_named") and not winner.get("_hand_named"):
                 winner["name"], winner["_hand_named"] = loser["name"], True
             if loser.get("_or_name"):  # without "(older v0613)": the other entry's marker
-                winner.setdefault("_or_name", re.sub(r"\s*\([^)]*\)", "", loser["_or_name"]))
+                winner.setdefault("_or_name", re.sub(
+                    r"\s*\(([^)]*)\)", lambda s: s[0] if _own_marks(s[0]) else "", loser["_or_name"]))
             _add_capabilities(winner, loser)
             _keep_first_release(winner, loser)
             # Doklejamy unikalne providery z przegranego
@@ -1461,7 +1475,9 @@ def add_models_dev(models: list, raw: dict) -> None:
     for m in models:
         if m.get("category") != "llm":
             continue
-        for key in {_md_key(t) for t in (m["name"], m["id"], re.sub(_MD_MAKERS, "", m["id"]))}:
+        # the id of a dated entry may lack the date ("qwen3-8-max" is the 0803 release)
+        ids = () if _own_marks(m["name"]) else (m["id"], re.sub(_MD_MAKERS, "", m["id"]))
+        for key in {_md_key(t) for t in (m["name"], *ids)}:
             index.setdefault(key, []).append(m)
 
     offers = {}  # (catalog id, our provider) -> (preference, model, offer)

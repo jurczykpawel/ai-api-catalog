@@ -60,6 +60,11 @@ class Matching(unittest.TestCase):
                       {"us.moonshotai.kimi-k3.1": offer("Kimi K3.1 Pro Highspeed (US)")})
         self.assertEqual(got, [])
 
+    def test_a_dated_entry_is_not_found_by_its_undated_id(self):
+        models = [model("qwen-qwen3-8-max", "Qwen3.8 Max (0803)"), model("fireworks-qwen3p8-max", "Qwen 3.8 Max")]
+        add(models, "alibaba", {"qwen3.8-max": offer("Qwen3.8 Max")})
+        self.assertEqual([len(m["providers"]) for m in models], [0, 1])
+
     def test_two_possible_models_are_skipped(self):
         models = [model("a-glm-5", "GLM 5"), model("glm-5", "Glm-5")]
         self.assertEqual(add(models, "zai", {"glm-5": offer("GLM 5")}), [])

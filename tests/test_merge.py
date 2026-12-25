@@ -56,6 +56,44 @@ class SameName(unittest.TestCase):
         self.assertEqual(len(models), 2)
 
 
+class Parentheses(unittest.TestCase):
+    def names(self, *names):
+        return sorted(m["name"] for m in merged(manual=[hand(f"m{i}", n, f"p{i}") for i, n in enumerate(names)]).values())
+
+    def test_another_release_or_price_gets_its_own_entry(self):
+        for a, b in [("Qwen3.8 Max (0803)", "Qwen3.8 Max (0902)"), ("Claude Opus 5 (Fast)", "Claude Opus 5"),
+                     ("GPT-4o (2024-08-06)", "GPT-4o"), ("Command R (08-2024)", "Command R"),
+                     ("GPT-4 (older v0314)", "GPT-4"), ("DeepSeek R1 (Basic)", "DeepSeek R1"),
+                     ("Llama 3 8B (Base)", "Llama 3 8B"), ("Recraft V4 (Vector)", "Recraft V4")]:
+            self.assertEqual(self.names(a, b), sorted([a, b]))
+
+    def test_other_suffixes_still_join(self):
+        for suffix in ["free", "batch", "TEE", "EU", "latest", "HF version", "Gemini 2.5 Flash Image", "Preview"]:
+            self.assertEqual(len(self.names("X 1", f"X 1 ({suffix})")), 1, suffix)
+
+    def test_the_old_id_stays_with_the_plain_version(self):
+        models = merged(llm("cohere_chat/command-r"),
+                        [openrouter("cohere/command-r-08-2024", "Cohere: Command R (08-2024)"),
+                         openrouter("anthropic/claude-opus-5-fast", "Anthropic: Claude Opus 5 (Fast)", "0.00001"),
+                         openrouter("anthropic/claude-opus-5", "Anthropic: Claude Opus 5")])
+        self.assertEqual(sorted(models), ["anthropic-claude-opus-5", "anthropic-claude-opus-5-fast",
+                                          "cohere-command-r-08-2024", "cohere_chat-command-r"])
+        self.assertEqual(models["anthropic-claude-opus-5-fast"]["providers"][0]["pricing"]["input_per_1m"], 10)
+
+    def test_the_plain_opencode_qwen_joins_the_plain_entry_not_a_dated_one(self):
+        raw = {"models": [{"id": "qwen3-8-max", "name": "Qwen3.8 Max", "category": "llm", "_api_id": "qwen3.8-max"}]}
+        got = md.merge([], [], [], [], [hand("qwen-0902", "Qwen3.8 Max (0902)", "openrouter"),
+                                        hand("fireworks-qwen3p8-max", "Qwen 3.8 Max", "fireworks")],
+                       opencode_models=md.parse_curated(raw, "opencode"))
+        self.assertEqual({m["id"]: providers(m) for m in got},
+                         {"qwen-0902": {"openrouter"}, "fireworks-qwen3p8-max": {"fireworks", "opencode"}})
+
+    def test_two_sources_of_one_release_keep_its_mark_in_the_name(self):
+        other = {**hand("b", "X 1 (Fast)", "kie"), "_or_name": "X 1 (Fast)"}
+        models = md.merge([], [other], [], [], [hand("a", "x 1 (fast)", "fal")])
+        self.assertEqual([m["name"] for m in models], ["X 1 (Fast)"])
+
+
 class Mappings(unittest.TestCase):
     def test_another_version_gets_its_own_entry(self):
         models = merged(
