@@ -1,6 +1,362 @@
 {
   "data": [
     {
+      "slug": "moonshotai/kimi-k3.2-flash",
+      "hf_slug": null,
+      "updated_at": "2026-12-25T14:35:16.741Z",
+      "created_at": "2026-12-25T13:57:46.079Z",
+      "hf_updated_at": null,
+      "name": "MoonshotAI: Kimi K3.2 Flash",
+      "short_name": "Kimi K3.2 Flash",
+      "author": "moonshotai",
+      "author_display_name": "moonshotai",
+      "author_icon_uri": null,
+      "description": "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family. It is suited for high-volume and latency-sensitive work such as coding assistance, research, browser automation and other agentic workflows, and it reads images and video natively alongside text.\n\nReasoning is always on, defaults to max effort, and can be raised or lowered through the reasoning effort setting. Moonshot fixes the sampling parameters for this model, so custom temperature and top_p values are not accepted. Video must be sent as base64 data rather than a URL, forcing one specific tool is not supported while reasoning is on, and Moonshot's 1-hour prompt cache tier is not yet available through OpenRouter.",
+      "model_version_group_id": null,
+      "context_length": 1048576,
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Other",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "moonshotai/kimi-k3.2-flash-20261221",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "is_mandatory_reasoning": true,
+        "supports_reasoning_effort": true,
+        "supported_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "max",
+        "default_reasoning_enabled": true,
+        "reasoning_return_mechanism": "reasoning-content"
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "is_mandatory_reasoning": true,
+          "supports_reasoning_effort": true,
+          "supported_reasoning_efforts": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default_reasoning_effort": "max",
+          "default_reasoning_enabled": true,
+          "reasoning_return_mechanism": "reasoning-content"
+        },
+        "chat_template_config": {}
+      },
+      "default_parameters": {
+        "top_p": 0.95
+      },
+      "default_order": [],
+      "quick_start_example_type": "reasoning",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": true,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": 0,
+      "limit_rpd": 0,
+      "endpoint": {
+        "id": "dfece54c-338f-426e-b596-53a0bd7d1521",
+        "name": "Moonshot AI | moonshotai/kimi-k3.2-flash-20261221",
+        "context_length": 1048576,
+        "model": {
+          "slug": "moonshotai/kimi-k3.2-flash",
+          "hf_slug": null,
+          "updated_at": "2026-12-25T14:35:16.741659+00:00",
+          "created_at": "2026-12-25T13:57:46.079598+00:00",
+          "hf_updated_at": null,
+          "name": "MoonshotAI: Kimi K3.2 Flash",
+          "short_name": "Kimi K3.2 Flash",
+          "author": "moonshotai",
+          "author_display_name": "moonshotai",
+          "author_icon_uri": null,
+          "description": "Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family. It is suited for high-volume and latency-sensitive work such as coding assistance, research, browser automation and other agentic workflows, and it reads images and video natively alongside text.\n\nReasoning is always on, defaults to max effort, and can be raised or lowered through the reasoning effort setting. Moonshot fixes the sampling parameters for this model, so custom temperature and top_p values are not accepted. Video must be sent as base64 data rather than a URL, forcing one specific tool is not supported while reasoning is on, and Moonshot's 1-hour prompt cache tier is not yet available through OpenRouter.",
+          "model_version_group_id": null,
+          "context_length": 1048576,
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "has_text_output": true,
+          "group": "Other",
+          "instruct_type": null,
+          "default_system": null,
+          "default_stops": [],
+          "hidden": false,
+          "router": null,
+          "warning_message": null,
+          "promotion_message": null,
+          "routing_error_message": null,
+          "required_attestation_types": [],
+          "is_private": false,
+          "permaslug": "moonshotai/kimi-k3.2-flash-20261221",
+          "supports_reasoning": true,
+          "reasoning_config": {
+            "start_token": null,
+            "end_token": null,
+            "is_mandatory_reasoning": true,
+            "supports_reasoning_effort": true,
+            "supported_reasoning_efforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "default_reasoning_effort": "max",
+            "default_reasoning_enabled": true,
+            "reasoning_return_mechanism": "reasoning-content"
+          },
+          "features": {
+            "reasoning_config": {
+              "start_token": null,
+              "end_token": null,
+              "is_mandatory_reasoning": true,
+              "supports_reasoning_effort": true,
+              "supported_reasoning_efforts": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "default_reasoning_effort": "max",
+              "default_reasoning_enabled": true,
+              "reasoning_return_mechanism": "reasoning-content"
+            },
+            "chat_template_config": {}
+          },
+          "default_parameters": {
+            "top_p": 0.95
+          },
+          "default_order": [],
+          "quick_start_example_type": "reasoning",
+          "previews_by_modality": {},
+          "preview_thumbnail_url": null,
+          "preview_audio": null,
+          "author_flagship_modalities": [],
+          "is_trainable_text": true,
+          "is_trainable_image": null,
+          "knowledge_cutoff": null,
+          "limit_rpm": 0,
+          "limit_rpd": 0
+        },
+        "model_variant_slug": "moonshotai/kimi-k3.2-flash",
+        "model_variant_permaslug": "moonshotai/kimi-k3.2-flash-20261221",
+        "adapter_name": "MoonshotAdapter",
+        "provider_name": "Moonshot AI",
+        "provider_info": {
+          "name": "Moonshot AI",
+          "displayName": "Moonshot AI",
+          "slug": "moonshotai",
+          "baseUrl": "https://api.moonshot.ai/v1",
+          "dataPolicy": {
+            "training": false,
+            "trainingOpenRouter": false,
+            "retainsPrompts": true,
+            "canPublish": false,
+            "safetyRetention": false,
+            "verifiedZdr": false,
+            "hasRecordedPolicy": true,
+            "termsOfServiceURL": "https://platform.moonshot.ai/docs/agreement/modeluse",
+            "privacyPolicyURL": "https://platform.moonshot.ai/docs/agreement/userprivacy",
+            "requiresUserIDs": false
+          },
+          "headquarters": "SG",
+          "datacenters": [
+            "SG"
+          ],
+          "hasChatCompletions": true,
+          "hasCompletions": false,
+          "isAbortable": true,
+          "moderationRequired": false,
+          "requiredAttestationTypes": [],
+          "adapterName": "MoonshotAdapter",
+          "statusPageUrl": null,
+          "byokEnabled": true,
+          "isByokOnly": false,
+          "isPrivate": false,
+          "isProvisional": false,
+          "icon": {
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://moonshot.ai&size=256"
+          },
+          "sendClientIp": false,
+          "pricingStrategy": "openai_chat_completions"
+        },
+        "provider_permaslug": "moonshotai",
+        "provider_display_name": "Moonshot AI",
+        "provider_slug": "moonshotai",
+        "derived_service_tier": null,
+        "provider_model_id": "kimi-k3.2-flash",
+        "quantization": "unknown",
+        "variant": "standard",
+        "is_free": false,
+        "can_abort": true,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": null,
+        "max_tokens_per_image": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "stop",
+          "frequency_penalty",
+          "presence_penalty",
+          "structured_outputs",
+          "response_format",
+          "tool_choice",
+          "tools",
+          "logprobs",
+          "top_logprobs"
+        ],
+        "excluded_parameters": [],
+        "is_byok": false,
+        "moderation_required": false,
+        "data_policy": {
+          "training": false,
+          "trainingOpenRouter": false,
+          "retainsPrompts": true,
+          "canPublish": false,
+          "safetyRetention": false,
+          "verifiedZdr": false,
+          "termsOfServiceURL": "https://platform.moonshot.ai/docs/agreement/modeluse",
+          "privacyPolicyURL": "https://platform.moonshot.ai/docs/agreement/userprivacy"
+        },
+        "pricing": {
+          "prompt": "0.0000003",
+          "completion": "0.0000012",
+          "input_cache_read": "0.000000006",
+          "discount": 0,
+          "display_pricing": [
+            {
+              "kind": "token",
+              "sku_label": "Input Price",
+              "price": "0.0000003",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.0000012",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000006",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            }
+          ]
+        },
+        "server_tool_costs_discount_exempt": true,
+        "display_pricing": [
+          {
+            "kind": "token",
+            "sku_label": "Input Price",
+            "price": "0.0000003",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.0000012",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000006",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          }
+        ],
+        "is_pricing_unresolved": false,
+        "is_hidden": false,
+        "is_private": false,
+        "is_byok_only": false,
+        "is_provisional": false,
+        "is_deranked": false,
+        "is_disabled": false,
+        "is_hipaa_eligible": false,
+        "supports_tool_parameters": true,
+        "supports_reasoning": true,
+        "supports_multipart": true,
+        "limit_rpm": null,
+        "limit_rpd": null,
+        "has_completions": false,
+        "has_chat_completions": true,
+        "features": {
+          "supports_base64_video_input": true,
+          "supports_video_urls": false,
+          "reasoning_return_mechanism": "reasoning-content",
+          "supports_tool_choice": {
+            "literal_none": true,
+            "literal_auto": true,
+            "literal_required": true,
+            "type_function": false
+          }
+        },
+        "supported_video_parameters": null,
+        "supported_image_parameters": null,
+        "supported_stt_parameters": null,
+        "supported_tts_output_parameters": null,
+        "supported_parameter_descriptors": null,
+        "provider_region": null,
+        "declared_region": null,
+        "deprecation_date": null,
+        "discount_to_user": 0,
+        "allowed_passthrough_parameters": [],
+        "required_attestation_types": [],
+        "created_at": "2026-12-25T13:57:55.923Z",
+        "status": 0
+      },
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "tencent/hy4.1-flash",
       "hf_slug": "tencent/Hy4.1-flash",
       "updated_at": "2026-12-24T04:25:36.814Z",
@@ -9341,7 +9697,7 @@
         "supports_tool_parameters": true,
         "supports_reasoning": true,
         "supports_multipart": true,
-        "limit_rpm": 400,
+        "limit_rpm": 200,
         "limit_rpd": null,
         "has_completions": false,
         "has_chat_completions": true,
@@ -9947,6 +10303,431 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-12-18T16:30:41.412Z",
+        "status": 0
+      },
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "~google/gemini-helium-latest",
+      "hf_slug": null,
+      "updated_at": "2026-12-18T17:10:09.430Z",
+      "created_at": "2026-12-18T16:45:38.539Z",
+      "hf_updated_at": null,
+      "name": "Google: Gemini Helium Latest",
+      "short_name": "Gemini Helium Latest",
+      "author": "google",
+      "author_display_name": "Google",
+      "author_icon_uri": null,
+      "description": "This model always redirects to the latest model in the Gemini Helium family.",
+      "model_version_group_id": "53bf98ea-c68f-471f-95cd-a59b3a9881bb",
+      "context_length": 1048576,
+      "input_modalities": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Router",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "~google/gemini-helium-latest",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "is_mandatory_reasoning": true,
+        "supports_reasoning_effort": true,
+        "supported_reasoning_efforts": [
+          "xhigh",
+          "high",
+          "medium",
+          "low",
+          "minimal"
+        ]
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "is_mandatory_reasoning": true,
+          "supports_reasoning_effort": true,
+          "supported_reasoning_efforts": [
+            "xhigh",
+            "high",
+            "medium",
+            "low",
+            "minimal"
+          ]
+        },
+        "chat_template_config": {}
+      },
+      "default_parameters": {
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "default_order": [
+        "google-vertex",
+        "google-ai-studio"
+      ],
+      "quick_start_example_type": "reasoning",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": {
+        "id": "tilde-latest-~google/gemini-helium-latest",
+        "name": "Google | google/gemini-helium-20261218",
+        "context_length": 1048576,
+        "model": {
+          "slug": "~google/gemini-helium-latest",
+          "hf_slug": null,
+          "updated_at": "2026-12-18T17:10:09.430Z",
+          "created_at": "2026-12-18T16:45:38.539Z",
+          "hf_updated_at": null,
+          "name": "Google: Gemini Helium Latest",
+          "short_name": "Gemini Helium Latest",
+          "author": "google",
+          "author_display_name": "Google",
+          "author_icon_uri": null,
+          "description": "This model always redirects to the latest model in the Gemini Helium family.",
+          "model_version_group_id": "53bf98ea-c68f-471f-95cd-a59b3a9881bb",
+          "context_length": 1048576,
+          "input_modalities": [
+            "audio",
+            "file",
+            "image",
+            "text",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "has_text_output": true,
+          "group": "Router",
+          "instruct_type": null,
+          "default_system": null,
+          "default_stops": [],
+          "hidden": false,
+          "router": null,
+          "warning_message": null,
+          "promotion_message": null,
+          "routing_error_message": null,
+          "required_attestation_types": [],
+          "is_private": false,
+          "permaslug": "~google/gemini-helium-latest",
+          "supports_reasoning": true,
+          "reasoning_config": {
+            "start_token": null,
+            "end_token": null,
+            "is_mandatory_reasoning": true,
+            "supports_reasoning_effort": true,
+            "supported_reasoning_efforts": [
+              "xhigh",
+              "high",
+              "medium",
+              "low",
+              "minimal"
+            ]
+          },
+          "features": {
+            "reasoning_config": {
+              "start_token": null,
+              "end_token": null,
+              "is_mandatory_reasoning": true,
+              "supports_reasoning_effort": true,
+              "supported_reasoning_efforts": [
+                "xhigh",
+                "high",
+                "medium",
+                "low",
+                "minimal"
+              ]
+            },
+            "chat_template_config": {}
+          },
+          "default_parameters": {
+            "temperature": null,
+            "top_p": null,
+            "top_k": null,
+            "frequency_penalty": null,
+            "presence_penalty": null,
+            "repetition_penalty": null
+          },
+          "default_order": [
+            "google-vertex",
+            "google-ai-studio"
+          ],
+          "quick_start_example_type": "reasoning",
+          "previews_by_modality": {},
+          "preview_thumbnail_url": null,
+          "preview_audio": null,
+          "author_flagship_modalities": [],
+          "is_trainable_text": null,
+          "is_trainable_image": null,
+          "knowledge_cutoff": null,
+          "limit_rpm": null,
+          "limit_rpd": null
+        },
+        "model_variant_slug": "~google/gemini-helium-latest",
+        "model_variant_permaslug": "~google/gemini-helium-latest",
+        "adapter_name": "GoogleVertexGeminiAdapter",
+        "provider_name": "Google",
+        "provider_info": {
+          "name": "Google",
+          "displayName": "Google Vertex",
+          "slug": "google-vertex",
+          "baseUrl": "not_used",
+          "dataPolicy": {
+            "training": false,
+            "trainingOpenRouter": false,
+            "retainsPrompts": false,
+            "canPublish": false,
+            "safetyRetention": false,
+            "verifiedZdr": true,
+            "hasRecordedPolicy": true,
+            "termsOfServiceURL": "https://cloud.google.com/terms/",
+            "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
+            "requiresUserIDs": true
+          },
+          "headquarters": "US",
+          "hasChatCompletions": true,
+          "hasCompletions": false,
+          "isAbortable": false,
+          "moderationRequired": false,
+          "requiredAttestationTypes": [],
+          "adapterName": "GoogleVertexGeminiAdapter",
+          "statusPageUrl": "https://status.cloud.google.com/products/sdXM79fz1FS6ekNpu37K/history",
+          "byokEnabled": true,
+          "isByokOnly": false,
+          "isPrivate": false,
+          "isProvisional": false,
+          "icon": {
+            "kind": "registry",
+            "treatment": "color",
+            "url": "/images/icons/brands/google-vertex.svg?v=6d7a5327",
+            "monoUrl": "/images/icons/brands/google-vertex-mono.svg?v=b8d73631"
+          },
+          "sendClientIp": false,
+          "pricingStrategy": "gemini"
+        },
+        "provider_permaslug": "google-vertex",
+        "provider_display_name": "Google Vertex",
+        "provider_slug": "google-vertex/global",
+        "derived_service_tier": null,
+        "provider_model_id": "gemini-helium",
+        "quantization": "unknown",
+        "variant": "standard",
+        "is_free": false,
+        "can_abort": false,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 65536,
+        "max_tokens_per_image": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "seed",
+          "response_format",
+          "tools",
+          "tool_choice",
+          "structured_outputs",
+          "stop"
+        ],
+        "excluded_parameters": [],
+        "is_byok": false,
+        "moderation_required": false,
+        "data_policy": {
+          "training": false,
+          "trainingOpenRouter": false,
+          "retainsPrompts": false,
+          "canPublish": false,
+          "safetyRetention": true,
+          "verifiedZdr": true,
+          "termsOfServiceURL": "https://cloud.google.com/terms/",
+          "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
+          "requiresUserIDs": true
+        },
+        "pricing": {
+          "prompt": "0.0000015",
+          "completion": "0.0000075",
+          "image": "0.0000015",
+          "audio": "0.0000015",
+          "input_audio_cache": "0.000000075",
+          "input_cache_read": "0.000000075",
+          "web_search": "0.014",
+          "internal_reasoning": "0.0000075",
+          "discount": 0,
+          "display_pricing": [
+            {
+              "kind": "token",
+              "sku_label": "Input Price",
+              "price": "0.0000015",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.0000075",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000075",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Image Input",
+              "price": "0.0000015",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Input Audio",
+              "price": "0.0000015",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Input Audio Cache",
+              "price": "0.000000075",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "unit",
+              "sku_label": "Web Search",
+              "price": "0.014",
+              "displayMultiplier": 1000,
+              "unitLabel": "/1K calls",
+              "isServerTool": true
+            }
+          ]
+        },
+        "server_tool_costs_discount_exempt": true,
+        "display_pricing": [
+          {
+            "kind": "token",
+            "sku_label": "Input Price",
+            "price": "0.0000015",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.0000075",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000075",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Image Input",
+            "price": "0.0000015",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Input Audio",
+            "price": "0.0000015",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Input Audio Cache",
+            "price": "0.000000075",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "unit",
+            "sku_label": "Web Search",
+            "price": "0.014",
+            "displayMultiplier": 1000,
+            "unitLabel": "/1K calls",
+            "isServerTool": true
+          }
+        ],
+        "is_pricing_unresolved": false,
+        "is_hidden": false,
+        "is_private": false,
+        "is_byok_only": false,
+        "is_provisional": false,
+        "is_deranked": false,
+        "is_disabled": false,
+        "is_hipaa_eligible": false,
+        "supports_tool_parameters": true,
+        "supports_reasoning": true,
+        "supports_multipart": true,
+        "limit_rpm": 300,
+        "limit_rpd": null,
+        "has_completions": false,
+        "has_chat_completions": true,
+        "features": {
+          "supports_file_urls": true,
+          "supports_native_web_search": true,
+          "supports_base64_video_input": true,
+          "supports_video_urls": true,
+          "supports_input_audio": true,
+          "supports_tool_choice": {
+            "literal_none": true,
+            "literal_auto": true,
+            "literal_required": true,
+            "type_function": true
+          }
+        },
+        "supported_video_parameters": null,
+        "supported_image_parameters": null,
+        "supported_stt_parameters": null,
+        "supported_tts_output_parameters": null,
+        "supported_parameter_descriptors": null,
+        "provider_region": "global",
+        "declared_region": null,
+        "deprecation_date": null,
+        "discount_to_user": 0,
+        "allowed_passthrough_parameters": [],
+        "required_attestation_types": [],
+        "created_at": "2026-12-17T15:50:19.151Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -10627,431 +11408,6 @@
           "tool_choice",
           "stop",
           "structured_outputs"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": true,
-          "verifiedZdr": true,
-          "termsOfServiceURL": "https://cloud.google.com/terms/",
-          "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-          "requiresUserIDs": true
-        },
-        "pricing": {
-          "prompt": "0.0000015",
-          "completion": "0.0000075",
-          "image": "0.0000015",
-          "audio": "0.0000015",
-          "input_audio_cache": "0.000000075",
-          "input_cache_read": "0.000000075",
-          "web_search": "0.014",
-          "internal_reasoning": "0.0000075",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.0000015",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.0000075",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.000000075",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Image Input",
-              "price": "0.0000015",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio",
-              "price": "0.0000015",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio Cache",
-              "price": "0.000000075",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "unit",
-              "sku_label": "Web Search",
-              "price": "0.014",
-              "displayMultiplier": 1000,
-              "unitLabel": "/1K calls",
-              "isServerTool": true
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.0000015",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.0000075",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.000000075",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Image Input",
-            "price": "0.0000015",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio",
-            "price": "0.0000015",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio Cache",
-            "price": "0.000000075",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "unit",
-            "sku_label": "Web Search",
-            "price": "0.014",
-            "displayMultiplier": 1000,
-            "unitLabel": "/1K calls",
-            "isServerTool": true
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": 300,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_native_web_search": true,
-          "supports_base64_video_input": true,
-          "supports_video_urls": true,
-          "supports_input_audio": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": "global",
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-12-17T15:50:19.151Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "~google/gemini-helium-latest",
-      "hf_slug": null,
-      "updated_at": "2026-12-18T17:10:09.430Z",
-      "created_at": "2026-12-18T16:45:38.539Z",
-      "hf_updated_at": null,
-      "name": "Google: Gemini Helium Latest",
-      "short_name": "Gemini Helium Latest",
-      "author": "google",
-      "author_display_name": "Google",
-      "author_icon_uri": null,
-      "description": "This model always redirects to the latest model in the Gemini Helium family.",
-      "model_version_group_id": "53bf98ea-c68f-471f-95cd-a59b3a9881bb",
-      "context_length": 1048576,
-      "input_modalities": [
-        "audio",
-        "file",
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Router",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "~google/gemini-helium-latest",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "is_mandatory_reasoning": true,
-        "supports_reasoning_effort": true,
-        "supported_reasoning_efforts": [
-          "xhigh",
-          "high",
-          "medium",
-          "low",
-          "minimal"
-        ]
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "is_mandatory_reasoning": true,
-          "supports_reasoning_effort": true,
-          "supported_reasoning_efforts": [
-            "xhigh",
-            "high",
-            "medium",
-            "low",
-            "minimal"
-          ]
-        },
-        "chat_template_config": {}
-      },
-      "default_parameters": {
-        "temperature": null,
-        "top_p": null,
-        "top_k": null,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "default_order": [
-        "google-vertex",
-        "google-ai-studio"
-      ],
-      "quick_start_example_type": "reasoning",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "tilde-latest-~google/gemini-helium-latest",
-        "name": "Google | google/gemini-helium-20261218",
-        "context_length": 1048576,
-        "model": {
-          "slug": "~google/gemini-helium-latest",
-          "hf_slug": null,
-          "updated_at": "2026-12-18T17:10:09.430Z",
-          "created_at": "2026-12-18T16:45:38.539Z",
-          "hf_updated_at": null,
-          "name": "Google: Gemini Helium Latest",
-          "short_name": "Gemini Helium Latest",
-          "author": "google",
-          "author_display_name": "Google",
-          "author_icon_uri": null,
-          "description": "This model always redirects to the latest model in the Gemini Helium family.",
-          "model_version_group_id": "53bf98ea-c68f-471f-95cd-a59b3a9881bb",
-          "context_length": 1048576,
-          "input_modalities": [
-            "audio",
-            "file",
-            "image",
-            "text",
-            "video"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Router",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "~google/gemini-helium-latest",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "is_mandatory_reasoning": true,
-            "supports_reasoning_effort": true,
-            "supported_reasoning_efforts": [
-              "xhigh",
-              "high",
-              "medium",
-              "low",
-              "minimal"
-            ]
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "is_mandatory_reasoning": true,
-              "supports_reasoning_effort": true,
-              "supported_reasoning_efforts": [
-                "xhigh",
-                "high",
-                "medium",
-                "low",
-                "minimal"
-              ]
-            },
-            "chat_template_config": {}
-          },
-          "default_parameters": {
-            "temperature": null,
-            "top_p": null,
-            "top_k": null,
-            "frequency_penalty": null,
-            "presence_penalty": null,
-            "repetition_penalty": null
-          },
-          "default_order": [
-            "google-vertex",
-            "google-ai-studio"
-          ],
-          "quick_start_example_type": "reasoning",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "~google/gemini-helium-latest",
-        "model_variant_permaslug": "~google/gemini-helium-latest",
-        "adapter_name": "GoogleVertexGeminiAdapter",
-        "provider_name": "Google",
-        "provider_info": {
-          "name": "Google",
-          "displayName": "Google Vertex",
-          "slug": "google-vertex",
-          "baseUrl": "not_used",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": true,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://cloud.google.com/terms/",
-            "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-            "requiresUserIDs": true
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "GoogleVertexGeminiAdapter",
-          "statusPageUrl": "https://status.cloud.google.com/products/sdXM79fz1FS6ekNpu37K/history",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/google-vertex.svg?v=6d7a5327",
-            "monoUrl": "/images/icons/brands/google-vertex-mono.svg?v=b8d73631"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "gemini"
-        },
-        "provider_permaslug": "google-vertex",
-        "provider_display_name": "Google Vertex",
-        "provider_slug": "google-vertex/global",
-        "derived_service_tier": null,
-        "provider_model_id": "gemini-helium",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 65536,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "seed",
-          "response_format",
-          "tools",
-          "tool_choice",
-          "structured_outputs",
-          "stop"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -17188,8 +17544,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "dad71cc1-8f9b-41ba-8f5a-ab5c087cdfcf",
-        "name": "Ornn | deepseek/deepseek-v4.1-flash-20261214",
+        "id": "7dcea877-6582-4788-b7ce-e366f7160407",
+        "name": "PrimaLabs | deepseek/deepseek-v4.1-flash-20261214",
         "context_length": 1048576,
         "model": {
           "slug": "deepseek/deepseek-v4.1-flash-1214",
@@ -17273,13 +17629,13 @@
         },
         "model_variant_slug": "deepseek/deepseek-v4.1-flash-1214",
         "model_variant_permaslug": "deepseek/deepseek-v4.1-flash-20261214",
-        "adapter_name": "OrnnAdapter",
-        "provider_name": "Ornn",
+        "adapter_name": "OpenAIAdapter",
+        "provider_name": "PrimaLabs",
         "provider_info": {
-          "name": "Ornn",
-          "displayName": "Ornn",
-          "slug": "ornn",
-          "baseUrl": "https://serve.ornn.com/v1",
+          "name": "PrimaLabs",
+          "displayName": "PrimaLabs",
+          "slug": "primalabs",
+          "baseUrl": "https://api.primalabs.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -17288,8 +17644,8 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://ornn.com/terms-of-use",
-            "privacyPolicyURL": "https://ornn.com/privacy-policy",
+            "termsOfServiceURL": "https://www.primalabs.ai/terms",
+            "privacyPolicyURL": "https://www.primalabs.ai/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
@@ -17298,35 +17654,42 @@
           "isAbortable": false,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "OrnnAdapter",
-          "statusPageUrl": "https://status.ornn.com",
+          "adapterName": "OpenAIAdapter",
+          "statusPageUrl": "https://status.primalabs.ai/",
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "favicon",
-            "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://trust.ornn.com&size=256"
+            "kind": "registry",
+            "treatment": "mono",
+            "url": "/images/icons/brands/primalabs.svg?v=90a0abef",
+            "monoUrl": "/images/icons/brands/primalabs.svg?v=90a0abef"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_extended"
         },
-        "provider_permaslug": "ornn",
-        "provider_display_name": "Ornn",
-        "provider_slug": "ornn/fp8",
+        "provider_permaslug": "primalabs",
+        "provider_display_name": "PrimaLabs",
+        "provider_slug": "primalabs/mxfp4",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek/deepseek-v4.1-flash-1214",
-        "quantization": "fp8",
+        "provider_model_id": "primalabs-ai/DeepSeek-V4.1-Flash-1214-openrouter",
+        "quantization": "mxfp4",
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 262144,
+        "max_completion_tokens": 1048576,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
+          "temperature",
+          "top_p",
+          "frequency_penalty",
+          "presence_penalty",
+          "stop",
+          "seed",
           "max_tokens",
           "response_format",
           "structured_outputs",
@@ -17345,33 +17708,33 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://ornn.com/terms-of-use",
-          "privacyPolicyURL": "https://ornn.com/privacy-policy"
+          "termsOfServiceURL": "https://www.primalabs.ai/terms",
+          "privacyPolicyURL": "https://www.primalabs.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.000000013",
-          "completion": "0.00000021",
-          "input_cache_read": "0.000000006",
+          "prompt": "0.00000002",
+          "completion": "0.0000001",
+          "input_cache_read": "0.000000018",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000013",
+              "price": "0.00000002",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000021",
+              "price": "0.0000001",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000006",
+              "price": "0.000000018",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -17382,21 +17745,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000013",
+            "price": "0.00000002",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000021",
+            "price": "0.0000001",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000006",
+            "price": "0.000000018",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -17435,7 +17798,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-19T02:06:15.182Z",
+        "created_at": "2026-12-15T05:11:14.731Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -17696,22 +18059,22 @@
           "privacyPolicyURL": "https://morphllm.com/privacy"
         },
         "pricing": {
-          "prompt": "0.000000027",
-          "completion": "0.000000159",
+          "prompt": "0.00000003",
+          "completion": "0.000000176",
           "input_cache_read": "0.000000001",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000027",
+              "price": "0.00000003",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000159",
+              "price": "0.000000176",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -17729,14 +18092,14 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000027",
+            "price": "0.00000003",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000159",
+            "price": "0.000000176",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -29285,29 +29648,29 @@
           "requiresUserIDs": true
         },
         "pricing": {
-          "prompt": "0.00000018",
-          "completion": "0.000003",
-          "input_cache_read": "0.00000018",
+          "prompt": "0.00000024",
+          "completion": "0.000002",
+          "input_cache_read": "0.00000024",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000018",
+              "price": "0.00000024",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000003",
+              "price": "0.000002",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000018",
+              "price": "0.00000024",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -29318,21 +29681,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000018",
+            "price": "0.00000024",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000003",
+            "price": "0.000002",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000018",
+            "price": "0.00000024",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -30812,7 +31175,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-30T22:36:07.113Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -46902,7 +47265,7 @@
           "name": "Alibaba",
           "displayName": "Alibaba Cloud Int.",
           "slug": "alibaba",
-          "baseUrl": "https://llm-6nbyml54yaaqvdb9.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+          "baseUrl": "https://dashscope-us.aliyuncs.com/compatible-mode/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -46948,7 +47311,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": null,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 131072,
         "max_tokens_per_image": 0,
         "supported_parameters": [
@@ -73319,8 +73682,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "c23050de-e072-4c61-81a5-df71513dd477",
-        "name": "ModelRun | minimax/minimax-m3.1-flash-20261019",
+        "id": "24b59984-feca-418b-9b78-5e6d4a39724c",
+        "name": "Minimax | minimax/minimax-m3.1-flash-20261019",
         "context_length": 1048576,
         "model": {
           "slug": "minimax/minimax-m3.1-flash",
@@ -73406,13 +73769,475 @@
         },
         "model_variant_slug": "minimax/minimax-m3.1-flash",
         "model_variant_permaslug": "minimax/minimax-m3.1-flash-20261019",
-        "adapter_name": "ModelRunAdapter",
-        "provider_name": "ModelRun",
+        "adapter_name": "MinimaxAdapter",
+        "provider_name": "Minimax",
         "provider_info": {
-          "name": "ModelRun",
-          "displayName": "ModelRun [by Modular]",
-          "slug": "modelrun",
-          "baseUrl": "https://api-global.modular.com/v1",
+          "name": "Minimax",
+          "displayName": "MiniMax",
+          "slug": "minimax",
+          "baseUrl": "https://api.minimaxi.chat/v1",
+          "dataPolicy": {
+            "training": false,
+            "trainingOpenRouter": false,
+            "retainsPrompts": true,
+            "canPublish": false,
+            "safetyRetention": false,
+            "verifiedZdr": false,
+            "hasRecordedPolicy": true,
+            "termsOfServiceURL": "https://www.minimax.io/platform/protocol/terms-of-service",
+            "privacyPolicyURL": "https://www.minimax.io/platform/protocol/privacy-policy",
+            "requiresUserIDs": false
+          },
+          "headquarters": "SG",
+          "datacenters": [
+            "US"
+          ],
+          "hasChatCompletions": true,
+          "hasCompletions": false,
+          "isAbortable": false,
+          "moderationRequired": false,
+          "requiredAttestationTypes": [],
+          "adapterName": "MinimaxAdapter",
+          "statusPageUrl": null,
+          "byokEnabled": true,
+          "isByokOnly": false,
+          "isPrivate": false,
+          "isProvisional": true,
+          "icon": {
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://minimaxi.com&size=256"
+          },
+          "sendClientIp": false,
+          "pricingStrategy": "openai_extended"
+        },
+        "provider_permaslug": "minimax",
+        "provider_display_name": "MiniMax",
+        "provider_slug": "minimax",
+        "derived_service_tier": null,
+        "provider_model_id": "MiniMax-M3.1-Flash",
+        "quantization": "unknown",
+        "variant": "standard",
+        "is_free": false,
+        "can_abort": false,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 524288,
+        "max_tokens_per_image": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "tools",
+          "tool_choice",
+          "response_format",
+          "reasoning_effort"
+        ],
+        "excluded_parameters": [],
+        "is_byok": false,
+        "moderation_required": false,
+        "data_policy": {
+          "training": false,
+          "trainingOpenRouter": false,
+          "retainsPrompts": true,
+          "canPublish": false,
+          "safetyRetention": false,
+          "verifiedZdr": false,
+          "termsOfServiceURL": "https://www.minimax.io/platform/protocol/terms-of-service",
+          "privacyPolicyURL": "https://www.minimax.io/platform/protocol/privacy-policy"
+        },
+        "pricing": {
+          "prompt": "0.000000075",
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075",
+          "discount": 0,
+          "overrides": [
+            {
+              "utc_start": 1500,
+              "utc_end": 100,
+              "prompt": "0.000000075",
+              "completion": "0.0000003",
+              "input_cache_read": "0.0000000075"
+            },
+            {
+              "utc_start": 100,
+              "utc_end": 1500,
+              "prompt": "0.00000015",
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000015"
+            }
+          ],
+          "display_pricing": [
+            {
+              "kind": "token",
+              "sku_label": "Input Price",
+              "price": "0.000000075",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens",
+              "tiers": [
+                {
+                  "sku_label": "Off-peak",
+                  "price": "0.000000075"
+                },
+                {
+                  "sku_label": "Peak",
+                  "price": "0.00000015"
+                }
+              ]
+            },
+            {
+              "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.0000003",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens",
+              "tiers": [
+                {
+                  "sku_label": "Off-peak",
+                  "price": "0.0000003"
+                },
+                {
+                  "sku_label": "Peak",
+                  "price": "0.0000006"
+                }
+              ]
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.0000000075",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens",
+              "tiers": [
+                {
+                  "sku_label": "Off-peak",
+                  "price": "0.0000000075"
+                },
+                {
+                  "sku_label": "Peak",
+                  "price": "0.000000015"
+                }
+              ]
+            },
+            {
+              "kind": "schedule",
+              "sku_label": "Off-peak Hours",
+              "price": "0",
+              "displayMultiplier": 1,
+              "unitLabel": "",
+              "scheduleWindows": [
+                {
+                  "utc_start": 1500,
+                  "utc_end": 100
+                }
+              ]
+            },
+            {
+              "kind": "schedule",
+              "sku_label": "Peak Hours",
+              "price": "0",
+              "displayMultiplier": 1,
+              "unitLabel": "",
+              "scheduleWindows": [
+                {
+                  "utc_start": 100,
+                  "utc_end": 1500
+                }
+              ]
+            }
+          ]
+        },
+        "server_tool_costs_discount_exempt": true,
+        "display_pricing": [
+          {
+            "kind": "token",
+            "sku_label": "Input Price",
+            "price": "0.000000075",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens",
+            "tiers": [
+              {
+                "sku_label": "Off-peak",
+                "price": "0.000000075"
+              },
+              {
+                "sku_label": "Peak",
+                "price": "0.00000015"
+              }
+            ]
+          },
+          {
+            "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.0000003",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens",
+            "tiers": [
+              {
+                "sku_label": "Off-peak",
+                "price": "0.0000003"
+              },
+              {
+                "sku_label": "Peak",
+                "price": "0.0000006"
+              }
+            ]
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.0000000075",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens",
+            "tiers": [
+              {
+                "sku_label": "Off-peak",
+                "price": "0.0000000075"
+              },
+              {
+                "sku_label": "Peak",
+                "price": "0.000000015"
+              }
+            ]
+          },
+          {
+            "kind": "schedule",
+            "sku_label": "Off-peak Hours",
+            "price": "0",
+            "displayMultiplier": 1,
+            "unitLabel": "",
+            "scheduleWindows": [
+              {
+                "utc_start": 1500,
+                "utc_end": 100
+              }
+            ]
+          },
+          {
+            "kind": "schedule",
+            "sku_label": "Peak Hours",
+            "price": "0",
+            "displayMultiplier": 1,
+            "unitLabel": "",
+            "scheduleWindows": [
+              {
+                "utc_start": 100,
+                "utc_end": 1500
+              }
+            ]
+          }
+        ],
+        "is_pricing_unresolved": false,
+        "is_hidden": false,
+        "is_private": false,
+        "is_byok_only": false,
+        "is_provisional": true,
+        "is_deranked": false,
+        "is_disabled": false,
+        "is_hipaa_eligible": false,
+        "supports_tool_parameters": true,
+        "supports_reasoning": true,
+        "supports_multipart": true,
+        "limit_rpm": null,
+        "limit_rpd": null,
+        "has_completions": false,
+        "has_chat_completions": true,
+        "features": {
+          "supports_tool_choice": {
+            "literal_none": false,
+            "literal_auto": true,
+            "literal_required": false,
+            "type_function": false
+          }
+        },
+        "supported_video_parameters": null,
+        "supported_image_parameters": null,
+        "supported_stt_parameters": null,
+        "supported_tts_output_parameters": null,
+        "supported_parameter_descriptors": null,
+        "provider_region": null,
+        "declared_region": null,
+        "deprecation_date": null,
+        "discount_to_user": 0,
+        "allowed_passthrough_parameters": [],
+        "required_attestation_types": [],
+        "created_at": "2026-10-22T13:10:07.533Z",
+        "status": 0
+      },
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "deepseek/deepseek-v4.1-flash-1017",
+      "hf_slug": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "updated_at": "2026-10-17T08:27:38.840Z",
+      "created_at": "2026-10-17T08:27:04.046Z",
+      "hf_updated_at": null,
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
+      "short_name": "DeepSeek V4.1 Flash 1017 (batch)",
+      "author": "deepseek",
+      "author_display_name": "DeepSeek",
+      "author_icon_uri": null,
+      "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on output from a 552B-parameter backbone, an asymmetric split that keeps per-token compute low relative to the model's total size. Image understanding is native to the architecture, with visual and text embeddings trained jointly from the start of pre-training rather than added afterward as in the earlier experimental [V4 Flash Vision Exp](https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp).\n\nIt is suited for coding, terminal, and computer-use agents, along with long-horizon tasks that must run to completion across many steps and long-context analysis. Compressed KV caching cuts cache memory to roughly a quarter of the previous Flash generation, significantly reducing costs on agentic workloads. DeepSeek positions it as the cost-efficient tier of the V4.1 family and reports that it exceeds [V4 Pro](https://openrouter.ai/deepseek/deepseek-v4-pro-0813) on performance, speed, and task completion time.",
+      "model_version_group_id": "3786fc1c-4a67-4934-bd3f-ab4f98a63a72",
+      "context_length": 1048576,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "DeepSeek",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "deepseek/deepseek-v4.1-flash-20261017",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": "<think>",
+        "end_token": "</think>",
+        "is_mandatory_reasoning": false,
+        "supports_reasoning_effort": true,
+        "supported_reasoning_efforts": [
+          "high",
+          "max",
+          "low"
+        ],
+        "default_reasoning_effort": "high",
+        "default_reasoning_enabled": true,
+        "reasoning_return_mechanism": "reasoning-content"
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": "<think>",
+          "end_token": "</think>",
+          "is_mandatory_reasoning": false,
+          "supports_reasoning_effort": true,
+          "supported_reasoning_efforts": [
+            "high",
+            "max",
+            "low"
+          ],
+          "default_reasoning_effort": "high",
+          "default_reasoning_enabled": true,
+          "reasoning_return_mechanism": "reasoning-content"
+        },
+        "chat_template_config": {}
+      },
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": "reasoning",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": true,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": {
+        "id": "e2f89065-85d8-483c-b683-c4736d8bb8ab",
+        "name": "Together | deepseek/deepseek-v4.1-flash-20261017:batch",
+        "context_length": 1048576,
+        "model": {
+          "slug": "deepseek/deepseek-v4.1-flash-1017",
+          "hf_slug": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "updated_at": "2026-10-17T08:27:38.840711+00:00",
+          "created_at": "2026-10-17T08:27:04.046+00:00",
+          "hf_updated_at": null,
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+          "short_name": "DeepSeek V4.1 Flash 1017",
+          "author": "deepseek",
+          "author_display_name": "DeepSeek",
+          "author_icon_uri": null,
+          "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on output from a 552B-parameter backbone, an asymmetric split that keeps per-token compute low relative to the model's total size. Image understanding is native to the architecture, with visual and text embeddings trained jointly from the start of pre-training rather than added afterward as in the earlier experimental [V4 Flash Vision Exp](https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp).\n\nIt is suited for coding, terminal, and computer-use agents, along with long-horizon tasks that must run to completion across many steps and long-context analysis. Compressed KV caching cuts cache memory to roughly a quarter of the previous Flash generation, significantly reducing costs on agentic workloads. DeepSeek positions it as the cost-efficient tier of the V4.1 family and reports that it exceeds [V4 Pro](https://openrouter.ai/deepseek/deepseek-v4-pro-0813) on performance, speed, and task completion time.",
+          "model_version_group_id": "3786fc1c-4a67-4934-bd3f-ab4f98a63a72",
+          "context_length": 1048576,
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "has_text_output": true,
+          "group": "DeepSeek",
+          "instruct_type": null,
+          "default_system": null,
+          "default_stops": [],
+          "hidden": false,
+          "router": null,
+          "warning_message": null,
+          "promotion_message": null,
+          "routing_error_message": null,
+          "required_attestation_types": [],
+          "is_private": false,
+          "permaslug": "deepseek/deepseek-v4.1-flash-20261017",
+          "supports_reasoning": true,
+          "reasoning_config": {
+            "start_token": "<think>",
+            "end_token": "</think>",
+            "is_mandatory_reasoning": false,
+            "supports_reasoning_effort": true,
+            "supported_reasoning_efforts": [
+              "high",
+              "max",
+              "low"
+            ],
+            "default_reasoning_effort": "high",
+            "default_reasoning_enabled": true,
+            "reasoning_return_mechanism": "reasoning-content"
+          },
+          "features": {
+            "reasoning_config": {
+              "start_token": "<think>",
+              "end_token": "</think>",
+              "is_mandatory_reasoning": false,
+              "supports_reasoning_effort": true,
+              "supported_reasoning_efforts": [
+                "high",
+                "max",
+                "low"
+              ],
+              "default_reasoning_effort": "high",
+              "default_reasoning_enabled": true,
+              "reasoning_return_mechanism": "reasoning-content"
+            },
+            "chat_template_config": {}
+          },
+          "default_parameters": {},
+          "default_order": [],
+          "quick_start_example_type": "reasoning",
+          "previews_by_modality": {},
+          "preview_thumbnail_url": null,
+          "preview_audio": null,
+          "author_flagship_modalities": [],
+          "is_trainable_text": true,
+          "is_trainable_image": null,
+          "knowledge_cutoff": null,
+          "limit_rpm": null,
+          "limit_rpd": null
+        },
+        "model_variant_slug": "deepseek/deepseek-v4.1-flash-1017:batch",
+        "model_variant_permaslug": "deepseek/deepseek-v4.1-flash-20261017:batch",
+        "adapter_name": "TogetherBatchAdapter",
+        "provider_name": "Together",
+        "provider_info": {
+          "name": "Together",
+          "displayName": "Together",
+          "slug": "together",
+          "baseUrl": "https://api-inference.together.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -73421,60 +74246,62 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.modular.com/legal/terms",
-            "privacyPolicyURL": "https://www.modular.com/legal/privacy",
+            "termsOfServiceURL": "https://www.together.ai/terms-of-service",
+            "privacyPolicyURL": "https://www.together.ai/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
-          "datacenters": [
-            "US"
-          ],
           "hasChatCompletions": true,
           "hasCompletions": true,
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "ModelRunAdapter",
-          "statusPageUrl": null,
-          "byokEnabled": false,
+          "adapterName": "TogetherBatchAdapter",
+          "statusPageUrl": "https://status.together.ai/",
+          "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
-            "treatment": "mono",
-            "url": "/images/icons/brands/modular.svg?v=d0399d79",
-            "monoUrl": "/images/icons/brands/modular.svg?v=d0399d79"
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.together.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions"
         },
-        "provider_permaslug": "modelrun",
-        "provider_display_name": "ModelRun [by Modular]",
-        "provider_slug": "modelrun/fp4",
+        "provider_permaslug": "together",
+        "provider_display_name": "Together",
+        "provider_slug": "together",
         "derived_service_tier": null,
-        "provider_model_id": "MiniMaxAI/MiniMax-M3.1-Flash",
-        "quantization": "fp4",
-        "variant": "standard",
+        "provider_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "quantization": "unknown",
+        "variant": "batch",
         "is_free": false,
         "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 1048576,
+        "max_completion_tokens": null,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
           "max_tokens",
           "temperature",
-          "presence_penalty",
-          "repetition_penalty",
-          "frequency_penalty",
-          "stop",
           "top_p",
+          "stop",
+          "frequency_penalty",
+          "presence_penalty",
+          "top_k",
+          "repetition_penalty",
+          "logit_bias",
+          "min_p",
+          "response_format",
           "structured_outputs",
           "tools",
           "tool_choice",
-          "response_format"
+          "logprobs",
+          "top_logprobs",
+          "strict_tool_schemas"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -73482,37 +74309,38 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": false,
+          "retainsPrompts": true,
+          "retentionDays": 30,
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.modular.com/legal/terms",
-          "privacyPolicyURL": "https://www.modular.com/legal/privacy"
+          "termsOfServiceURL": "https://www.together.ai/terms-of-service",
+          "privacyPolicyURL": "https://www.together.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.00000009",
-          "completion": "0.00000045",
-          "input_cache_read": "0.0000000075",
+          "prompt": "0.000000035",
+          "completion": "0.000000149",
+          "input_cache_read": "0.0000000029",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000009",
+              "price": "0.000000035",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000045",
+              "price": "0.000000149",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.0000000075",
+              "price": "0.0000000029",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -73523,21 +74351,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000009",
+            "price": "0.000000035",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000045",
+            "price": "0.000000149",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.0000000075",
+            "price": "0.0000000029",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -73558,8 +74386,6 @@
         "has_completions": true,
         "has_chat_completions": true,
         "features": {
-          "supports_base64_video_input": false,
-          "supports_video_urls": false,
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
@@ -73576,16 +74402,9 @@
         "declared_region": null,
         "deprecation_date": null,
         "discount_to_user": 0,
-        "allowed_passthrough_parameters": [
-          "frequency_penalty",
-          "presence_penalty",
-          "repetition_penalty",
-          "response_format",
-          "tool_choice",
-          "top_k"
-        ],
+        "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-10-23T02:56:45.304Z",
+        "created_at": "2026-11-13T21:15:10.858Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -73929,348 +74748,6 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-25T07:06:01.967Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "deepseek/deepseek-v4.1-flash-1017",
-      "hf_slug": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "updated_at": "2026-10-17T08:27:38.840Z",
-      "created_at": "2026-10-17T08:27:04.046Z",
-      "hf_updated_at": null,
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
-      "short_name": "DeepSeek V4.1 Flash 1017 (batch)",
-      "author": "deepseek",
-      "author_display_name": "DeepSeek",
-      "author_icon_uri": null,
-      "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on output from a 552B-parameter backbone, an asymmetric split that keeps per-token compute low relative to the model's total size. Image understanding is native to the architecture, with visual and text embeddings trained jointly from the start of pre-training rather than added afterward as in the earlier experimental [V4 Flash Vision Exp](https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp).\n\nIt is suited for coding, terminal, and computer-use agents, along with long-horizon tasks that must run to completion across many steps and long-context analysis. Compressed KV caching cuts cache memory to roughly a quarter of the previous Flash generation, significantly reducing costs on agentic workloads. DeepSeek positions it as the cost-efficient tier of the V4.1 family and reports that it exceeds [V4 Pro](https://openrouter.ai/deepseek/deepseek-v4-pro-0813) on performance, speed, and task completion time.",
-      "model_version_group_id": "3786fc1c-4a67-4934-bd3f-ab4f98a63a72",
-      "context_length": 1048576,
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "DeepSeek",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "deepseek/deepseek-v4.1-flash-20261017",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": "<think>",
-        "end_token": "</think>",
-        "is_mandatory_reasoning": false,
-        "supports_reasoning_effort": true,
-        "supported_reasoning_efforts": [
-          "high",
-          "max",
-          "low"
-        ],
-        "default_reasoning_effort": "high",
-        "default_reasoning_enabled": true,
-        "reasoning_return_mechanism": "reasoning-content"
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": "<think>",
-          "end_token": "</think>",
-          "is_mandatory_reasoning": false,
-          "supports_reasoning_effort": true,
-          "supported_reasoning_efforts": [
-            "high",
-            "max",
-            "low"
-          ],
-          "default_reasoning_effort": "high",
-          "default_reasoning_enabled": true,
-          "reasoning_return_mechanism": "reasoning-content"
-        },
-        "chat_template_config": {}
-      },
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": "reasoning",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": true,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "e2f89065-85d8-483c-b683-c4736d8bb8ab",
-        "name": "Together | deepseek/deepseek-v4.1-flash-20261017:batch",
-        "context_length": 1048576,
-        "model": {
-          "slug": "deepseek/deepseek-v4.1-flash-1017",
-          "hf_slug": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-          "updated_at": "2026-10-17T08:27:38.840711+00:00",
-          "created_at": "2026-10-17T08:27:04.046+00:00",
-          "hf_updated_at": null,
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-          "short_name": "DeepSeek V4.1 Flash 1017",
-          "author": "deepseek",
-          "author_display_name": "DeepSeek",
-          "author_icon_uri": null,
-          "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on output from a 552B-parameter backbone, an asymmetric split that keeps per-token compute low relative to the model's total size. Image understanding is native to the architecture, with visual and text embeddings trained jointly from the start of pre-training rather than added afterward as in the earlier experimental [V4 Flash Vision Exp](https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp).\n\nIt is suited for coding, terminal, and computer-use agents, along with long-horizon tasks that must run to completion across many steps and long-context analysis. Compressed KV caching cuts cache memory to roughly a quarter of the previous Flash generation, significantly reducing costs on agentic workloads. DeepSeek positions it as the cost-efficient tier of the V4.1 family and reports that it exceeds [V4 Pro](https://openrouter.ai/deepseek/deepseek-v4-pro-0813) on performance, speed, and task completion time.",
-          "model_version_group_id": "3786fc1c-4a67-4934-bd3f-ab4f98a63a72",
-          "context_length": 1048576,
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "DeepSeek",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "deepseek/deepseek-v4.1-flash-20261017",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": "<think>",
-            "end_token": "</think>",
-            "is_mandatory_reasoning": false,
-            "supports_reasoning_effort": true,
-            "supported_reasoning_efforts": [
-              "high",
-              "max",
-              "low"
-            ],
-            "default_reasoning_effort": "high",
-            "default_reasoning_enabled": true,
-            "reasoning_return_mechanism": "reasoning-content"
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": "<think>",
-              "end_token": "</think>",
-              "is_mandatory_reasoning": false,
-              "supports_reasoning_effort": true,
-              "supported_reasoning_efforts": [
-                "high",
-                "max",
-                "low"
-              ],
-              "default_reasoning_effort": "high",
-              "default_reasoning_enabled": true,
-              "reasoning_return_mechanism": "reasoning-content"
-            },
-            "chat_template_config": {}
-          },
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": "reasoning",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": true,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "deepseek/deepseek-v4.1-flash-1017:batch",
-        "model_variant_permaslug": "deepseek/deepseek-v4.1-flash-20261017:batch",
-        "adapter_name": "TogetherBatchAdapter",
-        "provider_name": "Together",
-        "provider_info": {
-          "name": "Together",
-          "displayName": "Together",
-          "slug": "together",
-          "baseUrl": "https://api-inference.together.ai/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.together.ai/terms-of-service",
-            "privacyPolicyURL": "https://www.together.ai/privacy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": true,
-          "isAbortable": true,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "TogetherBatchAdapter",
-          "statusPageUrl": "https://status.together.ai/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "favicon",
-            "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.together.ai&size=256"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "openai_chat_completions"
-        },
-        "provider_permaslug": "together",
-        "provider_display_name": "Together",
-        "provider_slug": "together",
-        "derived_service_tier": null,
-        "provider_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-        "quantization": "unknown",
-        "variant": "batch",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": null,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "top_k",
-          "repetition_penalty",
-          "logit_bias",
-          "min_p",
-          "response_format",
-          "structured_outputs",
-          "tools",
-          "tool_choice",
-          "logprobs",
-          "top_logprobs",
-          "strict_tool_schemas"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": true,
-          "retentionDays": 30,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.together.ai/terms-of-service",
-          "privacyPolicyURL": "https://www.together.ai/privacy"
-        },
-        "pricing": {
-          "prompt": "0.000000035",
-          "completion": "0.000000149",
-          "input_cache_read": "0.0000000029",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.000000035",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.000000149",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.0000000029",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.000000035",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.000000149",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.0000000029",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": true,
-        "has_chat_completions": true,
-        "features": {
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-11-13T21:15:10.858Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -79400,7 +79877,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-21T00:56:17.755Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -82950,7 +83427,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-28T18:15:02.752Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -83297,7 +83774,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-21T17:33:48.606Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -89646,7 +90123,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-12T19:23:44.571Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -110561,8 +111038,8 @@
       "limit_rpd": null,
       "endpoint": {
         "id": "tilde-latest-~deepseek/deepseek-pro-latest",
-        "name": "DeepSeek | deepseek/deepseek-v4-pro-20260813",
-        "context_length": 1048576,
+        "name": "Alibaba | deepseek/deepseek-v4-pro-20260813",
+        "context_length": 1000000,
         "model": {
           "slug": "~deepseek/deepseek-pro-latest",
           "hf_slug": null,
@@ -110644,55 +111121,58 @@
         },
         "model_variant_slug": "~deepseek/deepseek-pro-latest",
         "model_variant_permaslug": "~deepseek/deepseek-pro-latest",
-        "adapter_name": "DeepSeekAdapter",
-        "provider_name": "DeepSeek",
+        "adapter_name": "AlibabaAdapter",
+        "provider_name": "Alibaba",
         "provider_info": {
-          "name": "DeepSeek",
-          "displayName": "DeepSeek",
-          "slug": "deepseek",
-          "baseUrl": "https://api.deepseek.com/beta",
+          "name": "Alibaba",
+          "displayName": "Alibaba Cloud Int.",
+          "slug": "alibaba",
+          "baseUrl": "https://llm-6nbyml54yaaqvdb9.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
           "dataPolicy": {
-            "training": true,
+            "training": false,
             "trainingOpenRouter": false,
             "retainsPrompts": true,
+            "retentionDays": 30,
             "canPublish": false,
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://chat.deepseek.com/downloads/DeepSeek%20Terms%20of%20Use.html",
-            "privacyPolicyURL": "https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html",
+            "termsOfServiceURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+            "privacyPolicyURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
             "requiresUserIDs": false
           },
-          "headquarters": "CN",
+          "headquarters": "SG",
+          "datacenters": [
+            "SG"
+          ],
           "hasChatCompletions": true,
           "hasCompletions": true,
-          "isAbortable": true,
+          "isAbortable": false,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "DeepSeekAdapter",
-          "statusPageUrl": "https://status.deepseek.com/",
+          "adapterName": "AlibabaAdapter",
+          "statusPageUrl": "https://status.alibabacloud.com/",
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
+            "kind": "favicon",
             "treatment": "color",
-            "url": "/images/icons/brands/deepseek.svg?v=0a47d55e",
-            "monoUrl": "/images/icons/brands/deepseek-mono.svg?v=da7ea009"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.alibabacloud.com&size=256"
           },
           "sendClientIp": false,
-          "pricingStrategy": "deepseek"
+          "pricingStrategy": "openai_extended"
         },
-        "provider_permaslug": "deepseek",
-        "provider_display_name": "DeepSeek",
-        "provider_slug": "deepseek",
+        "provider_permaslug": "alibaba",
+        "provider_display_name": "Alibaba Cloud Int.",
+        "provider_slug": "alibaba",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek-v4-pro",
+        "provider_model_id": "deepseek-v4-pro-0813",
         "quantization": "unknown",
         "variant": "standard",
         "is_free": false,
-        "can_abort": true,
+        "can_abort": false,
         "max_prompt_tokens": null,
         "max_completion_tokens": 393216,
         "max_tokens_per_image": null,
@@ -110702,38 +111182,39 @@
           "max_tokens",
           "temperature",
           "top_p",
-          "stop",
-          "frequency_penalty",
+          "seed",
           "presence_penalty",
-          "logprobs",
-          "top_logprobs",
-          "tools",
-          "tool_choice",
           "response_format",
           "top_k",
+          "frequency_penalty",
+          "stop",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "logprobs",
+          "top_logprobs",
           "min_p",
           "repetition_penalty",
-          "seed",
-          "logit_bias",
-          "structured_outputs"
+          "logit_bias"
         ],
         "excluded_parameters": [],
         "is_byok": false,
         "moderation_required": false,
         "data_policy": {
-          "training": true,
+          "training": false,
           "trainingOpenRouter": false,
           "retainsPrompts": true,
+          "retentionDays": 30,
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://chat.deepseek.com/downloads/DeepSeek%20Terms%20of%20Use.html",
-          "privacyPolicyURL": "https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html"
+          "termsOfServiceURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+          "privacyPolicyURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy"
         },
         "pricing": {
-          "prompt": "0.00000066",
-          "completion": "0.00000198",
-          "input_cache_read": "0.000000022",
+          "prompt": "0.0000005808",
+          "completion": "0.0000017424",
+          "input_cache_read": "0.00000005808",
           "discount": 0,
           "overrides": [
             {
@@ -110741,9 +111222,9 @@
                 "saturday",
                 "sunday"
               ],
-              "prompt": "0.00000066",
-              "completion": "0.00000198",
-              "input_cache_read": "0.000000022"
+              "prompt": "0.0000005808",
+              "completion": "0.0000017424",
+              "input_cache_read": "0.00000005808"
             },
             {
               "utc_days": [
@@ -110755,9 +111236,9 @@
               ],
               "utc_start": 0,
               "utc_end": 100,
-              "prompt": "0.00000066",
-              "completion": "0.00000198",
-              "input_cache_read": "0.000000022"
+              "prompt": "0.0000005808",
+              "completion": "0.0000017424",
+              "input_cache_read": "0.00000005808"
             },
             {
               "utc_days": [
@@ -110769,9 +111250,9 @@
               ],
               "utc_start": 100,
               "utc_end": 400,
-              "prompt": "0.00000132",
-              "completion": "0.00000396",
-              "input_cache_read": "0.000000044"
+              "prompt": "0.0000011616",
+              "completion": "0.0000034848",
+              "input_cache_read": "0.00000011616"
             },
             {
               "utc_days": [
@@ -110783,9 +111264,9 @@
               ],
               "utc_start": 400,
               "utc_end": 600,
-              "prompt": "0.00000066",
-              "completion": "0.00000198",
-              "input_cache_read": "0.000000022"
+              "prompt": "0.0000005808",
+              "completion": "0.0000017424",
+              "input_cache_read": "0.00000005808"
             },
             {
               "utc_days": [
@@ -110797,9 +111278,9 @@
               ],
               "utc_start": 600,
               "utc_end": 1000,
-              "prompt": "0.00000132",
-              "completion": "0.00000396",
-              "input_cache_read": "0.000000044"
+              "prompt": "0.0000011616",
+              "completion": "0.0000034848",
+              "input_cache_read": "0.00000011616"
             },
             {
               "utc_days": [
@@ -110811,60 +111292,60 @@
               ],
               "utc_start": 1000,
               "utc_end": 0,
-              "prompt": "0.00000066",
-              "completion": "0.00000198",
-              "input_cache_read": "0.000000022"
+              "prompt": "0.0000005808",
+              "completion": "0.0000017424",
+              "input_cache_read": "0.00000005808"
             }
           ],
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000066",
+              "price": "0.0000005808",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens",
               "tiers": [
                 {
                   "sku_label": "Off-peak",
-                  "price": "0.00000066"
+                  "price": "0.0000005808"
                 },
                 {
                   "sku_label": "Peak",
-                  "price": "0.00000132"
+                  "price": "0.0000011616"
                 }
               ]
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000198",
+              "price": "0.0000017424",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens",
               "tiers": [
                 {
                   "sku_label": "Off-peak",
-                  "price": "0.00000198"
+                  "price": "0.0000017424"
                 },
                 {
                   "sku_label": "Peak",
-                  "price": "0.00000396"
+                  "price": "0.0000034848"
                 }
               ]
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000022",
+              "price": "0.00000005808",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens",
               "tiers": [
                 {
                   "sku_label": "Off-peak",
-                  "price": "0.000000022"
+                  "price": "0.00000005808"
                 },
                 {
                   "sku_label": "Peak",
-                  "price": "0.000000044"
+                  "price": "0.00000011616"
                 }
               ]
             },
@@ -110903,64 +111384,65 @@
               ],
               "scheduleExceptions": [
                 {
-                  "start_utc_day": 5,
-                  "start_utc_clock": 1600,
-                  "end_utc_day": 0,
-                  "end_utc_clock": 1600
+                  "start_utc_day": 6,
+                  "start_utc_clock": 0,
+                  "end_utc_day": 1,
+                  "end_utc_clock": 0
                 }
               ]
             }
           ]
         },
+        "server_tool_costs_discount_exempt": true,
         "display_pricing": [
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000066",
+            "price": "0.0000005808",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens",
             "tiers": [
               {
                 "sku_label": "Off-peak",
-                "price": "0.00000066"
+                "price": "0.0000005808"
               },
               {
                 "sku_label": "Peak",
-                "price": "0.00000132"
+                "price": "0.0000011616"
               }
             ]
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000198",
+            "price": "0.0000017424",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens",
             "tiers": [
               {
                 "sku_label": "Off-peak",
-                "price": "0.00000198"
+                "price": "0.0000017424"
               },
               {
                 "sku_label": "Peak",
-                "price": "0.00000396"
+                "price": "0.0000034848"
               }
             ]
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000022",
+            "price": "0.00000005808",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens",
             "tiers": [
               {
                 "sku_label": "Off-peak",
-                "price": "0.000000022"
+                "price": "0.00000005808"
               },
               {
                 "sku_label": "Peak",
-                "price": "0.000000044"
+                "price": "0.00000011616"
               }
             ]
           },
@@ -110999,10 +111481,10 @@
             ],
             "scheduleExceptions": [
               {
-                "start_utc_day": 5,
-                "start_utc_clock": 1600,
-                "end_utc_day": 0,
-                "end_utc_clock": 1600
+                "start_utc_day": 6,
+                "start_utc_clock": 0,
+                "end_utc_day": 1,
+                "end_utc_clock": 0
               }
             ]
           }
@@ -111020,10 +111502,9 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
-          "reasoning_return_mechanism": "reasoning-content",
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
@@ -111042,7 +111523,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-08-12T15:42:55.168Z",
+        "created_at": "2026-08-17T21:02:06.005Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -111129,7 +111610,7 @@
       "limit_rpd": null,
       "endpoint": {
         "id": "tilde-latest-~deepseek/deepseek-flash-latest",
-        "name": "Ornn | deepseek/deepseek-v4.1-flash-20261214",
+        "name": "PrimaLabs | deepseek/deepseek-v4.1-flash-20261214",
         "context_length": 1048576,
         "model": {
           "slug": "~deepseek/deepseek-flash-latest",
@@ -111213,13 +111694,13 @@
         },
         "model_variant_slug": "~deepseek/deepseek-flash-latest",
         "model_variant_permaslug": "~deepseek/deepseek-flash-latest",
-        "adapter_name": "OrnnAdapter",
-        "provider_name": "Ornn",
+        "adapter_name": "OpenAIAdapter",
+        "provider_name": "PrimaLabs",
         "provider_info": {
-          "name": "Ornn",
-          "displayName": "Ornn",
-          "slug": "ornn",
-          "baseUrl": "https://serve.ornn.com/v1",
+          "name": "PrimaLabs",
+          "displayName": "PrimaLabs",
+          "slug": "primalabs",
+          "baseUrl": "https://api.primalabs.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -111228,8 +111709,8 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://ornn.com/terms-of-use",
-            "privacyPolicyURL": "https://ornn.com/privacy-policy",
+            "termsOfServiceURL": "https://www.primalabs.ai/terms",
+            "privacyPolicyURL": "https://www.primalabs.ai/privacy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
@@ -111238,35 +111719,42 @@
           "isAbortable": false,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "OrnnAdapter",
-          "statusPageUrl": "https://status.ornn.com",
+          "adapterName": "OpenAIAdapter",
+          "statusPageUrl": "https://status.primalabs.ai/",
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "favicon",
-            "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://trust.ornn.com&size=256"
+            "kind": "registry",
+            "treatment": "mono",
+            "url": "/images/icons/brands/primalabs.svg?v=90a0abef",
+            "monoUrl": "/images/icons/brands/primalabs.svg?v=90a0abef"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_extended"
         },
-        "provider_permaslug": "ornn",
-        "provider_display_name": "Ornn",
-        "provider_slug": "ornn/fp8",
+        "provider_permaslug": "primalabs",
+        "provider_display_name": "PrimaLabs",
+        "provider_slug": "primalabs/mxfp4",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek/deepseek-v4.1-flash-1214",
-        "quantization": "fp8",
+        "provider_model_id": "primalabs-ai/DeepSeek-V4.1-Flash-1214-openrouter",
+        "quantization": "mxfp4",
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 262144,
+        "max_completion_tokens": 1048576,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
+          "temperature",
+          "top_p",
+          "frequency_penalty",
+          "presence_penalty",
+          "stop",
+          "seed",
           "max_tokens",
           "response_format",
           "structured_outputs",
@@ -111274,19 +111762,13 @@
           "tool_choice",
           "logprobs",
           "top_logprobs",
-          "temperature",
-          "top_p",
-          "frequency_penalty",
-          "presence_penalty",
-          "stop",
-          "seed",
           "top_k",
           "min_p",
           "logit_bias",
           "repetition_penalty",
           "parallel_tool_calls",
-          "reasoning_effort",
           "strict_tool_schemas",
+          "reasoning_effort",
           "max_completion_tokens"
         ],
         "excluded_parameters": [],
@@ -111299,33 +111781,33 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://ornn.com/terms-of-use",
-          "privacyPolicyURL": "https://ornn.com/privacy-policy"
+          "termsOfServiceURL": "https://www.primalabs.ai/terms",
+          "privacyPolicyURL": "https://www.primalabs.ai/privacy"
         },
         "pricing": {
-          "prompt": "0.000000013",
-          "completion": "0.00000021",
-          "input_cache_read": "0.000000006",
+          "prompt": "0.00000002",
+          "completion": "0.0000001",
+          "input_cache_read": "0.000000018",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000013",
+              "price": "0.00000002",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000021",
+              "price": "0.0000001",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000006",
+              "price": "0.000000018",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -111336,21 +111818,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000013",
+            "price": "0.00000002",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000021",
+            "price": "0.0000001",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000006",
+            "price": "0.000000018",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -111389,7 +111871,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-19T02:06:15.182Z",
+        "created_at": "2026-12-15T05:11:14.731Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -115540,346 +116022,6 @@
       "updated_at": "2026-09-14T15:19:10.881Z",
       "created_at": "2026-09-10T06:21:25.180Z",
       "hf_updated_at": null,
-      "name": "DeepSeek: DeepSeek V4.1 Flash",
-      "short_name": "DeepSeek V4.1 Flash",
-      "author": "deepseek",
-      "author_display_name": "DeepSeek",
-      "author_icon_uri": null,
-      "description": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on output from a 552B-parameter backbone, an asymmetric split that keeps per-token compute low relative to the model's total size. Image understanding is native to the architecture, with visual and text embeddings trained jointly from the start of pre-training rather than added afterward as in the earlier experimental [V4 Flash Vision Exp](https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp).\n\nIt is suited for coding, terminal, and computer-use agents, along with long-horizon tasks that must run to completion across many steps and long-context analysis. Compressed KV caching cuts cache memory to roughly a quarter of the previous Flash generation, significantly reducing costs on agentic workloads. DeepSeek positions it as the cost-efficient tier of the V4.1 family and reports that it exceeds [V4 Pro](https://openrouter.ai/deepseek/deepseek-v4-pro-0813) on performance, speed, and task completion time.",
-      "model_version_group_id": "3786fc1c-4a67-4934-bd3f-ab4f98a63a72",
-      "context_length": 1048576,
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "DeepSeek",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "deepseek/deepseek-v4.1-flash-20260910",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": "<think>",
-        "end_token": "</think>",
-        "is_mandatory_reasoning": false,
-        "supports_reasoning_effort": true,
-        "supported_reasoning_efforts": [
-          "high",
-          "max",
-          "low"
-        ],
-        "default_reasoning_effort": "high",
-        "default_reasoning_enabled": true,
-        "reasoning_return_mechanism": "reasoning-content"
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": "<think>",
-          "end_token": "</think>",
-          "is_mandatory_reasoning": false,
-          "supports_reasoning_effort": true,
-          "supported_reasoning_efforts": [
-            "high",
-            "max",
-            "low"
-          ],
-          "default_reasoning_effort": "high",
-          "default_reasoning_enabled": true,
-          "reasoning_return_mechanism": "reasoning-content"
-        },
-        "chat_template_config": {}
-      },
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": "reasoning",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": true,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": 0,
-      "limit_rpd": 0,
-      "endpoint": {
-        "id": "e60ec254-043a-4595-845a-8ffaa1de3d9a",
-        "name": "Wafer | deepseek/deepseek-v4.1-flash-20260910",
-        "context_length": 1048576,
-        "model": {
-          "slug": "deepseek/deepseek-v4.1-flash",
-          "hf_slug": "deepseek-ai/DeepSeek-V4.1-Flash",
-          "updated_at": "2026-09-14T15:19:10.881948+00:00",
-          "created_at": "2026-09-10T06:21:25.18+00:00",
-          "hf_updated_at": null,
-          "name": "DeepSeek: DeepSeek V4.1 Flash",
-          "short_name": "DeepSeek V4.1 Flash",
-          "author": "deepseek",
-          "author_display_name": "DeepSeek",
-          "author_icon_uri": null,
-          "description": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on output from a 552B-parameter backbone, an asymmetric split that keeps per-token compute low relative to the model's total size. Image understanding is native to the architecture, with visual and text embeddings trained jointly from the start of pre-training rather than added afterward as in the earlier experimental [V4 Flash Vision Exp](https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp).\n\nIt is suited for coding, terminal, and computer-use agents, along with long-horizon tasks that must run to completion across many steps and long-context analysis. Compressed KV caching cuts cache memory to roughly a quarter of the previous Flash generation, significantly reducing costs on agentic workloads. DeepSeek positions it as the cost-efficient tier of the V4.1 family and reports that it exceeds [V4 Pro](https://openrouter.ai/deepseek/deepseek-v4-pro-0813) on performance, speed, and task completion time.",
-          "model_version_group_id": "3786fc1c-4a67-4934-bd3f-ab4f98a63a72",
-          "context_length": 1048576,
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "DeepSeek",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "deepseek/deepseek-v4.1-flash-20260910",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": "<think>",
-            "end_token": "</think>",
-            "is_mandatory_reasoning": false,
-            "supports_reasoning_effort": true,
-            "supported_reasoning_efforts": [
-              "high",
-              "max",
-              "low"
-            ],
-            "default_reasoning_effort": "high",
-            "default_reasoning_enabled": true,
-            "reasoning_return_mechanism": "reasoning-content"
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": "<think>",
-              "end_token": "</think>",
-              "is_mandatory_reasoning": false,
-              "supports_reasoning_effort": true,
-              "supported_reasoning_efforts": [
-                "high",
-                "max",
-                "low"
-              ],
-              "default_reasoning_effort": "high",
-              "default_reasoning_enabled": true,
-              "reasoning_return_mechanism": "reasoning-content"
-            },
-            "chat_template_config": {}
-          },
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": "reasoning",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": true,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": 0,
-          "limit_rpd": 0
-        },
-        "model_variant_slug": "deepseek/deepseek-v4.1-flash",
-        "model_variant_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
-        "adapter_name": "WaferAdapter",
-        "provider_name": "Wafer",
-        "provider_info": {
-          "name": "Wafer",
-          "displayName": "Wafer",
-          "slug": "wafer/us",
-          "baseUrl": "https://us.pass.wafer.ai/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.wafer.ai/terms",
-            "privacyPolicyURL": "https://www.wafer.ai/privacy-policy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "datacenters": [],
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": true,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "WaferAdapter",
-          "statusPageUrl": null,
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "favicon",
-            "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.wafer.ai&size=256"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "openai_chat_completions"
-        },
-        "provider_permaslug": "wafer",
-        "provider_display_name": "Wafer",
-        "provider_slug": "wafer/us",
-        "derived_service_tier": null,
-        "provider_model_id": "DeepSeek-V4.1-Flash-US",
-        "quantization": "mxfp4",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 1048576,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "temperature",
-          "top_p",
-          "top_k",
-          "min_p",
-          "frequency_penalty",
-          "presence_penalty",
-          "repetition_penalty",
-          "stop",
-          "seed",
-          "max_tokens",
-          "logit_bias",
-          "response_format",
-          "structured_outputs",
-          "tools",
-          "tool_choice"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.wafer.ai/terms",
-          "privacyPolicyURL": "https://www.wafer.ai/privacy-policy"
-        },
-        "pricing": {
-          "prompt": "0.00000005",
-          "completion": "0.00000024",
-          "input_cache_read": "0.000000018",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.00000005",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.00000024",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.000000018",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.00000005",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.00000024",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.000000018",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": "us",
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-10-26T21:23:36.027Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "deepseek/deepseek-v4.1-flash",
-      "hf_slug": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "updated_at": "2026-09-14T15:19:10.881Z",
-      "created_at": "2026-09-10T06:21:25.180Z",
-      "hf_updated_at": null,
       "name": "DeepSeek: DeepSeek V4.1 Flash (batch)",
       "short_name": "DeepSeek V4.1 Flash (batch)",
       "author": "deepseek",
@@ -116214,6 +116356,346 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-16T18:43:12.758Z",
+        "status": 0
+      },
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "deepseek/deepseek-v4.1-flash",
+      "hf_slug": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "updated_at": "2026-09-14T15:19:10.881Z",
+      "created_at": "2026-09-10T06:21:25.180Z",
+      "hf_updated_at": null,
+      "name": "DeepSeek: DeepSeek V4.1 Flash",
+      "short_name": "DeepSeek V4.1 Flash",
+      "author": "deepseek",
+      "author_display_name": "DeepSeek",
+      "author_icon_uri": null,
+      "description": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on output from a 552B-parameter backbone, an asymmetric split that keeps per-token compute low relative to the model's total size. Image understanding is native to the architecture, with visual and text embeddings trained jointly from the start of pre-training rather than added afterward as in the earlier experimental [V4 Flash Vision Exp](https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp).\n\nIt is suited for coding, terminal, and computer-use agents, along with long-horizon tasks that must run to completion across many steps and long-context analysis. Compressed KV caching cuts cache memory to roughly a quarter of the previous Flash generation, significantly reducing costs on agentic workloads. DeepSeek positions it as the cost-efficient tier of the V4.1 family and reports that it exceeds [V4 Pro](https://openrouter.ai/deepseek/deepseek-v4-pro-0813) on performance, speed, and task completion time.",
+      "model_version_group_id": "3786fc1c-4a67-4934-bd3f-ab4f98a63a72",
+      "context_length": 1048576,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "DeepSeek",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "deepseek/deepseek-v4.1-flash-20260910",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": "<think>",
+        "end_token": "</think>",
+        "is_mandatory_reasoning": false,
+        "supports_reasoning_effort": true,
+        "supported_reasoning_efforts": [
+          "high",
+          "max",
+          "low"
+        ],
+        "default_reasoning_effort": "high",
+        "default_reasoning_enabled": true,
+        "reasoning_return_mechanism": "reasoning-content"
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": "<think>",
+          "end_token": "</think>",
+          "is_mandatory_reasoning": false,
+          "supports_reasoning_effort": true,
+          "supported_reasoning_efforts": [
+            "high",
+            "max",
+            "low"
+          ],
+          "default_reasoning_effort": "high",
+          "default_reasoning_enabled": true,
+          "reasoning_return_mechanism": "reasoning-content"
+        },
+        "chat_template_config": {}
+      },
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": "reasoning",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": true,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": 0,
+      "limit_rpd": 0,
+      "endpoint": {
+        "id": "e60ec254-043a-4595-845a-8ffaa1de3d9a",
+        "name": "Wafer | deepseek/deepseek-v4.1-flash-20260910",
+        "context_length": 1048576,
+        "model": {
+          "slug": "deepseek/deepseek-v4.1-flash",
+          "hf_slug": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "updated_at": "2026-09-14T15:19:10.881948+00:00",
+          "created_at": "2026-09-10T06:21:25.18+00:00",
+          "hf_updated_at": null,
+          "name": "DeepSeek: DeepSeek V4.1 Flash",
+          "short_name": "DeepSeek V4.1 Flash",
+          "author": "deepseek",
+          "author_display_name": "DeepSeek",
+          "author_icon_uri": null,
+          "description": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on output from a 552B-parameter backbone, an asymmetric split that keeps per-token compute low relative to the model's total size. Image understanding is native to the architecture, with visual and text embeddings trained jointly from the start of pre-training rather than added afterward as in the earlier experimental [V4 Flash Vision Exp](https://openrouter.ai/deepseek/deepseek-v4-flash-vision-exp).\n\nIt is suited for coding, terminal, and computer-use agents, along with long-horizon tasks that must run to completion across many steps and long-context analysis. Compressed KV caching cuts cache memory to roughly a quarter of the previous Flash generation, significantly reducing costs on agentic workloads. DeepSeek positions it as the cost-efficient tier of the V4.1 family and reports that it exceeds [V4 Pro](https://openrouter.ai/deepseek/deepseek-v4-pro-0813) on performance, speed, and task completion time.",
+          "model_version_group_id": "3786fc1c-4a67-4934-bd3f-ab4f98a63a72",
+          "context_length": 1048576,
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "has_text_output": true,
+          "group": "DeepSeek",
+          "instruct_type": null,
+          "default_system": null,
+          "default_stops": [],
+          "hidden": false,
+          "router": null,
+          "warning_message": null,
+          "promotion_message": null,
+          "routing_error_message": null,
+          "required_attestation_types": [],
+          "is_private": false,
+          "permaslug": "deepseek/deepseek-v4.1-flash-20260910",
+          "supports_reasoning": true,
+          "reasoning_config": {
+            "start_token": "<think>",
+            "end_token": "</think>",
+            "is_mandatory_reasoning": false,
+            "supports_reasoning_effort": true,
+            "supported_reasoning_efforts": [
+              "high",
+              "max",
+              "low"
+            ],
+            "default_reasoning_effort": "high",
+            "default_reasoning_enabled": true,
+            "reasoning_return_mechanism": "reasoning-content"
+          },
+          "features": {
+            "reasoning_config": {
+              "start_token": "<think>",
+              "end_token": "</think>",
+              "is_mandatory_reasoning": false,
+              "supports_reasoning_effort": true,
+              "supported_reasoning_efforts": [
+                "high",
+                "max",
+                "low"
+              ],
+              "default_reasoning_effort": "high",
+              "default_reasoning_enabled": true,
+              "reasoning_return_mechanism": "reasoning-content"
+            },
+            "chat_template_config": {}
+          },
+          "default_parameters": {},
+          "default_order": [],
+          "quick_start_example_type": "reasoning",
+          "previews_by_modality": {},
+          "preview_thumbnail_url": null,
+          "preview_audio": null,
+          "author_flagship_modalities": [],
+          "is_trainable_text": true,
+          "is_trainable_image": null,
+          "knowledge_cutoff": null,
+          "limit_rpm": 0,
+          "limit_rpd": 0
+        },
+        "model_variant_slug": "deepseek/deepseek-v4.1-flash",
+        "model_variant_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
+        "adapter_name": "WaferAdapter",
+        "provider_name": "Wafer",
+        "provider_info": {
+          "name": "Wafer",
+          "displayName": "Wafer",
+          "slug": "wafer/us",
+          "baseUrl": "https://us.pass.wafer.ai/v1",
+          "dataPolicy": {
+            "training": false,
+            "trainingOpenRouter": false,
+            "retainsPrompts": false,
+            "canPublish": false,
+            "safetyRetention": false,
+            "verifiedZdr": false,
+            "hasRecordedPolicy": true,
+            "termsOfServiceURL": "https://www.wafer.ai/terms",
+            "privacyPolicyURL": "https://www.wafer.ai/privacy-policy",
+            "requiresUserIDs": false
+          },
+          "headquarters": "US",
+          "datacenters": [],
+          "hasChatCompletions": true,
+          "hasCompletions": false,
+          "isAbortable": true,
+          "moderationRequired": false,
+          "requiredAttestationTypes": [],
+          "adapterName": "WaferAdapter",
+          "statusPageUrl": null,
+          "byokEnabled": true,
+          "isByokOnly": false,
+          "isPrivate": false,
+          "isProvisional": false,
+          "icon": {
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.wafer.ai&size=256"
+          },
+          "sendClientIp": false,
+          "pricingStrategy": "openai_chat_completions"
+        },
+        "provider_permaslug": "wafer",
+        "provider_display_name": "Wafer",
+        "provider_slug": "wafer/us",
+        "derived_service_tier": null,
+        "provider_model_id": "DeepSeek-V4.1-Flash-US",
+        "quantization": "mxfp4",
+        "variant": "standard",
+        "is_free": false,
+        "can_abort": true,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 1048576,
+        "max_tokens_per_image": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "temperature",
+          "top_p",
+          "top_k",
+          "min_p",
+          "frequency_penalty",
+          "presence_penalty",
+          "repetition_penalty",
+          "stop",
+          "seed",
+          "max_tokens",
+          "logit_bias",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice"
+        ],
+        "excluded_parameters": [],
+        "is_byok": false,
+        "moderation_required": false,
+        "data_policy": {
+          "training": false,
+          "trainingOpenRouter": false,
+          "retainsPrompts": false,
+          "canPublish": false,
+          "safetyRetention": false,
+          "verifiedZdr": false,
+          "termsOfServiceURL": "https://www.wafer.ai/terms",
+          "privacyPolicyURL": "https://www.wafer.ai/privacy-policy"
+        },
+        "pricing": {
+          "prompt": "0.00000005",
+          "completion": "0.00000024",
+          "input_cache_read": "0.000000018",
+          "discount": 0,
+          "display_pricing": [
+            {
+              "kind": "token",
+              "sku_label": "Input Price",
+              "price": "0.00000005",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.00000024",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000018",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            }
+          ]
+        },
+        "server_tool_costs_discount_exempt": true,
+        "display_pricing": [
+          {
+            "kind": "token",
+            "sku_label": "Input Price",
+            "price": "0.00000005",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.00000024",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000018",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          }
+        ],
+        "is_pricing_unresolved": false,
+        "is_hidden": false,
+        "is_private": false,
+        "is_byok_only": false,
+        "is_provisional": false,
+        "is_deranked": false,
+        "is_disabled": false,
+        "is_hipaa_eligible": false,
+        "supports_tool_parameters": true,
+        "supports_reasoning": true,
+        "supports_multipart": true,
+        "limit_rpm": null,
+        "limit_rpd": null,
+        "has_completions": false,
+        "has_chat_completions": true,
+        "features": {
+          "supports_tool_choice": {
+            "literal_none": true,
+            "literal_auto": true,
+            "literal_required": true,
+            "type_function": true
+          }
+        },
+        "supported_video_parameters": null,
+        "supported_image_parameters": null,
+        "supported_stt_parameters": null,
+        "supported_tts_output_parameters": null,
+        "supported_parameter_descriptors": null,
+        "provider_region": "us",
+        "declared_region": null,
+        "deprecation_date": null,
+        "discount_to_user": 0,
+        "allowed_passthrough_parameters": [],
+        "required_attestation_types": [],
+        "created_at": "2026-10-26T21:23:36.027Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -120871,7 +121353,7 @@
           "name": "Alibaba",
           "displayName": "Alibaba Cloud Int.",
           "slug": "alibaba",
-          "baseUrl": "https://llm-6nbyml54yaaqvdb9.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+          "baseUrl": "https://dashscope-us.aliyuncs.com/compatible-mode/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -120917,7 +121399,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 131072,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -123987,7 +124469,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-08-31T19:16:27.771Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -125108,7 +125590,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -125256,7 +125738,7 @@
           "name": "Alibaba",
           "displayName": "Alibaba Cloud Int.",
           "slug": "alibaba",
-          "baseUrl": "https://llm-6nbyml54yaaqvdb9.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+          "baseUrl": "https://dashscope-us.aliyuncs.com/compatible-mode/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -125302,7 +125784,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 131072,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -126845,7 +127327,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -130204,29 +130686,29 @@
           "requiresUserIDs": true
         },
         "pricing": {
-          "prompt": "0.00000018",
-          "completion": "0.000003",
-          "input_cache_read": "0.00000018",
+          "prompt": "0.00000024",
+          "completion": "0.000002",
+          "input_cache_read": "0.00000024",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000018",
+              "price": "0.00000024",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000003",
+              "price": "0.000002",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000018",
+              "price": "0.00000024",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -130237,21 +130719,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000018",
+            "price": "0.00000024",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000003",
+            "price": "0.000002",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000018",
+            "price": "0.00000024",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -131634,8 +132116,8 @@
       "limit_rpm": 0,
       "limit_rpd": 0,
       "endpoint": {
-        "id": "f9ad8b7a-d7b2-430d-a4e3-ae523c91c6a5",
-        "name": "Relace | z-ai/glm-5.3-20260816",
+        "id": "a809e106-5f12-4333-ab6b-64d1e4f1d76a",
+        "name": "Wafer | z-ai/glm-5.3-20260816",
         "context_length": 1048576,
         "model": {
           "slug": "z-ai/glm-5.3",
@@ -131720,13 +132202,13 @@
         },
         "model_variant_slug": "z-ai/glm-5.3",
         "model_variant_permaslug": "z-ai/glm-5.3-20260816",
-        "adapter_name": "VLLMOpenAIAdapter",
-        "provider_name": "Relace",
+        "adapter_name": "WaferAdapter",
+        "provider_name": "Wafer",
         "provider_info": {
-          "name": "Relace",
-          "displayName": "Relace",
-          "slug": "relace",
-          "baseUrl": "https://models.relace.ai/v1",
+          "name": "Wafer",
+          "displayName": "Wafer",
+          "slug": "wafer/us",
+          "baseUrl": "https://us.pass.wafer.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -131735,8 +132217,8 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-            "privacyPolicyURL": "https://relace.ai/legal/privacy-policy",
+            "termsOfServiceURL": "https://www.wafer.ai/terms",
+            "privacyPolicyURL": "https://www.wafer.ai/privacy-policy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
@@ -131746,8 +132228,8 @@
           "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "VLLMOpenAIAdapter",
-          "statusPageUrl": "https://status.relace.ai/",
+          "adapterName": "WaferAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
@@ -131755,40 +132237,44 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://relace.ai&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.wafer.ai&size=256"
           },
           "sendClientIp": false,
           "pricingStrategy": "openai_chat_completions"
         },
-        "provider_permaslug": "relace",
-        "provider_display_name": "Relace",
-        "provider_slug": "relace/fp4",
+        "provider_permaslug": "wafer",
+        "provider_display_name": "Wafer",
+        "provider_slug": "wafer/us",
         "derived_service_tier": null,
-        "provider_model_id": "z-ai/glm-5.3",
+        "provider_model_id": "GLM-5.3-US",
         "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
         "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 131072,
+        "max_completion_tokens": 1048576,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
-          "tools",
-          "tool_choice",
-          "response_format",
-          "strict_tool_schemas",
-          "max_tokens",
           "temperature",
           "top_p",
-          "stop",
+          "top_k",
+          "min_p",
           "frequency_penalty",
           "presence_penalty",
-          "seed",
-          "top_k",
           "repetition_penalty",
-          "parallel_tool_calls"
+          "stop",
+          "seed",
+          "max_tokens",
+          "logit_bias",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "logprobs",
+          "top_logprobs",
+          "strict_tool_schemas"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -131800,33 +132286,33 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://relace.ai/legal/terms-of-use",
-          "privacyPolicyURL": "https://relace.ai/legal/privacy-policy"
+          "termsOfServiceURL": "https://www.wafer.ai/terms",
+          "privacyPolicyURL": "https://www.wafer.ai/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.0000000698",
-          "completion": "0.00000132",
-          "input_cache_read": "0.0000000703",
+          "prompt": "0.0000000774",
+          "completion": "0.000001554",
+          "input_cache_read": "0.0000000765",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000000698",
+              "price": "0.0000000774",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000132",
+              "price": "0.000001554",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.0000000703",
+              "price": "0.0000000765",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -131837,21 +132323,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000000698",
+            "price": "0.0000000774",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000132",
+            "price": "0.000001554",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.0000000703",
+            "price": "0.0000000765",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -131875,8 +132361,8 @@
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
-            "literal_required": false,
-            "type_function": false
+            "literal_required": true,
+            "type_function": true
           }
         },
         "supported_video_parameters": null,
@@ -131884,13 +132370,13 @@
         "supported_stt_parameters": null,
         "supported_tts_output_parameters": null,
         "supported_parameter_descriptors": null,
-        "provider_region": null,
+        "provider_region": "us",
         "declared_region": null,
         "deprecation_date": null,
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-09-24T05:46:17.607Z",
+        "created_at": "2026-09-24T17:40:37.222Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -138600,9 +139086,9 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "3b1b0465-08e5-4144-9b29-24eb9e7d572d",
-        "name": "DeepSeek | deepseek/deepseek-v4-pro-20260813",
-        "context_length": 1048576,
+        "id": "e719d276-b080-47ee-ae4f-63ed656a0b7a",
+        "name": "Alibaba | deepseek/deepseek-v4-pro-20260813",
+        "context_length": 1000000,
         "model": {
           "slug": "deepseek/deepseek-v4-pro-0813",
           "hf_slug": "deepseek-ai/DeepSeek-V4-Pro-0813",
@@ -138684,55 +139170,58 @@
         },
         "model_variant_slug": "deepseek/deepseek-v4-pro-0813",
         "model_variant_permaslug": "deepseek/deepseek-v4-pro-20260813",
-        "adapter_name": "DeepSeekAdapter",
-        "provider_name": "DeepSeek",
+        "adapter_name": "AlibabaAdapter",
+        "provider_name": "Alibaba",
         "provider_info": {
-          "name": "DeepSeek",
-          "displayName": "DeepSeek",
-          "slug": "deepseek",
-          "baseUrl": "https://api.deepseek.com/beta",
+          "name": "Alibaba",
+          "displayName": "Alibaba Cloud Int.",
+          "slug": "alibaba",
+          "baseUrl": "https://llm-6nbyml54yaaqvdb9.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
           "dataPolicy": {
-            "training": true,
+            "training": false,
             "trainingOpenRouter": false,
             "retainsPrompts": true,
+            "retentionDays": 30,
             "canPublish": false,
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://chat.deepseek.com/downloads/DeepSeek%20Terms%20of%20Use.html",
-            "privacyPolicyURL": "https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html",
+            "termsOfServiceURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+            "privacyPolicyURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
             "requiresUserIDs": false
           },
-          "headquarters": "CN",
+          "headquarters": "SG",
+          "datacenters": [
+            "SG"
+          ],
           "hasChatCompletions": true,
           "hasCompletions": true,
-          "isAbortable": true,
+          "isAbortable": false,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "DeepSeekAdapter",
-          "statusPageUrl": "https://status.deepseek.com/",
+          "adapterName": "AlibabaAdapter",
+          "statusPageUrl": "https://status.alibabacloud.com/",
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
+            "kind": "favicon",
             "treatment": "color",
-            "url": "/images/icons/brands/deepseek.svg?v=0a47d55e",
-            "monoUrl": "/images/icons/brands/deepseek-mono.svg?v=da7ea009"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.alibabacloud.com&size=256"
           },
           "sendClientIp": false,
-          "pricingStrategy": "deepseek"
+          "pricingStrategy": "openai_extended"
         },
-        "provider_permaslug": "deepseek",
-        "provider_display_name": "DeepSeek",
-        "provider_slug": "deepseek",
+        "provider_permaslug": "alibaba",
+        "provider_display_name": "Alibaba Cloud Int.",
+        "provider_slug": "alibaba",
         "derived_service_tier": null,
-        "provider_model_id": "deepseek-v4-pro",
+        "provider_model_id": "deepseek-v4-pro-0813",
         "quantization": "unknown",
         "variant": "standard",
         "is_free": false,
-        "can_abort": true,
+        "can_abort": false,
         "max_prompt_tokens": null,
         "max_completion_tokens": 393216,
         "max_tokens_per_image": null,
@@ -138742,32 +139231,34 @@
           "max_tokens",
           "temperature",
           "top_p",
-          "stop",
-          "frequency_penalty",
+          "seed",
           "presence_penalty",
-          "logprobs",
-          "top_logprobs",
+          "response_format",
+          "top_k",
+          "frequency_penalty",
+          "stop",
+          "structured_outputs",
           "tools",
-          "tool_choice",
-          "response_format"
+          "tool_choice"
         ],
         "excluded_parameters": [],
         "is_byok": false,
         "moderation_required": false,
         "data_policy": {
-          "training": true,
+          "training": false,
           "trainingOpenRouter": false,
           "retainsPrompts": true,
+          "retentionDays": 30,
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://chat.deepseek.com/downloads/DeepSeek%20Terms%20of%20Use.html",
-          "privacyPolicyURL": "https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html"
+          "termsOfServiceURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+          "privacyPolicyURL": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy"
         },
         "pricing": {
-          "prompt": "0.00000066",
-          "completion": "0.00000198",
-          "input_cache_read": "0.000000022",
+          "prompt": "0.0000005808",
+          "completion": "0.0000017424",
+          "input_cache_read": "0.00000005808",
           "discount": 0,
           "overrides": [
             {
@@ -138775,9 +139266,9 @@
                 "saturday",
                 "sunday"
               ],
-              "prompt": "0.00000066",
-              "completion": "0.00000198",
-              "input_cache_read": "0.000000022"
+              "prompt": "0.0000005808",
+              "completion": "0.0000017424",
+              "input_cache_read": "0.00000005808"
             },
             {
               "utc_days": [
@@ -138789,9 +139280,9 @@
               ],
               "utc_start": 0,
               "utc_end": 100,
-              "prompt": "0.00000066",
-              "completion": "0.00000198",
-              "input_cache_read": "0.000000022"
+              "prompt": "0.0000005808",
+              "completion": "0.0000017424",
+              "input_cache_read": "0.00000005808"
             },
             {
               "utc_days": [
@@ -138803,9 +139294,9 @@
               ],
               "utc_start": 100,
               "utc_end": 400,
-              "prompt": "0.00000132",
-              "completion": "0.00000396",
-              "input_cache_read": "0.000000044"
+              "prompt": "0.0000011616",
+              "completion": "0.0000034848",
+              "input_cache_read": "0.00000011616"
             },
             {
               "utc_days": [
@@ -138817,9 +139308,9 @@
               ],
               "utc_start": 400,
               "utc_end": 600,
-              "prompt": "0.00000066",
-              "completion": "0.00000198",
-              "input_cache_read": "0.000000022"
+              "prompt": "0.0000005808",
+              "completion": "0.0000017424",
+              "input_cache_read": "0.00000005808"
             },
             {
               "utc_days": [
@@ -138831,9 +139322,9 @@
               ],
               "utc_start": 600,
               "utc_end": 1000,
-              "prompt": "0.00000132",
-              "completion": "0.00000396",
-              "input_cache_read": "0.000000044"
+              "prompt": "0.0000011616",
+              "completion": "0.0000034848",
+              "input_cache_read": "0.00000011616"
             },
             {
               "utc_days": [
@@ -138845,60 +139336,60 @@
               ],
               "utc_start": 1000,
               "utc_end": 0,
-              "prompt": "0.00000066",
-              "completion": "0.00000198",
-              "input_cache_read": "0.000000022"
+              "prompt": "0.0000005808",
+              "completion": "0.0000017424",
+              "input_cache_read": "0.00000005808"
             }
           ],
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000066",
+              "price": "0.0000005808",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens",
               "tiers": [
                 {
                   "sku_label": "Off-peak",
-                  "price": "0.00000066"
+                  "price": "0.0000005808"
                 },
                 {
                   "sku_label": "Peak",
-                  "price": "0.00000132"
+                  "price": "0.0000011616"
                 }
               ]
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000198",
+              "price": "0.0000017424",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens",
               "tiers": [
                 {
                   "sku_label": "Off-peak",
-                  "price": "0.00000198"
+                  "price": "0.0000017424"
                 },
                 {
                   "sku_label": "Peak",
-                  "price": "0.00000396"
+                  "price": "0.0000034848"
                 }
               ]
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000022",
+              "price": "0.00000005808",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens",
               "tiers": [
                 {
                   "sku_label": "Off-peak",
-                  "price": "0.000000022"
+                  "price": "0.00000005808"
                 },
                 {
                   "sku_label": "Peak",
-                  "price": "0.000000044"
+                  "price": "0.00000011616"
                 }
               ]
             },
@@ -138937,64 +139428,65 @@
               ],
               "scheduleExceptions": [
                 {
-                  "start_utc_day": 5,
-                  "start_utc_clock": 1600,
-                  "end_utc_day": 0,
-                  "end_utc_clock": 1600
+                  "start_utc_day": 6,
+                  "start_utc_clock": 0,
+                  "end_utc_day": 1,
+                  "end_utc_clock": 0
                 }
               ]
             }
           ]
         },
+        "server_tool_costs_discount_exempt": true,
         "display_pricing": [
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000066",
+            "price": "0.0000005808",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens",
             "tiers": [
               {
                 "sku_label": "Off-peak",
-                "price": "0.00000066"
+                "price": "0.0000005808"
               },
               {
                 "sku_label": "Peak",
-                "price": "0.00000132"
+                "price": "0.0000011616"
               }
             ]
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000198",
+            "price": "0.0000017424",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens",
             "tiers": [
               {
                 "sku_label": "Off-peak",
-                "price": "0.00000198"
+                "price": "0.0000017424"
               },
               {
                 "sku_label": "Peak",
-                "price": "0.00000396"
+                "price": "0.0000034848"
               }
             ]
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000022",
+            "price": "0.00000005808",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens",
             "tiers": [
               {
                 "sku_label": "Off-peak",
-                "price": "0.000000022"
+                "price": "0.00000005808"
               },
               {
                 "sku_label": "Peak",
-                "price": "0.000000044"
+                "price": "0.00000011616"
               }
             ]
           },
@@ -139033,10 +139525,10 @@
             ],
             "scheduleExceptions": [
               {
-                "start_utc_day": 5,
-                "start_utc_clock": 1600,
-                "end_utc_day": 0,
-                "end_utc_clock": 1600
+                "start_utc_day": 6,
+                "start_utc_clock": 0,
+                "end_utc_day": 1,
+                "end_utc_clock": 0
               }
             ]
           }
@@ -139054,10 +139546,9 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
-          "reasoning_return_mechanism": "reasoning-content",
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
@@ -139076,7 +139567,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-08-12T15:42:55.168Z",
+        "created_at": "2026-08-17T21:02:06.005Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -148689,8 +149180,8 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
-        "max_completion_tokens": 65536,
+        "max_prompt_tokens": 991808,
+        "max_completion_tokens": 131072,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
@@ -148704,7 +149195,10 @@
           "logprobs",
           "top_logprobs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "top_k",
+          "frequency_penalty",
+          "stop"
         ],
         "excluded_parameters": [
           "structured_outputs"
@@ -157094,7 +157588,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-07T17:12:00.105Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -173445,7 +173939,7 @@
           "name": "Alibaba",
           "displayName": "Alibaba Cloud Int.",
           "slug": "alibaba",
-          "baseUrl": "https://llm-6nbyml54yaaqvdb9.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+          "baseUrl": "https://dashscope-us.aliyuncs.com/compatible-mode/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -173491,7 +173985,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 131072,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -176279,7 +176773,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 131072,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -189232,7 +189726,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-07T17:12:00.105Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -190210,7 +190704,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -190248,6 +190742,7 @@
         "pricing": {
           "prompt": "0.0000003",
           "completion": "0.0000018",
+          "input_cache_read": "0.00000003",
           "input_cache_write": "0.000000375",
           "discount": 0,
           "overrides": [
@@ -190255,6 +190750,7 @@
               "min_prompt_tokens": 256000,
               "prompt": "0.000000375",
               "completion": "0.00000225",
+              "input_cache_read": "0.0000000375",
               "input_cache_write": "0.00000046875"
             }
           ],
@@ -190295,6 +190791,23 @@
             },
             {
               "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.00000003",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens",
+              "tiers": [
+                {
+                  "sku_label": "≤256K",
+                  "price": "0.00000003"
+                },
+                {
+                  "sku_label": ">256K",
+                  "price": "0.0000000375"
+                }
+              ]
+            },
+            {
+              "kind": "token",
               "sku_label": "Cache Creation (5min)",
               "price": "0.000000375",
               "displayMultiplier": 1000000,
@@ -190307,23 +190820,6 @@
                 {
                   "sku_label": ">256K",
                   "price": "0.00000046875"
-                }
-              ]
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read (5min)",
-              "price": "0.00000003",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens",
-              "tiers": [
-                {
-                  "sku_label": "≤256K",
-                  "price": "0.00000003"
-                },
-                {
-                  "sku_label": ">256K",
-                  "price": "0.0000000375"
                 }
               ]
             }
@@ -190366,6 +190862,23 @@
           },
           {
             "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.00000003",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens",
+            "tiers": [
+              {
+                "sku_label": "≤256K",
+                "price": "0.00000003"
+              },
+              {
+                "sku_label": ">256K",
+                "price": "0.0000000375"
+              }
+            ]
+          },
+          {
+            "kind": "token",
             "sku_label": "Cache Creation (5min)",
             "price": "0.000000375",
             "displayMultiplier": 1000000,
@@ -190378,23 +190891,6 @@
               {
                 "sku_label": ">256K",
                 "price": "0.00000046875"
-              }
-            ]
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read (5min)",
-            "price": "0.00000003",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens",
-            "tiers": [
-              {
-                "sku_label": "≤256K",
-                "price": "0.00000003"
-              },
-              {
-                "sku_label": ">256K",
-                "price": "0.0000000375"
               }
             ]
           }
@@ -190618,7 +191114,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -190656,13 +191152,15 @@
         "pricing": {
           "prompt": "0.0000001875",
           "completion": "0.000001125",
+          "input_cache_read": "0.00000001875",
           "input_cache_write": "0.000000234375",
-          "discount": 0,
+          "discount": 0.25,
           "overrides": [
             {
               "min_prompt_tokens": 256000,
               "prompt": "0.00000075",
               "completion": "0.000003",
+              "input_cache_read": "0.000000075",
               "input_cache_write": "0.0000009375"
             }
           ],
@@ -190703,6 +191201,23 @@
             },
             {
               "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.00000001875",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens",
+              "tiers": [
+                {
+                  "sku_label": "≤256K",
+                  "price": "0.00000001875"
+                },
+                {
+                  "sku_label": ">256K",
+                  "price": "0.000000075"
+                }
+              ]
+            },
+            {
+              "kind": "token",
               "sku_label": "Cache Creation (5min)",
               "price": "0.000000234375",
               "displayMultiplier": 1000000,
@@ -190715,23 +191230,6 @@
                 {
                   "sku_label": ">256K",
                   "price": "0.0000009375"
-                }
-              ]
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read (5min)",
-              "price": "0.00000001875",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens",
-              "tiers": [
-                {
-                  "sku_label": "≤256K",
-                  "price": "0.00000001875"
-                },
-                {
-                  "sku_label": ">256K",
-                  "price": "0.000000075"
                 }
               ]
             }
@@ -190774,6 +191272,23 @@
           },
           {
             "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.00000001875",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens",
+            "tiers": [
+              {
+                "sku_label": "≤256K",
+                "price": "0.00000001875"
+              },
+              {
+                "sku_label": ">256K",
+                "price": "0.000000075"
+              }
+            ]
+          },
+          {
+            "kind": "token",
             "sku_label": "Cache Creation (5min)",
             "price": "0.000000234375",
             "displayMultiplier": 1000000,
@@ -190786,23 +191301,6 @@
               {
                 "sku_label": ">256K",
                 "price": "0.0000009375"
-              }
-            ]
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read (5min)",
-            "price": "0.00000001875",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens",
-            "tiers": [
-              {
-                "sku_label": "≤256K",
-                "price": "0.00000001875"
-              },
-              {
-                "sku_label": ">256K",
-                "price": "0.000000075"
               }
             ]
           }
@@ -190841,7 +191339,7 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0,
+        "discount_to_user": 0.25,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-04-27T03:43:10.738Z",
@@ -197877,7 +198375,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-08-18T16:05:15.313Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": "2027-04-30T13:00:00.000Z"
@@ -202958,29 +203456,29 @@
           "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.000000069",
-          "completion": "0.000000115",
-          "input_cache_read": "0.000000034",
+          "prompt": "0.000000089",
+          "completion": "0.000000148",
+          "input_cache_read": "0.000000044",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000069",
+              "price": "0.000000089",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000115",
+              "price": "0.000000148",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000034",
+              "price": "0.000000044",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -202991,21 +203489,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000069",
+            "price": "0.000000089",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000115",
+            "price": "0.000000148",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000034",
+            "price": "0.000000044",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -203026,8 +203524,8 @@
         "has_completions": false,
         "has_chat_completions": true,
         "features": {
-          "supports_base64_video_input": true,
-          "supports_video_urls": true,
+          "supports_base64_video_input": false,
+          "supports_video_urls": false,
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
@@ -203573,7 +204071,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -203611,6 +204109,7 @@
         "pricing": {
           "prompt": "0.000000325",
           "completion": "0.00000195",
+          "input_cache_read": "0.0000000325",
           "input_cache_write": "0.00000040625",
           "discount": 0,
           "overrides": [
@@ -203618,6 +204117,7 @@
               "min_prompt_tokens": 256000,
               "prompt": "0.0000013",
               "completion": "0.0000039",
+              "input_cache_read": "0.00000013",
               "input_cache_write": "0.000001625"
             }
           ],
@@ -203658,6 +204158,23 @@
             },
             {
               "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.0000000325",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens",
+              "tiers": [
+                {
+                  "sku_label": "≤256K",
+                  "price": "0.0000000325"
+                },
+                {
+                  "sku_label": ">256K",
+                  "price": "0.00000013"
+                }
+              ]
+            },
+            {
+              "kind": "token",
               "sku_label": "Cache Creation (5min)",
               "price": "0.00000040625",
               "displayMultiplier": 1000000,
@@ -203670,23 +204187,6 @@
                 {
                   "sku_label": ">256K",
                   "price": "0.000001625"
-                }
-              ]
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read (5min)",
-              "price": "0.0000000325",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens",
-              "tiers": [
-                {
-                  "sku_label": "≤256K",
-                  "price": "0.0000000325"
-                },
-                {
-                  "sku_label": ">256K",
-                  "price": "0.00000013"
                 }
               ]
             }
@@ -203729,6 +204229,23 @@
           },
           {
             "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.0000000325",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens",
+            "tiers": [
+              {
+                "sku_label": "≤256K",
+                "price": "0.0000000325"
+              },
+              {
+                "sku_label": ">256K",
+                "price": "0.00000013"
+              }
+            ]
+          },
+          {
+            "kind": "token",
             "sku_label": "Cache Creation (5min)",
             "price": "0.00000040625",
             "displayMultiplier": 1000000,
@@ -203741,23 +204258,6 @@
               {
                 "sku_label": ">256K",
                 "price": "0.000001625"
-              }
-            ]
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read (5min)",
-            "price": "0.0000000325",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens",
-            "tiers": [
-              {
-                "sku_label": "≤256K",
-                "price": "0.0000000325"
-              },
-              {
-                "sku_label": ">256K",
-                "price": "0.00000013"
               }
             ]
           }
@@ -213511,7 +214011,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-08-25T23:31:41.400Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -213715,7 +214215,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 258048,
+        "max_prompt_tokens": 260096,
         "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -214353,7 +214853,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 258048,
+        "max_prompt_tokens": 260096,
         "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -214653,7 +215153,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -217908,7 +218408,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 983616,
+        "max_prompt_tokens": 991808,
         "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -218269,7 +218769,7 @@
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
-        "max_prompt_tokens": 258048,
+        "max_prompt_tokens": 260096,
         "max_completion_tokens": 65536,
         "max_tokens_per_image": null,
         "supported_parameters": [
@@ -220115,7 +220615,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-02-04T20:10:36.634Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -247282,7 +247782,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2025-09-11T19:12:29.864Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": "2027-07-13T13:00:00.000Z"
