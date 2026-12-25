@@ -1436,6 +1436,25 @@ def _md_match(index: dict, model_id: str, name: str) -> dict | None:
     return found
 
 
+def _md_price(entry: dict) -> dict | None:
+    """Token prices of a usable models.dev offer."""
+    cost = entry.get("cost") or {}
+    price = (cost.get("input"), cost.get("output"))
+    if (entry.get("status") == "deprecated" or "text" not in entry.get("output", [])
+            or not all(isinstance(v, (int, float)) and v > 0 for v in price)):
+        return None
+    return {"input_per_1m": price[0], "output_per_1m": price[1]}
+
+
+def price_opencode(models: list, raw: dict) -> None:
+    """Fills OpenCode offers without a price, matched by the exact API id."""
+    offers = ((raw.get("providers") or {}).get("opencode") or {}).get("models", {})
+    for m in models:
+        offer = m["providers"][0]
+        if not any(isinstance(v, (int, float)) for v in (offer.get("pricing") or {}).values()):
+            m["pricing"] = offer["pricing"] = _md_price(offers.get(m.get("_api_id"), {})) or {"notes": "See price on opencode.ai"}
+
+
 def add_models_dev(models: list, raw: dict) -> None:
     """Adds offers, or fills a missing price, on existing llm models. Never creates a model."""
     index = {}
@@ -1447,21 +1466,19 @@ def add_models_dev(models: list, raw: dict) -> None:
 
     offers = {}  # (catalog id, our provider) -> (preference, model, offer)
     for source, provider in raw.get("providers", {}).items():
+        if source == "opencode":  # see price_opencode
+            continue
         pid = MODELS_DEV_PROVIDERS.get(source, source)
         url = provider.get("doc", "")
         for api_id, entry in provider.get("models", {}).items():
-            cost = entry.get("cost") or {}
-            price = (cost.get("input"), cost.get("output"))
-            if (entry.get("status") == "deprecated" or "text" not in entry.get("output", [])
-                    or not all(isinstance(v, (int, float)) and v > 0 for v in price)):
-                continue
-            found = _md_match(index, api_id, entry.get("name", ""))
+            price = _md_price(entry)
+            found = price and _md_match(index, api_id, entry.get("name", ""))
             if not found:
                 continue
             # one offer per provider: global, then no region, then US; then the shortest id
             region = re.match(r"(global|us|eu|au|jp|in|apac)\.", api_id)
             rank = ({"global": 0, None: 1, "us": 2}.get(region and region[1], 3), len(api_id), api_id)
-            new = {"provider_id": pid, "pricing": {"input_per_1m": price[0], "output_per_1m": price[1]},
+            new = {"provider_id": pid, "pricing": price,
                    "url": url if url.startswith("https://") else "", "available": True, "notes": api_id}
             key = (found["id"], pid)
             if key not in offers or rank < offers[key][0]:
@@ -1557,6 +1574,12 @@ def main():
         print(f"  Manual:      brak ({manual_path} nie istnieje, pomijam)")
         manual_models = []
 
+    models_dev = {}
+    if args.models_dev and Path(args.models_dev).exists():
+        with open(args.models_dev) as f:
+            models_dev = json.load(f)
+    price_opencode(opencode_models, models_dev)
+
     merged = merge(litellm_models, or_models, fal_models, hf_models, manual_models,
                    aimlapi_models, piapi_models, wavespeed_models, kie_models, runway_models,
                    minimax_models, bedrock_models, replicate_models,
@@ -1586,9 +1609,7 @@ def main():
         if applied:
             print(f"  Patche:      {applied} providerów dorzuconych")
 
-    if args.models_dev and Path(args.models_dev).exists():
-        with open(args.models_dev) as f:
-            add_models_dev(merged, json.load(f))
+    add_models_dev(merged, models_dev)
 
     merged.sort(key=lambda m: m.get("name", "").lower())
     print(f"  Razem:       {len(merged)} modeli po merge")

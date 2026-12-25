@@ -17,7 +17,7 @@ PROVIDERS = (
     "openai", "anthropic", "google", "xai", "mistral", "deepseek", "cohere", "minimax", "moonshotai", "zai",
     "alibaba", "amazon-bedrock", "azure", "google-vertex", "google-vertex-anthropic", "cloudflare-workers-ai",
     "databricks", "digitalocean", "nebius", "scaleway", "ovhcloud", "groq", "huggingface", "togetherai",
-    "fireworks-ai", "cerebras", "deepinfra", "baseten", "novita-ai", "siliconflow",
+    "fireworks-ai", "cerebras", "deepinfra", "baseten", "novita-ai", "siliconflow", "opencode",
 )
 
 

@@ -94,6 +94,34 @@ class Offers(unittest.TestCase):
         self.assertEqual(len(models), 1)
 
 
+class OpenCode(unittest.TestCase):
+    UNKNOWN = {"notes": "pricing unknown — update PRICING dict"}
+
+    def priced(self, api_id, offers, pricing=None):
+        raw = {"models": [{"id": api_id.replace(".", "-"), "name": "N", "category": "llm", "_api_id": api_id,
+                           "pricing": pricing or dict(self.UNKNOWN)}]}
+        models = md.parse_curated(raw, "opencode")
+        md.price_opencode(models, {"providers": {"opencode": {"models": offers}}})
+        self.assertEqual(models[0]["pricing"], models[0]["providers"][0]["pricing"])  # both are published
+        return models[0]["providers"][0]["pricing"]
+
+    def test_the_exact_api_id_gives_the_price_and_drops_the_note(self):
+        self.assertEqual(self.priced("glm-5.3", {"glm-5.3": offer("GLM", 1, 4)}), {"input_per_1m": 1, "output_per_1m": 4})
+
+    def test_without_a_usable_price_the_visitor_gets_a_neutral_text(self):
+        for offers in [{}, {"glm-5-3": offer("GLM")}, {"glm-5.3-fast": offer("GLM")}, {"glm-5.3": offer("GLM", 0, 0)},
+                       {"glm-5.3": offer("GLM", status="deprecated")}]:
+            self.assertEqual(self.priced("glm-5.3", offers), {"notes": "See price on opencode.ai"}, offers)
+        self.assertEqual(self.priced("glm-5.3", {}, {"input_per_1m": 2}), {"input_per_1m": 2})
+
+    def test_opencode_prices_never_reach_other_offers_or_models_by_name(self):
+        models = [model("glm-5-3", "GLM 5.3", [{"provider_id": "zai", "pricing": {}}])]
+        self.assertEqual(add(models, "opencode", {"glm-5.3": offer("GLM 5.3")}), [{"provider_id": "zai", "pricing": {}}])
+
+    def test_the_source_is_fetched(self):
+        self.assertIn("opencode", fetch.PROVIDERS)
+
+
 class Fetch(unittest.TestCase):
     def run(self, result=None):
         with contextlib.redirect_stdout(io.StringIO()):
