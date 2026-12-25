@@ -15,10 +15,11 @@ export ASTRO_TELEMETRY_DISABLED=1
 
 # Raw scrape files are intermediate data and exceed the Pages 25 MiB file limit.
 EXCLUDE=(.git .github .pre-commit-config.yaml __pycache__ '*.pyc' 'data/*-raw.json' data/models-snapshot.json
-  data/models-index.json data/models-manual.json /blog /dist /priv '.env*' .wrangler .DS_Store)
+  data/models/ data/models-index.json data/models-manual.json /blog /dist /priv '.env*' .wrangler .DS_Store)
 case "$OUT/" in "$ROOT"/*) EXCLUDE+=("/${OUT#"$ROOT"/}") ;; esac
 rsync -a "${EXCLUDE[@]/#/--exclude=}" "$ROOT/" "$OUT/"
 rsync -a "$BLOG/" "$OUT/"
+python3 "$ROOT/scripts/build-index.py" "$ROOT/data/models.json" "$OUT/data"
 node "$ROOT/blog/scripts/theme.mjs" "$OUT"  # favicon.svg in the colors of theme.css
 
 # Cache-bust the data files the catalog fetches.

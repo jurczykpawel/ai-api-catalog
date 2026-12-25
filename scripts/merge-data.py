@@ -1695,61 +1695,9 @@ def main():
         names = ", ".join(f"{d['source']}({d['fresh']}/{d['last_good']})" for d in degraded)
         print(f"⚠ ŹRÓDŁA ZDEGRADOWANE (użyto last-good): {names}")
 
-    # ── Opcja 1: individual model files + search index ──────────────
-    output_dir = Path(args.output).parent
-    models_dir = output_dir / "models"
-    models_dir.mkdir(exist_ok=True)
-
-    for model in merged:
-        model_path = models_dir / f"{model['id']}.json"
-        with open(model_path, "w", encoding="utf-8") as f:
-            json.dump(model, f, ensure_ascii=False, indent=2)
-
-    print(f"✓ Individual files: {len(merged)} plików w {models_dir}/")
-
-    # Lekki indeks do discovery: tylko pola potrzebne do wyszukania modelu
-    index = []
-    for m in merged:
-        best_price = None
-        has_free_api = False
-        for p in m.get("providers", []):
-            if not p.get("available"):
-                continue
-            if p.get("free_api"):
-                has_free_api = True
-            pricing = p.get("pricing") or {}
-            for key in ("input_per_1m", "per_image", "per_second", "per_video",
-                        "per_video_5s", "per_video_6s", "per_minute", "per_song", "per_megapixel", "per_1m_chars"):
-                if key in pricing:
-                    v = pricing[key]
-                    if best_price is None or v < best_price:
-                        best_price = v
-                    break
-
-        index.append({
-            "id":              m["id"],
-            "name":            m["name"],
-            "category":        m.get("category"),
-            "capabilities":    m.get("capabilities", []),
-            "open_source":     m.get("open_source", False),
-            "local_available": m.get("local_available", False),
-            "free_api":        has_free_api,
-            "providers":       [p["provider_id"] for p in m.get("providers", []) if p.get("available")],
-            "best_price":      best_price,
-            "tags":            m.get("tags", []),
-        })
-
-    index_output = {
-        "updated_at": today,
-        "count": len(index),
-        "models": index,
-    }
-    index_path = output_dir / "models-index.json"
-    with open(index_path, "w", encoding="utf-8") as f:
-        json.dump(index_output, f, ensure_ascii=False, indent=2)
-
-    index_kb = index_path.stat().st_size // 1024
-    print(f"✓ Search index:     {index_path} ({index_kb} KB)")
+    sys.stdout.flush()
+    subprocess.run([sys.executable, str(Path(__file__).with_name("build-index.py")),
+                    args.output, str(Path(args.output).parent)], check=True)
 
 
 if __name__ == "__main__":
