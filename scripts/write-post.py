@@ -18,7 +18,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
-from os.path import commonprefix
+from itertools import takewhile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -278,7 +278,7 @@ def save(content: Path, day: date, topic: dict, draft: dict, is_draft: bool) -> 
     """Both files, or none when a post about this model already has the address."""
     # The address is the model's name; models released together share the words they start with.
     first, *rest = [slugify(n).split("-") for n in draft["model_names"]]
-    slug = "-".join(first + [w for other in rest for w in other[len(commonprefix([first, other])):]])
+    slug = "-".join(first + [w for other in rest for w in other[len(list(takewhile(lambda pair: pair[0] == pair[1], zip(first, other)))):]])
     targets = [("pl", content / f"{slug}.md"), ("en", content / "en" / f"{slug}.md")]
     if any(file.exists() for _, file in targets):
         print(f"  ↷ {slug}: already on the blog, skipped")
