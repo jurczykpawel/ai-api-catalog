@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -92,6 +93,15 @@ class Parentheses(unittest.TestCase):
         other = {**hand("b", "X 1 (Fast)", "kie"), "_or_name": "X 1 (Fast)"}
         models = md.merge([], [other], [], [], [hand("a", "x 1 (fast)", "fal")])
         self.assertEqual([m["name"] for m in models], ["X 1 (Fast)"])
+
+
+class HandPrices(unittest.TestCase):
+    def test_deepseek_v3_takes_its_openrouter_price_from_openrouter(self):
+        manual = [m for m in json.loads((ROOT / "data" / "models-manual.json").read_text())["models"]
+                  if m["id"] == "deepseek-chat"]
+        models = merged(ors=[openrouter("deepseek/deepseek-chat", "DeepSeek: DeepSeek V3", "0.000002")], manual=manual)
+        offers = [p for p in models["deepseek-chat"]["providers"] if p["provider_id"] == "openrouter"]
+        self.assertEqual([p["pricing"] for p in offers], [{"input_per_1m": 2, "output_per_1m": 2}])
 
 
 class Mappings(unittest.TestCase):
