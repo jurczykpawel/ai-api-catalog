@@ -27,6 +27,7 @@ test('with drafts only: no page, no mention, no Blog link, empty lists stay out 
     assert.ok(!site.read(file).includes('secret-draft'), file);
   assert.doesNotMatch(site.read('index.html'), BLOG_LINK);
   for (const name of ['blog.html', 'en/blog.html']) assert.match(site.read(name), /<meta name="robots" content="noindex/);
+  for (const rule of ['/blog / 302', '/blog/* / 302', '/en/blog / 302', '/en/blog/* / 302']) assert.ok(site.read('_redirects').split('\n').includes(rule), rule);
   assert.match(site.read('en/blog.html'), /<html lang="en"/);
   assert.doesNotMatch(site.read('sitemap.xml'), /\/blog/);
   for (const name of ['index.html', '404.html', 'data/models.json', '_c/consent.js', 'robots.txt', 'llms.txt']) assert.ok(site.has(name), name);
@@ -37,6 +38,7 @@ test('a published post: pages, sources, catalog models, structured data and feed
   const content = tmp();
   pair(content, 'real-news', { models: [priced.id, 'gone-model'] });
   const site = build(content);
+  assert.ok(!site.has('_redirects'));
   assert.match(site.read('index.html'), BLOG_LINK);
   for (const [name, lang] of [['blog/real-news.html', 'pl'], ['en/blog/real-news.html', 'en']]) {
     const html = site.read(name);
