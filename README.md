@@ -61,7 +61,7 @@ Run daily to pull fresh pricing from all provider APIs:
 bash scripts/update-litellm.sh
 ```
 
-This runs 9 steps: fetches LiteLLM pricing, OpenRouter (640+ models via frontend API), fal.ai (700+ models), HuggingFace, AIMLAPI, piapi.ai, WaveSpeed, kie.ai, Runway — then merges and validates.
+This runs 10 steps: fetches LiteLLM pricing, OpenRouter (640+ models via frontend API), fal.ai (700+ models), HuggingFace, AIMLAPI, piapi.ai, WaveSpeed, kie.ai, Runway, models.dev (token prices from 29 more providers) — then merges and validates.
 
 **Optional env vars:**
 

@@ -1394,6 +1394,87 @@ def merge(litellm_models: list, or_models: list, fal_models: list,
     return result
 
 
+# ── models.dev: more token prices for models already in the catalog ──
+MODELS_DEV_PROVIDERS = {"amazon-bedrock": "bedrock", "google-vertex-anthropic": "google-vertex",
+                        "togetherai": "together", "fireworks-ai": "fireworks"}
+# Words that mean another price for the same model
+_MD_VARIANTS = {"fast", "highspeed", "ultra", "ultrafast", "spot", "batch", "preview", "thinking",
+                "free", "latest", "turbo", "flex", "prime", "priority"}
+_MD_REGION_NAME = r"\s*\((?:EU|US|Global|JP|AU|India|APAC|UK|CA)\)"
+_MD_MAKERS = r"^(?:anthropic|openai|google|gemini|meta-llama|mistralai|moonshotai|z-ai|qwen|deepseek|cohere|x-ai|xai|minimax|perplexity)-"
+
+
+def _md_key(text: str) -> tuple:
+    """Words and numbers only: "Claude-Opus 5.6" == "claude opus 5 6"."""
+    return tuple(re.findall(r"[a-z]+|\d+", text.lower()))
+
+
+def _md_offer_names(model_id: str, name: str) -> tuple:
+    """The API id without path, region and maker prefixes, and the name without them."""
+    short = model_id.split("/")[-1].removesuffix("@default")
+    short = re.sub(r"^(?:databricks-|system\.ai\.)", "", short)
+    short = re.sub(r"^(?:[a-z][a-z-]*\.)+", "", short)           # "us.anthropic."
+    short = re.sub(r"(?:-v\d+)?:\d+$", "", short)                 # "-v1:0"
+    short = re.sub(r"^(?:anthropic|openai)-", "", short)
+    short = re.sub(r"(?<=\d)p(?=\d)", ".", short)                 # Fireworks "5p3"
+    name = re.sub(_MD_REGION_NAME, "", name).replace(" (latest)", "")
+    return short, re.sub(r"^(?:Anthropic|OpenAI) ", "", name)
+
+
+def _md_match(index: dict, model_id: str, name: str) -> dict | None:
+    """The only catalog model the id or the name points at; None when unsure."""
+    short, plain = _md_offer_names(model_id, name)
+    hits = {m["id"]: m for text in (short, plain) for m in index.get(_md_key(text), [])}
+    if len(hits) != 1 or "latest" in _md_key(short):     # a moving alias
+        return None
+    found = next(iter(hits.values()))
+    ours = set(_md_key(found["name"])) | set(_md_key(found["id"]))
+    words = set(_md_key(short)) | set(_md_key(plain))
+    extra_name = set(_md_key(plain)) - ours
+    if (words & _MD_VARIANTS) - ours or extra_name & {"pro", "max", "mini", "nano", "lite", "flash"}:
+        return None
+    return found
+
+
+def add_models_dev(models: list, raw: dict) -> None:
+    """Adds offers, or fills a missing price, on existing llm models. Never creates a model."""
+    index = {}
+    for m in models:
+        if m.get("category") != "llm":
+            continue
+        for key in {_md_key(t) for t in (m["name"], m["id"], re.sub(_MD_MAKERS, "", m["id"]))}:
+            index.setdefault(key, []).append(m)
+
+    offers = {}  # (catalog id, our provider) -> (preference, model, offer)
+    for source, provider in raw.get("providers", {}).items():
+        pid = MODELS_DEV_PROVIDERS.get(source, source)
+        url = provider.get("doc", "")
+        for api_id, entry in provider.get("models", {}).items():
+            cost = entry.get("cost") or {}
+            price = (cost.get("input"), cost.get("output"))
+            if (entry.get("status") == "deprecated" or "text" not in entry.get("output", [])
+                    or not all(isinstance(v, (int, float)) and v > 0 for v in price)):
+                continue
+            found = _md_match(index, api_id, entry.get("name", ""))
+            if not found:
+                continue
+            # one offer per provider: global, then no region, then US; then the shortest id
+            region = re.match(r"(global|us|eu|au|jp|in|apac)\.", api_id)
+            rank = ({"global": 0, None: 1, "us": 2}.get(region and region[1], 3), len(api_id), api_id)
+            new = {"provider_id": pid, "pricing": {"input_per_1m": price[0], "output_per_1m": price[1]},
+                   "url": url if url.startswith("https://") else "", "available": True, "notes": api_id}
+            key = (found["id"], pid)
+            if key not in offers or rank < offers[key][0]:
+                offers[key] = (rank, found, new)
+
+    for (_, pid), (_, found, new) in sorted(offers.items()):
+        old = [p for p in found["providers"] if p["provider_id"] == pid]
+        if not old:
+            found["providers"].append(new)
+        elif not any(isinstance(v, (int, float)) for p in old for v in (p.get("pricing") or {}).values()):
+            old[0]["pricing"] = {**(old[0].get("pricing") or {}), **new["pricing"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Merge LiteLLM + OpenRouter + fal.ai + HuggingFace + AIMLAPI + piapi + wavespeed + kie + runway + manual")
     parser.add_argument("--litellm",     required=True, help="Ścieżka do litellm-raw.json")
@@ -1410,6 +1491,7 @@ def main():
     parser.add_argument("--replicate",   help="Ścieżka do replicate-raw.json (opcjonalne)")
     parser.add_argument("--fireworks",   help="Ścieżka do fireworks-raw.json (opcjonalne)")
     parser.add_argument("--opencode",    help="Ścieżka do opencode-raw.json (opcjonalne)")
+    parser.add_argument("--models-dev",  help="Ścieżka do models-dev-raw.json (opcjonalne)")
     parser.add_argument("--manual",      required=True, help="Ścieżka do models-manual.json")
     parser.add_argument("--output",      required=True, help="Ścieżka wyjściowa models.json")
     args = parser.parse_args()
@@ -1503,6 +1585,10 @@ def main():
                 applied += 1
         if applied:
             print(f"  Patche:      {applied} providerów dorzuconych")
+
+    if args.models_dev and Path(args.models_dev).exists():
+        with open(args.models_dev) as f:
+            add_models_dev(merged, json.load(f))
 
     merged.sort(key=lambda m: m.get("name", "").lower())
     print(f"  Razem:       {len(merged)} modeli po merge")

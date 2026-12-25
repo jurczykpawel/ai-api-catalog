@@ -1234,6 +1234,7 @@
     color: var(--text-3);
     white-space: nowrap;
   }
+  a.footer-src-badge { color: inherit; text-decoration: none; }
   .footer-src-added   { color: var(--tone-lime); border-color: color-mix(in srgb, var(--tone-lime) 20%, transparent); }
   .footer-src-updated { color: var(--accent); border-color: var(--border-acc); }
   .footer-src-removed { color: var(--tone-rose); border-color: color-mix(in srgb, var(--tone-rose) 20%, transparent); }
@@ -2365,7 +2366,7 @@ async function loadData() {
       const sorted = Object.keys(counts).sort((a,b) => (order.indexOf(a)+1||99) - (order.indexOf(b)+1||99));
       sourcesEl.innerHTML = sorted.map(src =>
         `<span class="footer-src-badge">${srcNames[src]||src}</span>`
-      ).join('');
+      ).join('') + '<a class="footer-src-badge" href="https://models.dev" target="_blank" rel="noopener">models.dev (MIT)</a>';
     }
     const stats = modelsData.update_stats;
     if (stats && (stats.added || stats.updated || stats.removed)) {
