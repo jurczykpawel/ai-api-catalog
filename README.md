@@ -192,7 +192,7 @@ npx wrangler pages dev dist                                       # serves addre
 
 ### Daily post
 
-`scripts/write-post.py` writes one post a day about newly released models from the articles in `data/news.json`: it picks up to three releases, reads their pages, writes Polish and English, and checks every quote and number against the pages before saving. A day without a release produces no file. `.github/workflows/daily-post.yml` runs it after the news radar and needs the `CLAUDE_CODE_OAUTH_TOKEN` secret (`claude setup-token`). The prompts are in `scripts/write-post-prompts/`.
+`scripts/write-post.py` writes about newly released models from the articles in `data/news.json`: it picks up to three releases a day and gives each its own post, addressed by the model name and written for search (the name and the price up front, headings phrased as readers ask). It reads the source pages, writes Polish and English, and checks every quote and number against them before saving. A release that fails the check is left out; an address that already exists is skipped; a day without a release produces no file. Each post is marked `ai: true`, and its page says so under the text (wording in `blog/src/blog.ts`). `.github/workflows/daily-post.yml` runs it after the news radar and needs the `CLAUDE_CODE_OAUTH_TOKEN` secret (`claude setup-token`). The prompts are in `scripts/write-post-prompts/`.
 
 Locally, with [Claude Code](https://code.claude.com) installed and signed in:
 

@@ -45,7 +45,7 @@ const alternates = twin ? { [locale]: path, [other]: twin } : { [locale]: path }
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    {[jsonLd ?? []].flat().map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
     <Fragment set:html={favicon} />
     <Fragment set:html={consentStyles} />
     <script is:inline src="/_c/consent.js"></script>

@@ -27,23 +27,25 @@ PAGE = """<html><head><script>var x = 999;</script></head><body><nav>Menu 777</n
 </article><footer>Footer 555</footer></body></html>"""
 
 QUOTE = "Helium costs $2.00 per million input tokens"
-PL = ("Vendor wydał model Helium, który kosztuje 2 dolary za 1 mln tokenów na wejściu. "
-      + "To model ogólny do codziennej pracy z tekstem i kodem. " * 7)
-EN = ("Vendor released Helium, which costs $2 per 1M input tokens. "
-      + "It is a general model for everyday work with text and code. " * 7)
+NAME = "Claude Sonnet 5.6"
+POST, POST2 = "claude-sonnet-5-6", "vendor-live-mini"
+FILL_PL = "To model ogólny do codziennej pracy z tekstem i kodem. "
+FILL_EN = "It is a general model for everyday work with text and code. "
 
 
-def topic(url=URL, pl=PL, en=EN, quote=QUOTE):
-    return {"paragraphs_pl": [pl], "paragraphs_en": [en], "model_names": ["Claude Sonnet 5.6"],
-            "facts": [{"fact": "price", "quote": quote, "url": url}]}
-
-
-def draft(*topics, **extra):
-    return {"title_pl": "Helium: nowy model od Vendora", "title_en": "Helium: a new model from Vendor",
-            "description_pl": "Vendor wydał model Helium. Sprawdź cenę, okno kontekstu i miejsce, w którym go użyjesz od dziś.",
-            "description_en": "Vendor released Helium. See the price, the context window and where you can use it from today.",
-            "question_pl": "Do czego go użyjesz?", "question_en": "What will you use it for?",
-            "topics": list(topics) or [topic()], **extra}
+def draft(name=NAME, url=URL, quote=QUOTE, pl="", en="", heading="", **extra):
+    """A writer's answer that passes every check; `pl`, `en` and `heading` are appended."""
+    out = {"model_names": [name], "facts": [{"fact": "price", "quote": quote, "url": url}]}
+    for lang, fill, more, title, cost, ask in (
+            ("pl", FILL_PL, pl, "cena i dostępność", "2 dolary za 1 mln tokenów na wejściu", "Ile kosztuje"),
+            ("en", FILL_EN, en, "pricing and access", "$2 per 1M input tokens", "How much is")):
+        out[f"title_{lang}"] = f"{name}: {title}"
+        out[f"description_{lang}"] = f"{name} - {cost}. " + fill + "Sprawdź, gdzie go użyć."
+        out[f"intro_{lang}"] = [f"{name}: {cost}. {fill * 3}"]
+        out[f"sections_{lang}"] = [{"heading": f"{ask} {name}?{heading}", "paragraphs": [fill * 5 + more]},
+                                   {"heading": "Gdzie?", "paragraphs": [fill * 4]}]
+        out[f"question_{lang}"] = "Do czego go użyjesz?"
+    return {**out, **extra}
 
 
 class WritePost(unittest.TestCase):
@@ -56,7 +58,7 @@ class WritePost(unittest.TestCase):
         self.articles([("Introducing Helium", URL, "2026-12-18")])
         self.pages = {URL: PAGE, URL2: PAGE}
         self.topics = [{"urls": [URL]}]
-        self.drafts = [draft()]
+        self.drafts = {URL: [draft()], URL2: [draft("Vendor Live Mini", URL2)]}
         self.verdicts = []
         self.asked = []
 
@@ -69,7 +71,8 @@ class WritePost(unittest.TestCase):
         if role == "choose":
             return {"topics": self.topics}
         if role == "write":
-            return self.drafts.pop(0) if len(self.drafts) > 1 else self.drafts[0]
+            queue = self.drafts[URL2 if URL2 in user.split("</source_material>")[0] else URL]
+            return queue.pop(0) if len(queue) > 1 else queue[0]
         return {"issues": self.verdicts.pop(0) if self.verdicts else []}
 
     def get(self, url):
@@ -122,15 +125,24 @@ class WritePost(unittest.TestCase):
         self.run_day()
         self.assertEqual([("The post is dated 2026-12-18." in u) for r, u in self.asked if r != "choose"], [True, True])
 
+    def two_topics(self):
+        self.articles([("Helium", URL, "2026-12-18"), ("Live", URL2, "2026-12-17")])
+        self.topics = [{"urls": [URL]}, {"urls": [URL2]}]
+
+    def read(self, name):
+        return (self.content / f"{name}.md").read_text()
+
     def test_pair_of_files_passes_the_blog_rules(self):
         self.assertEqual(self.run_day(), 0)
-        self.assertEqual(self.files(), ["en/helium-a-new-model-from-vendor.md", "helium-a-new-model-from-vendor.md"])
-        post = (self.content / "helium-a-new-model-from-vendor.md").read_text()
+        self.assertEqual(self.files(), [f"{POST}.md", f"en/{POST}.md"])
+        post = self.read(POST)
         self.assertIn(f"url: {URL}", post)
         self.assertIn('models: ["claude-sonnet-5-6"]', post)
         self.assertNotIn("draft:", post)
         self.assertIn('name: "Vendor: Introducing Helium"', post)
         self.assertNotIn(f"]({URL})", post)
+        self.assertIn(f"\n\n## Ile kosztuje {NAME}?\n\n", post)
+        self.assertLess(post.index(f"{NAME}: 2 dolary"), post.index("\n## "))
         self.assertNotIn("999", self.asked[1][1])
         self.assertNotIn("Menu 777", self.asked[1][1])
         if shutil.which("node") and (ROOT / "blog" / "node_modules").exists():
@@ -138,54 +150,111 @@ class WritePost(unittest.TestCase):
                                    text=True, env={**os.environ, "BLOG_CONTENT_DIR": f"{self.content}/"})
             self.assertEqual(check.returncode, 0, check.stderr)
 
-    def test_two_topics_get_a_link_under_each(self):
-        self.articles([("Helium", URL, "2026-12-18"), ("Live", URL2, "2026-12-17")])
-        self.topics = [{"urls": [URL]}, {"urls": [URL2]}]
-        self.drafts = [draft(topic(), topic(url=URL2))]
+    def test_both_languages_say_the_post_was_written_by_ai(self):
+        self.run_day()
+        for name in (POST, f"en/{POST}"):
+            self.assertIn("\nai: true\n", self.read(name))
+
+    def test_two_topics_are_two_posts(self):
+        self.two_topics()
         self.assertEqual(self.run_day(), 0)
-        post = (self.content / "helium-a-new-model-from-vendor.md").read_text()
-        self.assertIn(f"Źródło: [Vendor]({URL})", post)
-        self.assertIn(f"Źródło: [Vendor]({URL2})", post)
-        self.assertEqual(post.count("\n## "), 2)
+        self.assertEqual(self.files(), [f"{POST}.md", f"en/{POST}.md", f"en/{POST2}.md", f"{POST2}.md"])
+        self.assertNotIn(URL2, self.read(POST))
+        self.assertNotIn(URL + "\n", self.read(POST2))
+        for role, user in self.asked[1:]:
+            self.assertEqual(user.count("<source_material>"), 1)
+
+    def test_a_rejected_topic_does_not_stop_the_other(self):
+        self.two_topics()
+        self.drafts[URL2] = [draft("Vendor Live Mini", URL2, en="It has 9000 layers.")]
+        self.assertEqual(self.run_day(), 0)
+        self.assertEqual(self.files(), [f"{POST}.md", f"en/{POST}.md"])
+        self.assertIn("⚠ 1 of 2", self.output)
+
+    def test_a_crashing_topic_does_not_stop_the_other(self):
+        self.two_topics()
+        self.drafts[URL2] = [{}]
+        self.assertEqual(self.run_day(), 0)
+        self.assertEqual(self.files(), [f"{POST}.md", f"en/{POST}.md"])
+
+    def test_all_topics_rejected_means_failure(self):
+        self.two_topics()
+        self.drafts = {URL: [draft(en="It has 9000 layers.")], URL2: [draft(url=URL2, en="It has 9000 layers.")]}
+        self.assertEqual(self.run_day(), 1)
+        self.assertEqual(self.files(), [])
+
+    def test_an_existing_address_of_the_model_is_a_repeat(self):
+        self.content.mkdir()
+        (self.content / f"{POST}.md").write_text("old")
+        self.assertEqual(self.run_day(), 1)
+        self.assertEqual((self.files(), self.read(POST)), ([f"{POST}.md"], "old"))
+        self.assertIn("already", self.output)
+
+    def test_models_released_together_share_one_address(self):
+        self.drafts[URL] = [draft("Mistral 5 Nano", model_names=["Mistral 5 Nano", "Mistral 5 Flash"],
+                                  pl="Mistral 5.", en="Mistral 5.")]
+        self.pages[URL] = PAGE.replace("</article>", "<p>Mistral 5 Nano and Flash.</p></article>")
+        self.assertEqual(self.run_day(), 0)
+        self.assertEqual(self.files(), ["en/mistral-5-nano-flash.md", "mistral-5-nano-flash.md"])
 
     def assert_repaired(self, bad, expected):
-        self.drafts = [bad, draft()]
+        self.drafts[URL] = [bad, draft()]
         self.assertEqual(self.run_day(), 0)
         self.assertEqual(self.roles().count("write"), 2)
         self.assertIn(expected, [u for r, u in self.asked if r == "write"][1])
         self.assertEqual(len(self.files()), 2)
 
     def assert_rejected(self, bad):
-        self.drafts = [bad]
+        self.drafts[URL] = [bad]
         self.assertEqual(self.run_day(), 1)
         self.assertEqual(self.roles().count("write"), 3)
         self.assertEqual(self.files(), [])
 
     def test_quote_outside_the_source_goes_back_to_the_writer(self):
-        self.assert_repaired(draft(topic(quote="Helium is the best model in the world")), "best model in the world")
+        self.assert_repaired(draft(quote="Helium is the best model in the world"), "best model in the world")
 
     def test_number_outside_the_source_goes_back_to_the_writer(self):
-        self.assert_repaired(draft(topic(pl=PL + " Kontekst to 128 tys. tokenów.")), "128 tys.")
+        self.assert_repaired(draft(pl="Kontekst to 128 tys. tokenów."), "128 tys.")
 
     def test_number_in_the_title_is_checked(self):
-        self.assert_repaired(draft(title_en="Helium is 40% cheaper now"), "40%")
+        self.assert_repaired(draft(title_en=f"{NAME} is 40% cheaper now"), "40%")
+
+    def test_number_in_a_heading_is_checked(self):
+        self.assert_repaired(draft(heading=" 77?"), "`77`")
+
+    def test_markup_in_a_heading_goes_back(self):
+        self.assert_repaired(draft(heading=" [x](y)"), "plain text")
 
     def test_number_spellings_of_the_same_value_match(self):
-        self.drafts = [draft(topic(pl=PL + " Kontekst: 1 000 000 tokenów, czyli milion, od 18 grudnia 2026. Cena 2,00 dol.",
-                                   en=EN + " Context: 1,000,000 tokens, from 18 December 2026."))]
+        self.drafts[URL] = [draft(pl="Kontekst: 1 000 000 tokenów, czyli milion, od 18 grudnia 2026. Cena 2,00 dol.",
+                                  en="Context: 1,000,000 tokens, from 18 December 2026.")]
         self.assertEqual(self.run_day(), 0)
         self.assertEqual(self.roles().count("write"), 1)
 
     def test_quote_matches_across_spacing_and_quote_marks(self):
-        self.drafts = [draft(topic(quote='has a 1M token context window. Developers can use it through the "Helium API"'))]
+        self.drafts[URL] = [draft(quote='has a 1M token context window. Developers can use it through the "Helium API"')]
         self.assertEqual(self.run_day(), 0)
         self.assertEqual(self.roles().count("write"), 1)
 
-    def test_model_name_becomes_a_heading_so_it_is_checked(self):
-        self.assert_repaired(draft({**topic(), "model_names": ["[Helium](x)"]}), "plain text")
+    def test_search_rules_are_repaired(self):
+        good = draft()
+        for field, value, expected in (
+                ("title_pl", f"Nowość: {NAME} od Vendora", "start the title"),
+                ("title_en", f"{NAME}: pricing, features, context and access", "title_en has"),
+                ("description_en", f"{NAME} is out. See the price and where to use it from today.", "description_en has"),
+                ("description_en", "A new model is out. " * 7, "name the model"),
+                ("intro_pl", ["Vendor wydał nowy model. " + FILL_PL * 3], "name the model"),
+                ("sections_en", [{"heading": "What is it?", "paragraphs": [FILL_EN * 9]}] * 2, "one heading"),
+                ("sections_pl", good["sections_pl"][:1], "headings"),
+                ("sections_en", good["sections_en"] + [{"heading": "More?", "paragraphs": [FILL_EN * 25]}], "words"),
+                ("model_names", [], "model_names")):
+            with self.subTest(expected):
+                self.asked = []
+                shutil.rmtree(self.content, ignore_errors=True)
+                self.assert_repaired({**good, field: value}, expected)
 
     def test_verifier_remark_is_repaired(self):
-        self.verdicts = [[{"topic": 1, "sentence": "Vendor wydał model", "problem": "not in the source"}]]
+        self.verdicts = [[{"sentence": "Vendor wydał model", "problem": "not in the source"}]]
         self.assert_repaired(draft(), "not in the source")
 
     def test_html_links_and_addresses_go_back(self):
@@ -193,21 +262,10 @@ class WritePost(unittest.TestCase):
             with self.subTest(text):
                 self.asked = []
                 shutil.rmtree(self.content, ignore_errors=True)
-                self.assert_repaired(draft(topic(en=f"{EN} {text}")), "plain text")
+                self.assert_repaired(draft(en=text), "plain text")
 
     def test_still_wrong_after_two_rounds_means_no_post(self):
-        self.assert_rejected(draft(topic(en=EN + " It has 9000 layers.")))
-
-    def test_length_rules_are_part_of_the_loop(self):
-        self.assert_rejected(draft(title_pl="Helium"))
-
-    def test_only_the_failing_topic_drops(self):
-        self.articles([("Helium", URL, "2026-12-18"), ("Live", URL2, "2026-12-17")])
-        self.topics = [{"urls": [URL]}, {"urls": [URL2]}]
-        bad = draft(topic(), topic(url=URL2, en=EN + " It has 9000 layers."))
-        self.drafts = [bad, bad, bad, draft()]
-        self.assertEqual(self.run_day(), 0)
-        self.assertNotIn(URL2, (self.content / "helium-a-new-model-from-vendor.md").read_text())
+        self.assert_rejected(draft(en="It has 9000 layers."))
 
     def test_every_topic_without_a_page_is_a_failure(self):
         self.pages = {}
