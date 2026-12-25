@@ -47,16 +47,16 @@ echo "  AI API Catalog — tygodniowy update"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
 echo ""
-echo "[1/9] Pobieranie LiteLLM..."
+echo "[1/10] Pobieranie LiteLLM..."
 fetch_with_retry "LiteLLM" curl -s --fail "$LITELLM_URL" -o "$DATA_DIR/litellm-raw.json"
 echo "✓ litellm-raw.json (lub cache, jeśli fetch zawiódł)"
 
 echo ""
-echo "[2/9] Pobieranie OpenRouter..."
+echo "[2/10] Pobieranie OpenRouter..."
 fetch_with_retry "OpenRouter" python3 "$SCRIPT_DIR/fetch-openrouter.py" "$DATA_DIR/openrouter-raw.json"
 
 echo ""
-echo "[3/9] Pobieranie fal.ai..."
+echo "[3/10] Pobieranie fal.ai..."
 if [ -n "$FAL_PREFETCHED" ]; then
   echo "✓ fal.ai — pobrano wcześniej przez SSH, pomijam"
 else
@@ -64,23 +64,23 @@ else
 fi
 
 echo ""
-echo "[4/9] Pobieranie HuggingFace..."
+echo "[4/10] Pobieranie HuggingFace..."
 fetch_with_retry "HuggingFace" python3 "$SCRIPT_DIR/fetch-huggingface.py" "$DATA_DIR/huggingface-raw.json"
 
 echo ""
-echo "[5/9] Pobieranie AIMLAPI..."
+echo "[5/10] Pobieranie AIMLAPI..."
 fetch_with_retry "AIMLAPI" python3 "$SCRIPT_DIR/fetch-aimlapi.py" "$DATA_DIR/aimlapi-raw.json"
 
 echo ""
-echo "[6/9] Pobieranie piapi.ai (curated)..."
+echo "[6/10] Pobieranie piapi.ai (curated)..."
 python3 "$SCRIPT_DIR/fetch-piapi.py" "$DATA_DIR/piapi-raw.json"
 
 echo ""
-echo "[7/9] Pobieranie WaveSpeed (curated)..."
+echo "[7/10] Pobieranie WaveSpeed (curated)..."
 python3 "$SCRIPT_DIR/fetch-wavespeed.py" "$DATA_DIR/wavespeed-raw.json"
 
 echo ""
-echo "[8/9] Pobieranie kie.ai + Runway ML + Replicate + Fireworks + MiniMax + Bedrock + OpenCode (curated/API)..."
+echo "[8/10] Pobieranie kie.ai + Runway ML + Replicate + Fireworks + MiniMax + Bedrock + OpenCode (curated/API)..."
 python3 "$SCRIPT_DIR/fetch-kie.py" "$DATA_DIR/kie-raw.json"
 python3 "$SCRIPT_DIR/fetch-minimax.py" "$DATA_DIR/minimax-raw.json"
 python3 "$SCRIPT_DIR/fetch-bedrock.py" "$DATA_DIR/bedrock-raw.json"
@@ -98,7 +98,11 @@ else
 fi
 
 echo ""
-echo "[9/9] Merge + walidacja..."
+echo "[9/10] Pobieranie models.dev..."
+fetch_with_retry "models.dev" python3 "$SCRIPT_DIR/fetch-models-dev.py" "$DATA_DIR/models-dev-raw.json"
+
+echo ""
+echo "[10/10] Merge + walidacja..."
 python3 "$SCRIPT_DIR/merge-data.py" \
     --litellm     "$DATA_DIR/litellm-raw.json" \
     --openrouter  "$DATA_DIR/openrouter-raw.json" \
@@ -114,6 +118,7 @@ python3 "$SCRIPT_DIR/merge-data.py" \
     --minimax     "$DATA_DIR/minimax-raw.json" \
     --bedrock     "$DATA_DIR/bedrock-raw.json" \
     --opencode    "$DATA_DIR/opencode-raw.json" \
+    --models-dev  "$DATA_DIR/models-dev-raw.json" \
     --manual      "$DATA_DIR/models-manual.json" \
     --output      "$DATA_DIR/models.json"
 
