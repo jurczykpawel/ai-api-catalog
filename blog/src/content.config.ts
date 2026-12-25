@@ -14,6 +14,8 @@ const blog = defineCollection({
     draft: z.boolean().optional(),
     sources: z.array(z.strictObject({ name: z.string(), url: z.url() })).default([]),
     models: z.array(z.string()).default([]),
+    // Written by scripts/write-post.py; the page then says so under the text.
+    ai: z.boolean().optional(),
     // A picture from a source; a post without one gets a drawing (scripts/make-art.mjs).
     image: z.strictObject({ file: image(), alt: z.string(), source: z.strictObject({ name: z.string(), url: z.url() }) }).optional(),
   }),

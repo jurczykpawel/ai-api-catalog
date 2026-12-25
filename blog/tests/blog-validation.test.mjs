@@ -88,3 +88,7 @@ test('both languages show the same picture from the same source', () => {
     (d) => { const image = picture(d); const sources = [{ name: 'A', url: 'https://example.com/news' }, { name: 'B', url: 'https://example.com/b' }]; write(d, 'pl', 'news', { sources, image: image('pl') }); write(d, 'en', 'news', { sources, image: image('en', { source: { name: 'B', url: 'https://example.com/b' } }) }); },
   ]) assert.match(problems(setup), /en\/news\.md: `image` differs/);
 });
+
+test('the AI mark matches between languages', () => {
+  assert.match(problems((d) => { write(d, 'pl', 'news', { ai: true }); write(d, 'en', 'news'); }), /en\/news\.md: `ai` differs/);
+});

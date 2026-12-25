@@ -77,6 +77,7 @@ function imageProblems({ data }, file, dir) {
 
 const shared = {
   date: (d) => d.date,
+  ai: (d) => d.ai === true,
   models: (d) => JSON.stringify(d.models ?? []),
   sources: (d) => JSON.stringify((Array.isArray(d.sources) ? d.sources : []).map((s) => s?.url).sort()),
   // The same file seen from the two folders, and the same page.

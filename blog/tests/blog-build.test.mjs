@@ -118,3 +118,30 @@ test('a source picture shaped like a share card is the share image', () => {
   assert.ok(site.has(local(meta(html, 'og:image'))));
   assert.equal(meta(html, 'og:image:alt'), 'Screenshot from the announcement');
 });
+
+test('a post written by AI says so under its text; a hand written one does not', () => {
+  const content = tmp();
+  pair(content, 'by-ai', { ai: true });
+  pair(content, 'by-hand');
+  const site = build(content);
+  for (const [name, line] of [
+    ['blog/by-ai.html', 'Wpis przygotowany przez AI na podstawie podanych źródeł. Może zawierać błędy, a aktualne ceny mogą się różnić.'],
+    ['en/blog/by-ai.html', 'This post was prepared by AI from the sources listed. It may contain mistakes, and current prices may differ.'],
+  ]) {
+    assert.ok(site.read(name).includes(line), name);
+    assert.ok(!site.read(name.replace('by-ai', 'by-hand')).includes(line), name);
+  }
+});
+
+test('a post page tells search engines where it sits', () => {
+  const content = tmp();
+  pair(content, 'crumbs');
+  const site = build(content);
+  const data = [...site.read('en/blog/crumbs.html').matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const list = data.find((d) => d['@type'] === 'BreadcrumbList');
+  assert.deepEqual(list.itemListElement.map((i) => [i.position, i.item]), [
+    [1, 'https://aiapi.techskills.academy/'],
+    [2, 'https://aiapi.techskills.academy/en/blog'],
+    [3, 'https://aiapi.techskills.academy/en/blog/crumbs'],
+  ]);
+});

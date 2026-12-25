@@ -30,7 +30,7 @@ const publisher = { '@type': 'Organization', name: 'TechSkills Academy', url: 'h
   image={share.og}
   imageAlt={share.alt}
   noindex={post.draft}
-  jsonLd={{
+  jsonLd={[{
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
@@ -43,7 +43,11 @@ const publisher = { '@type': 'Organization', name: 'TechSkills Academy', url: 'h
     image: SITE + share.cover,
     author: publisher,
     publisher,
-  }}
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [[c.home, '/'], ['Blog', blogHome(locale)], [post.title, post.url]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })),
+  }]}
 >
   <article class="page post">
     <a class="back" href={blogHome(locale)}>{c.all}</a>
@@ -57,6 +61,7 @@ const publisher = { '@type': 'Organization', name: 'TechSkills Academy', url: 'h
       {source && <figcaption>{c.source}: <a href={source.url} rel="noopener">{source.name}</a></figcaption>}
     </figure>
     <div class="text"><Content /></div>
+    {post.ai && <p class="small ai">{c.ai}</p>}
     {models.length > 0 && (
       <section aria-labelledby="models">
         <h2 id="models">{c.models}</h2>
