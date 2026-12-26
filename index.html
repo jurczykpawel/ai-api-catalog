@@ -2498,17 +2498,19 @@ function getFilteredModels() {
 
   if (filters.search) {
     const normalize = s => (s || '').toLowerCase().replace(/[-_./]+/g, ' ').replace(/\s+/g, ' ').trim();
-    const q = normalize(filters.search);
+    // GitHub #35: a space inside a name is not part of it, so "Qwen3.8 Max" finds "Qwen 3.8 Max".
+    const squash = s => normalize(s).replace(/ /g, '');
+    const q = squash(filters.search);
     result = result.filter(m =>
-      normalize(m.id).includes(q) ||
-      normalize(m.name).includes(q) ||
-      normalize(m.description).includes(q) ||
-      normalize(m.description_pl).includes(q) ||
-      normalize(m.description_en).includes(q) ||
-      (m.tags || []).some(tag => normalize(tag).includes(q)) ||
+      squash(m.id).includes(q) ||
+      squash(m.name).includes(q) ||
+      squash(m.description).includes(q) ||
+      squash(m.description_pl).includes(q) ||
+      squash(m.description_en).includes(q) ||
+      (m.tags || []).some(tag => squash(tag).includes(q)) ||
       m.providers.some(p => {
         const prov = allProviders[p.provider_id];
-        return prov && normalize(prov.name).includes(q);
+        return prov && squash(prov.name).includes(q);
       })
     );
   }
@@ -3519,7 +3521,8 @@ document.addEventListener('click', () => {
 function filterCompareSearch(query) {
   const container = document.getElementById('compare-search-results');
   const normalize = s => (s || '').toLowerCase().replace(/[-_./]+/g, ' ').replace(/\s+/g, ' ').trim();
-  const q = normalize(query);
+  const squash = s => normalize(s).replace(/ /g, '');
+  const q = squash(query);
   let catFilter = null;
   if (compareState.models.length > 0) {
     const firstModel = allModels.find(m => m.id === compareState.models[0]);
@@ -3531,9 +3534,9 @@ function filterCompareSearch(query) {
     if (catFilter && m.category !== catFilter) return false;
     if (!m.providers.some(p => p.available)) return false;
     if (!q) return true;
-    return normalize(m.id).includes(q) ||
-           normalize(m.name).includes(q) ||
-           (m.tags || []).some(tag => normalize(tag).includes(q));
+    return squash(m.id).includes(q) ||
+           squash(m.name).includes(q) ||
+           (m.tags || []).some(tag => squash(tag).includes(q));
   });
 
   candidates.sort((a, b) => getBestPriceNum(a) - getBestPriceNum(b));
