@@ -1012,7 +1012,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-25T20:36:12.808Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -4413,7 +4413,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-16T18:00:36.549Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -9949,7 +9949,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -13116,7 +13117,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -14800,7 +14802,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-16T20:39:06.286Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -18485,22 +18487,22 @@
           "privacyPolicyURL": "https://morphllm.com/privacy"
         },
         "pricing": {
-          "prompt": "0.00000002",
-          "completion": "0.000000119",
+          "prompt": "0.000000023",
+          "completion": "0.000000135",
           "input_cache_read": "0.000000001",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000002",
+              "price": "0.000000023",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000119",
+              "price": "0.000000135",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -18518,14 +18520,14 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000002",
+            "price": "0.000000023",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000119",
+            "price": "0.000000135",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -22036,7 +22038,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-21T17:33:50.289Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -30059,7 +30061,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -30648,22 +30651,22 @@
           "privacyPolicyURL": "https://morphllm.com/privacy"
         },
         "pricing": {
-          "prompt": "0.000000485",
-          "completion": "0.000001466",
+          "prompt": "0.0000005",
+          "completion": "0.000001337",
           "input_cache_read": "0.000000015",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000485",
+              "price": "0.0000005",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000001466",
+              "price": "0.000001337",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -30681,14 +30684,14 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000485",
+            "price": "0.0000005",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000001466",
+            "price": "0.000001337",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -31252,7 +31255,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -33727,9 +33731,9 @@
           "stop",
           "seed",
           "max_tokens",
+          "parallel_tool_calls",
           "min_p",
           "logit_bias",
-          "parallel_tool_calls",
           "reasoning_effort",
           "max_completion_tokens"
         ],
@@ -34428,7 +34432,8 @@
           "response_format",
           "structured_outputs",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -37439,7 +37444,8 @@
           "response_format",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -42470,7 +42476,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -44356,7 +44363,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -47769,7 +47777,8 @@
           "top_logprobs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -48702,7 +48711,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "response_format"
+          "response_format",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -48802,7 +48812,7 @@
         "supported_parameter_descriptors": null,
         "provider_region": "us",
         "declared_region": null,
-        "deprecation_date": null,
+        "deprecation_date": "2027-01-04T13:00:00.000Z",
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
@@ -48810,7 +48820,7 @@
         "status": 0
       },
       "display_required_attestation_types": [],
-      "variant_deprecation_date": null
+      "variant_deprecation_date": "2027-01-04T13:00:00.000Z"
     },
     {
       "slug": "heygen/heygen-decision-1-turbo",
@@ -50183,7 +50193,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-12T03:38:01.463Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -54551,7 +54561,8 @@
           "tools",
           "logprobs",
           "top_logprobs",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -54914,7 +54925,8 @@
           "response_format",
           "structured_outputs",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -56738,7 +56750,8 @@
           "structured_outputs",
           "logprobs",
           "top_logprobs",
-          "max_completion_tokens"
+          "max_completion_tokens",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -57040,7 +57053,8 @@
           "structured_outputs",
           "logprobs",
           "top_logprobs",
-          "max_completion_tokens"
+          "max_completion_tokens",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -57987,7 +58001,8 @@
           "repetition_penalty",
           "stop",
           "seed",
-          "max_tokens"
+          "max_tokens",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -62738,7 +62753,8 @@
           "repetition_penalty",
           "stop",
           "seed",
-          "max_tokens"
+          "max_tokens",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -69089,7 +69105,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -70161,7 +70178,8 @@
           "repetition_penalty",
           "stop",
           "seed",
-          "max_tokens"
+          "max_tokens",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -70865,7 +70883,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -73778,7 +73797,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "response_format"
+          "response_format",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -75100,7 +75120,8 @@
           "structured_outputs",
           "logprobs",
           "top_logprobs",
-          "reasoning_effort"
+          "reasoning_effort",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -76876,7 +76897,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-12T03:38:01.463Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -77111,7 +77132,8 @@
           "max_tokens",
           "tools",
           "tool_choice",
-          "structured_outputs"
+          "structured_outputs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -77446,7 +77468,8 @@
           "response_format",
           "structured_outputs",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -79592,7 +79615,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -83592,7 +83616,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-21T17:33:48.606Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -90164,7 +90188,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -90786,29 +90811,29 @@
           "privacyPolicyURL": "https://maas-global.oss-ap-southeast-1.aliyuncs.com/Privacy%20Policy%20Legal.pdf"
         },
         "pricing": {
-          "prompt": "0.000000075",
-          "completion": "0.000000225",
-          "input_cache_read": "0.000000015",
-          "discount": 0.75,
+          "prompt": "0.0000004",
+          "completion": "0.0000012",
+          "input_cache_read": "0.00000008",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000075",
+              "price": "0.0000004",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000225",
+              "price": "0.0000012",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000015",
+              "price": "0.00000008",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -90819,21 +90844,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000075",
+            "price": "0.0000004",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000225",
+            "price": "0.0000012",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000015",
+            "price": "0.00000008",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -90869,7 +90894,7 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.75,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-23T08:16:15.029Z",
@@ -94972,7 +94997,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -99145,7 +99171,8 @@
           "response_format",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -105541,7 +105568,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -107776,9 +107804,9 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "bcd688a1-6b27-4f8e-b0ae-2ad706623939",
-        "name": "Inworld | xiaomi/mimo-v2.6-flash-20260921",
-        "context_length": 524288,
+        "id": "5a4f83c9-eb01-4268-a607-eaf6d5ce435a",
+        "name": "Venice | xiaomi/mimo-v2.6-flash-20260921",
+        "context_length": 1000000,
         "model": {
           "slug": "xiaomi/mimo-v2.6-flash",
           "hf_slug": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
@@ -107848,13 +107876,13 @@
         },
         "model_variant_slug": "xiaomi/mimo-v2.6-flash",
         "model_variant_permaslug": "xiaomi/mimo-v2.6-flash-20260921",
-        "adapter_name": "OpenAIAdapter",
-        "provider_name": "Inworld",
+        "adapter_name": "VeniceAdapter",
+        "provider_name": "Venice",
         "provider_info": {
-          "name": "Inworld",
-          "displayName": "Inworld",
-          "slug": "inworld",
-          "baseUrl": "https://api.inworld.ai/v1",
+          "name": "Venice",
+          "displayName": "Venice",
+          "slug": "venice",
+          "baseUrl": "https://api.venice.ai/api/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -107863,8 +107891,8 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://inworld.ai/terms",
-            "privacyPolicyURL": "https://inworld.ai/privacy",
+            "termsOfServiceURL": "https://venice.ai/legal/tos",
+            "privacyPolicyURL": "https://venice.ai/legal/privacy-policy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
@@ -107873,10 +107901,10 @@
           ],
           "hasChatCompletions": true,
           "hasCompletions": false,
-          "isAbortable": false,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "OpenAIAdapter",
+          "adapterName": "VeniceAdapter",
           "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
@@ -107885,20 +107913,20 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://inworld.ai&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://venice.ai&size=256"
           },
           "sendClientIp": false,
-          "pricingStrategy": "openai_extended"
+          "pricingStrategy": "openai_chat_completions"
         },
-        "provider_permaslug": "inworld",
-        "provider_display_name": "Inworld",
-        "provider_slug": "inworld/us",
+        "provider_permaslug": "venice",
+        "provider_display_name": "Venice",
+        "provider_slug": "venice/fp8",
         "derived_service_tier": null,
-        "provider_model_id": "inworld/models/mimo-v2.6-flash",
-        "quantization": "unknown",
+        "provider_model_id": "xiaomi-mimo-v2-6-flash",
+        "quantization": "fp8",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
         "max_completion_tokens": 131072,
         "max_tokens_per_image": null,
@@ -107911,10 +107939,12 @@
           "stop",
           "frequency_penalty",
           "presence_penalty",
-          "response_format",
+          "top_k",
+          "structured_outputs",
           "tools",
           "tool_choice",
-          "structured_outputs"
+          "strict_tool_schemas",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -107926,33 +107956,33 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://inworld.ai/terms",
-          "privacyPolicyURL": "https://inworld.ai/privacy"
+          "termsOfServiceURL": "https://venice.ai/legal/tos",
+          "privacyPolicyURL": "https://venice.ai/legal/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.000000126",
-          "completion": "0.000000252",
-          "input_cache_read": "0.0000000027",
-          "discount": 0.1,
+          "prompt": "0.00000014",
+          "completion": "0.00000028",
+          "input_cache_read": "0.0000000028",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000126",
+              "price": "0.00000014",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000252",
+              "price": "0.00000028",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.0000000027",
+              "price": "0.0000000028",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -107963,21 +107993,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000126",
+            "price": "0.00000014",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000252",
+            "price": "0.00000028",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.0000000027",
+            "price": "0.0000000028",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -107998,8 +108028,6 @@
         "has_completions": false,
         "has_chat_completions": true,
         "features": {
-          "supports_base64_video_input": false,
-          "supports_video_urls": false,
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
@@ -108012,14 +108040,14 @@
         "supported_stt_parameters": null,
         "supported_tts_output_parameters": null,
         "supported_parameter_descriptors": null,
-        "provider_region": "us",
+        "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.1,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-16T20:31:17.141Z",
-        "status": 0
+        "created_at": "2026-09-28T15:57:42.136Z",
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -108231,7 +108259,8 @@
           "tools",
           "tool_choice",
           "response_format",
-          "structured_outputs"
+          "structured_outputs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -109453,7 +109482,8 @@
           "stop",
           "logprobs",
           "top_logprobs",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -109807,7 +109837,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -111009,6 +111040,7 @@
           "structured_outputs",
           "tools",
           "tool_choice",
+          "parallel_tool_calls",
           "logprobs",
           "top_logprobs",
           "min_p",
@@ -111585,8 +111617,8 @@
           "logit_bias",
           "top_k",
           "min_p",
-          "strict_tool_schemas",
           "reasoning_effort",
+          "strict_tool_schemas",
           "max_completion_tokens"
         ],
         "excluded_parameters": [],
@@ -114018,6 +114050,7 @@
           "tools",
           "tool_choice",
           "verbosity",
+          "parallel_tool_calls",
           "max_completion_tokens"
         ],
         "excluded_parameters": [
@@ -118321,7 +118354,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -121238,7 +121272,8 @@
           "top_logprobs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -124184,7 +124219,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -125411,7 +125447,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -125624,7 +125660,8 @@
           "stop",
           "logprobs",
           "top_logprobs",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -127149,7 +127186,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -129629,7 +129666,8 @@
           "response_format",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -130483,15 +130521,15 @@
           "tool_choice",
           "logprobs",
           "top_logprobs",
-          "frequency_penalty",
-          "logit_bias",
-          "presence_penalty",
-          "repetition_penalty",
-          "top_k",
-          "reasoning_effort",
-          "min_p",
           "parallel_tool_calls",
-          "strict_tool_schemas"
+          "frequency_penalty",
+          "presence_penalty",
+          "top_k",
+          "min_p",
+          "logit_bias",
+          "repetition_penalty",
+          "strict_tool_schemas",
+          "reasoning_effort"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -131163,7 +131201,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -132096,7 +132135,8 @@
           "tool_choice",
           "logprobs",
           "top_logprobs",
-          "strict_tool_schemas"
+          "strict_tool_schemas",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -132779,7 +132819,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -138721,7 +138762,8 @@
           "logprobs",
           "top_logprobs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -139061,7 +139103,8 @@
           "stop",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -140069,7 +140112,8 @@
           "logprobs",
           "top_logprobs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "reasoning_effort"
@@ -142889,7 +142933,8 @@
           "tools",
           "tool_choice",
           "response_format",
-          "logit_bias"
+          "logit_bias",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -149021,7 +149066,8 @@
           "tool_choice",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "structured_outputs"
@@ -156589,7 +156635,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -159599,7 +159646,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -161541,7 +161589,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -163483,7 +163532,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -164884,7 +164934,8 @@
           "top_k",
           "stop",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -169560,7 +169611,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-06-18T03:41:22.084Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -169799,7 +169850,8 @@
           "stop",
           "seed",
           "max_tokens",
-          "logit_bias"
+          "logit_bias",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -170196,7 +170248,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -170535,7 +170588,8 @@
           "verbosity",
           "structured_outputs",
           "stop",
-          "max_completion_tokens"
+          "max_completion_tokens",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -172866,7 +172920,8 @@
           "repetition_penalty",
           "stop",
           "seed",
-          "max_tokens"
+          "max_tokens",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -173471,7 +173526,8 @@
           "structured_outputs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -174530,7 +174586,8 @@
           "logprobs",
           "top_logprobs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -176259,7 +176316,8 @@
           "top_logprobs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -183592,7 +183650,8 @@
           "response_format",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "top_p",
@@ -185436,7 +185495,8 @@
           "logprobs",
           "top_logprobs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "reasoning_effort"
@@ -186190,7 +186250,8 @@
           "response_format",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -187930,6 +187991,7 @@
           "tools",
           "tool_choice",
           "verbosity",
+          "parallel_tool_calls",
           "max_completion_tokens"
         ],
         "excluded_parameters": [
@@ -189495,7 +189557,8 @@
           "verbosity",
           "structured_outputs",
           "stop",
-          "max_completion_tokens"
+          "max_completion_tokens",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -189835,7 +189898,8 @@
           "top_logprobs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -191092,7 +191156,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-05-22T04:01:54.180Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -191316,7 +191380,8 @@
           "tool_choice",
           "response_format",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -192067,7 +192132,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -192477,7 +192543,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -196362,7 +196429,8 @@
           "verbosity",
           "structured_outputs",
           "stop",
-          "max_completion_tokens"
+          "max_completion_tokens",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -199844,7 +199912,8 @@
           "max_tokens",
           "temperature",
           "top_p",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -200163,7 +200232,8 @@
           "tool_choice",
           "response_format",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -202338,6 +202408,338 @@
       "updated_at": "2026-04-03T11:33:51.350Z",
       "created_at": "2026-04-02T16:48:06.471Z",
       "hf_updated_at": null,
+      "name": "Google: Gemma 4 31B",
+      "short_name": "Gemma 4 31B",
+      "author": "google",
+      "author_display_name": "Google",
+      "author_icon_uri": null,
+      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function calling, and multilingual support across 140+ languages. Strong on coding, reasoning, and document understanding tasks. Apache 2.0 license.",
+      "model_version_group_id": null,
+      "context_length": 262144,
+      "input_modalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Gemma",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": "",
+      "promotion_message": "",
+      "routing_error_message": "",
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "google/gemma-4-31b-it-20260402",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "is_mandatory_reasoning": false,
+        "supports_reasoning_effort": false,
+        "default_reasoning_enabled": false
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "is_mandatory_reasoning": false,
+          "supports_reasoning_effort": false,
+          "default_reasoning_enabled": false
+        },
+        "chat_template_config": {}
+      },
+      "default_parameters": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "default_order": [],
+      "quick_start_example_type": "reasoning",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": {
+        "id": "ea26af86-c836-47ea-a693-ec01e27aa096",
+        "name": "PrimeIntellect | google/gemma-4-31b-it-20260402",
+        "context_length": 262144,
+        "model": {
+          "slug": "google/gemma-4-31b-it",
+          "hf_slug": "google/gemma-4-31B-it",
+          "updated_at": "2026-04-03T11:33:51.350841+00:00",
+          "created_at": "2026-04-02T16:48:06.471117+00:00",
+          "hf_updated_at": null,
+          "name": "Google: Gemma 4 31B",
+          "short_name": "Gemma 4 31B",
+          "author": "google",
+          "author_display_name": "Google",
+          "author_icon_uri": null,
+          "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function calling, and multilingual support across 140+ languages. Strong on coding, reasoning, and document understanding tasks. Apache 2.0 license.",
+          "model_version_group_id": null,
+          "context_length": 262144,
+          "input_modalities": [
+            "image",
+            "text",
+            "video"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "has_text_output": true,
+          "group": "Gemma",
+          "instruct_type": null,
+          "default_system": null,
+          "default_stops": [],
+          "hidden": false,
+          "router": null,
+          "warning_message": "",
+          "promotion_message": "",
+          "routing_error_message": "",
+          "required_attestation_types": [],
+          "is_private": false,
+          "permaslug": "google/gemma-4-31b-it-20260402",
+          "supports_reasoning": true,
+          "reasoning_config": {
+            "start_token": null,
+            "end_token": null,
+            "is_mandatory_reasoning": false,
+            "supports_reasoning_effort": false,
+            "default_reasoning_enabled": false
+          },
+          "features": {
+            "reasoning_config": {
+              "start_token": null,
+              "end_token": null,
+              "is_mandatory_reasoning": false,
+              "supports_reasoning_effort": false,
+              "default_reasoning_enabled": false
+            },
+            "chat_template_config": {}
+          },
+          "default_parameters": {
+            "temperature": 1,
+            "top_p": 0.95,
+            "top_k": 64,
+            "frequency_penalty": null,
+            "presence_penalty": null,
+            "repetition_penalty": null
+          },
+          "default_order": [],
+          "quick_start_example_type": "reasoning",
+          "previews_by_modality": {},
+          "preview_thumbnail_url": null,
+          "preview_audio": null,
+          "author_flagship_modalities": [],
+          "is_trainable_text": null,
+          "is_trainable_image": null,
+          "knowledge_cutoff": null,
+          "limit_rpm": null,
+          "limit_rpd": null
+        },
+        "model_variant_slug": "google/gemma-4-31b-it",
+        "model_variant_permaslug": "google/gemma-4-31b-it-20260402",
+        "adapter_name": "PrimeIntellectAdapter",
+        "provider_name": "PrimeIntellect",
+        "provider_info": {
+          "name": "PrimeIntellect",
+          "displayName": "Prime Intellect",
+          "slug": "primeintellect",
+          "baseUrl": "https://api.pinference.ai/api/v1",
+          "dataPolicy": {
+            "training": false,
+            "trainingOpenRouter": false,
+            "retainsPrompts": false,
+            "canPublish": false,
+            "safetyRetention": false,
+            "verifiedZdr": false,
+            "hasRecordedPolicy": true,
+            "termsOfServiceURL": "https://www.primeintellect.ai/terms-of-service",
+            "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy",
+            "requiresUserIDs": false
+          },
+          "headquarters": "US",
+          "hasChatCompletions": true,
+          "hasCompletions": false,
+          "isAbortable": false,
+          "moderationRequired": false,
+          "requiredAttestationTypes": [],
+          "adapterName": "PrimeIntellectAdapter",
+          "statusPageUrl": null,
+          "byokEnabled": true,
+          "isByokOnly": false,
+          "isPrivate": false,
+          "isProvisional": false,
+          "icon": {
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.primeintellect.ai&size=256"
+          },
+          "sendClientIp": false,
+          "pricingStrategy": "openai_extended"
+        },
+        "provider_permaslug": "primeintellect",
+        "provider_display_name": "Prime Intellect",
+        "provider_slug": "primeintellect/fp8",
+        "derived_service_tier": null,
+        "provider_model_id": "google/gemma-4-31b-it",
+        "quantization": "fp8",
+        "variant": "standard",
+        "is_free": false,
+        "can_abort": false,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 16384,
+        "max_tokens_per_image": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "temperature",
+          "top_p",
+          "top_k",
+          "min_p",
+          "presence_penalty",
+          "frequency_penalty",
+          "repetition_penalty",
+          "seed",
+          "stop",
+          "max_tokens",
+          "max_completion_tokens",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "logprobs",
+          "top_logprobs",
+          "parallel_tool_calls"
+        ],
+        "excluded_parameters": [],
+        "is_byok": false,
+        "moderation_required": false,
+        "data_policy": {
+          "training": false,
+          "trainingOpenRouter": false,
+          "retainsPrompts": false,
+          "canPublish": false,
+          "safetyRetention": false,
+          "verifiedZdr": false,
+          "termsOfServiceURL": "https://www.primeintellect.ai/terms-of-service",
+          "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy"
+        },
+        "pricing": {
+          "prompt": "0.000000085",
+          "completion": "0.000000142",
+          "input_cache_read": "0.000000042",
+          "discount": 0,
+          "display_pricing": [
+            {
+              "kind": "token",
+              "sku_label": "Input Price",
+              "price": "0.000000085",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.000000142",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000042",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            }
+          ]
+        },
+        "server_tool_costs_discount_exempt": true,
+        "display_pricing": [
+          {
+            "kind": "token",
+            "sku_label": "Input Price",
+            "price": "0.000000085",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.000000142",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000042",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          }
+        ],
+        "is_pricing_unresolved": false,
+        "is_hidden": false,
+        "is_private": false,
+        "is_byok_only": false,
+        "is_provisional": false,
+        "is_deranked": false,
+        "is_disabled": false,
+        "is_hipaa_eligible": false,
+        "supports_tool_parameters": true,
+        "supports_reasoning": true,
+        "supports_multipart": true,
+        "limit_rpm": null,
+        "limit_rpd": null,
+        "has_completions": false,
+        "has_chat_completions": true,
+        "features": {
+          "supports_base64_video_input": false,
+          "supports_video_urls": false,
+          "supports_tool_choice": {
+            "literal_none": true,
+            "literal_auto": true,
+            "literal_required": true,
+            "type_function": true
+          }
+        },
+        "supported_video_parameters": null,
+        "supported_image_parameters": null,
+        "supported_stt_parameters": null,
+        "supported_tts_output_parameters": null,
+        "supported_parameter_descriptors": null,
+        "provider_region": null,
+        "declared_region": null,
+        "deprecation_date": null,
+        "discount_to_user": 0,
+        "allowed_passthrough_parameters": [],
+        "required_attestation_types": [],
+        "created_at": "2026-11-01T04:45:58.105Z",
+        "status": 0
+      },
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "google/gemma-4-31b-it",
+      "hf_slug": "google/gemma-4-31B-it",
+      "updated_at": "2026-04-03T11:33:51.350Z",
+      "created_at": "2026-04-02T16:48:06.471Z",
+      "hf_updated_at": null,
       "name": "Google: Gemma 4 31B (TEE)",
       "short_name": "Gemma 4 31B (TEE)",
       "author": "google",
@@ -202663,332 +203065,6 @@
       "variant_deprecation_date": null
     },
     {
-      "slug": "google/gemma-4-31b-it",
-      "hf_slug": "google/gemma-4-31B-it",
-      "updated_at": "2026-04-03T11:33:51.350Z",
-      "created_at": "2026-04-02T16:48:06.471Z",
-      "hf_updated_at": null,
-      "name": "Google: Gemma 4 31B",
-      "short_name": "Gemma 4 31B",
-      "author": "google",
-      "author_display_name": "Google",
-      "author_icon_uri": null,
-      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function calling, and multilingual support across 140+ languages. Strong on coding, reasoning, and document understanding tasks. Apache 2.0 license.",
-      "model_version_group_id": null,
-      "context_length": 262144,
-      "input_modalities": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Gemma",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": "",
-      "promotion_message": "",
-      "routing_error_message": "",
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "google/gemma-4-31b-it-20260402",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "is_mandatory_reasoning": false,
-        "supports_reasoning_effort": false,
-        "default_reasoning_enabled": false
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "is_mandatory_reasoning": false,
-          "supports_reasoning_effort": false,
-          "default_reasoning_enabled": false
-        },
-        "chat_template_config": {}
-      },
-      "default_parameters": {
-        "temperature": 1,
-        "top_p": 0.95,
-        "top_k": 64,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "default_order": [],
-      "quick_start_example_type": "reasoning",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "5a7d69c8-0cb3-4b4b-995d-c711e42bd42e",
-        "name": "Chutes | google/gemma-4-31b-it-20260402",
-        "context_length": 131072,
-        "model": {
-          "slug": "google/gemma-4-31b-it",
-          "hf_slug": "google/gemma-4-31B-it",
-          "updated_at": "2026-04-03T11:33:51.350841+00:00",
-          "created_at": "2026-04-02T16:48:06.471117+00:00",
-          "hf_updated_at": null,
-          "name": "Google: Gemma 4 31B",
-          "short_name": "Gemma 4 31B",
-          "author": "google",
-          "author_display_name": "Google",
-          "author_icon_uri": null,
-          "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function calling, and multilingual support across 140+ languages. Strong on coding, reasoning, and document understanding tasks. Apache 2.0 license.",
-          "model_version_group_id": null,
-          "context_length": 262144,
-          "input_modalities": [
-            "image",
-            "text",
-            "video"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Gemma",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": "",
-          "promotion_message": "",
-          "routing_error_message": "",
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "google/gemma-4-31b-it-20260402",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "is_mandatory_reasoning": false,
-            "supports_reasoning_effort": false,
-            "default_reasoning_enabled": false
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "is_mandatory_reasoning": false,
-              "supports_reasoning_effort": false,
-              "default_reasoning_enabled": false
-            },
-            "chat_template_config": {}
-          },
-          "default_parameters": {
-            "temperature": 1,
-            "top_p": 0.95,
-            "top_k": 64,
-            "frequency_penalty": null,
-            "presence_penalty": null,
-            "repetition_penalty": null
-          },
-          "default_order": [],
-          "quick_start_example_type": "reasoning",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "google/gemma-4-31b-it",
-        "model_variant_permaslug": "google/gemma-4-31b-it-20260402",
-        "adapter_name": "ChutesAdapter",
-        "provider_name": "Chutes",
-        "provider_info": {
-          "name": "Chutes",
-          "displayName": "Chutes",
-          "slug": "chutes",
-          "baseUrl": "https://llm.chutes.ai/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": true,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://chutes.ai/tos",
-            "privacyPolicyURL": "https://chutes.ai/privacy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": true,
-          "isAbortable": true,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "ChutesAdapter",
-          "statusPageUrl": null,
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "favicon",
-            "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chutes.ai&size=256"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "openai_chat_completions"
-        },
-        "provider_permaslug": "chutes",
-        "provider_display_name": "Chutes",
-        "provider_slug": "chutes/fp4",
-        "derived_service_tier": null,
-        "provider_model_id": "google/gemma-4-31B-turbo-TEE",
-        "quantization": "fp4",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 65536,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "stop",
-          "frequency_penalty",
-          "presence_penalty",
-          "seed",
-          "top_k",
-          "repetition_penalty",
-          "response_format",
-          "tools",
-          "tool_choice",
-          "structured_outputs",
-          "parallel_tool_calls"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": true,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://chutes.ai/tos",
-          "privacyPolicyURL": "https://chutes.ai/privacy"
-        },
-        "pricing": {
-          "prompt": "0.000000095",
-          "completion": "0.00000029",
-          "input_cache_read": "0.00000005605",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.000000095",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.00000029",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.00000005605",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.000000095",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.00000029",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.00000005605",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": true,
-        "has_chat_completions": true,
-        "features": {
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": null,
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-04-24T15:55:49.153Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
       "slug": "qwen/qwen3.6-plus",
       "hf_slug": "",
       "updated_at": "2026-04-27T03:32:21.206Z",
@@ -203198,7 +203274,8 @@
           "top_logprobs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -204403,7 +204480,8 @@
           "response_format",
           "tools",
           "tool_choice",
-          "structured_outputs"
+          "structured_outputs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "reasoning_effort"
@@ -206405,7 +206483,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -207160,7 +207239,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -208239,7 +208319,8 @@
           "response_format",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -209116,7 +209197,8 @@
           "tool_choice",
           "logit_bias",
           "response_format",
-          "structured_outputs"
+          "structured_outputs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -209797,7 +209879,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -210932,7 +211015,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -213343,7 +213427,8 @@
           "logprobs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -213653,7 +213738,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -213981,7 +214067,8 @@
           "top_logprobs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -215128,7 +215215,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -217536,7 +217624,8 @@
           "top_logprobs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -218204,7 +218293,8 @@
           "tool_choice",
           "tools",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -222287,7 +222377,8 @@
           "stop",
           "logit_bias",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -223637,7 +223728,8 @@
           "tool_choice",
           "structured_outputs",
           "response_format",
-          "logit_bias"
+          "logit_bias",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -225884,7 +225976,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -226236,7 +226329,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -228264,7 +228358,8 @@
           "response_format",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -228877,7 +228972,8 @@
           "response_format",
           "structured_outputs",
           "tools",
-          "tool_choice"
+          "tool_choice",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -229183,7 +229279,8 @@
           "response_format",
           "structured_outputs",
           "tool_choice",
-          "tools"
+          "tools",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -236296,7 +236393,8 @@
           "max_tokens",
           "tools",
           "tool_choice",
-          "verbosity"
+          "verbosity",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature",
@@ -242690,7 +242788,8 @@
           "response_format",
           "structured_outputs",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -245604,7 +245703,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "response_format"
+          "response_format",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -253873,21 +253973,21 @@
           "privacyPolicyURL": "https://venice.ai/legal/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.0000001",
-          "completion": "0.00000045",
+          "prompt": "0.0000002",
+          "completion": "0.0000009",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000001",
+              "price": "0.0000002",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000045",
+              "price": "0.0000009",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -253898,14 +253998,14 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000001",
+            "price": "0.0000002",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000045",
+            "price": "0.0000009",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -255319,7 +255419,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "response_format"
+          "response_format",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -257823,7 +257924,8 @@
           "tools",
           "tool_choice",
           "temperature",
-          "top_p"
+          "top_p",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -258997,7 +259099,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -260393,7 +260496,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "response_format"
+          "response_format",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -261261,7 +261365,8 @@
           "structured_outputs",
           "tools",
           "tool_choice",
-          "response_format"
+          "response_format",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -263213,7 +263318,8 @@
           "top_logprobs",
           "top_k",
           "frequency_penalty",
-          "stop"
+          "stop",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -266018,7 +266124,8 @@
           "temperature",
           "top_logprobs",
           "top_p",
-          "web_search_options"
+          "web_search_options",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -268169,7 +268276,8 @@
           "temperature",
           "top_logprobs",
           "top_p",
-          "web_search_options"
+          "web_search_options",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -269590,7 +269698,8 @@
           "temperature",
           "top_logprobs",
           "top_p",
-          "web_search_options"
+          "web_search_options",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -270987,7 +271096,8 @@
           "temperature",
           "top_logprobs",
           "top_p",
-          "web_search_options"
+          "web_search_options",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [],
         "is_byok": false,
