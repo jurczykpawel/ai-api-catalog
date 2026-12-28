@@ -83,7 +83,7 @@ const alternates = twin ? { [locale]: path, [other]: twin } : { [locale]: path }
         <a href="https://github.com/jurczykpawel/ai-api-catalog">GitHub</a>
         <a href={feedPath(locale)}>RSS</a>
         <a href="https://github.com/jurczykpawel/ai-api-catalog/issues/new?labels=data-error">{c.report}</a>
-        <a href="#" data-cc="show-preferences">Cookies</a>
+        <a href="#" data-cc="show-preferences">{locale === 'pl' ? 'Ustawienia cookies' : 'Cookie settings'}</a>
       </p>
     </footer>
     <script is:inline>
