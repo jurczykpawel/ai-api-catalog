@@ -1012,7 +1012,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-25T20:36:12.808Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -4413,7 +4413,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-16T18:00:36.549Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -9794,7 +9794,7 @@
       "endpoint": {
         "id": "f7679217-1d86-4aaa-a44f-e29188a4ae85",
         "name": "Io Net | meta/muse-glimmer-1.5-20261218",
-        "context_length": 262144,
+        "context_length": 524288,
         "model": {
           "slug": "meta/muse-glimmer-1.5",
           "hf_slug": "meta-models/Muse-Glimmer-1.5-30B",
@@ -9929,7 +9929,7 @@
         "is_free": false,
         "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 65536,
+        "max_completion_tokens": 471859,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
@@ -9966,29 +9966,29 @@
           "privacyPolicyURL": "https://io.net/privacy"
         },
         "pricing": {
-          "prompt": "0.00000029",
-          "completion": "0.0000012",
-          "input_cache_read": "0.000000039",
+          "prompt": "0.00000026",
+          "completion": "0.00000108",
+          "input_cache_read": "0.000000035",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000029",
+              "price": "0.00000026",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000012",
+              "price": "0.00000108",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000039",
+              "price": "0.000000035",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -9999,21 +9999,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000029",
+            "price": "0.00000026",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000012",
+            "price": "0.00000108",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000039",
+            "price": "0.000000035",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -14802,7 +14802,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-16T20:39:06.286Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -17971,8 +17971,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "7dcea877-6582-4788-b7ce-e366f7160407",
-        "name": "PrimaLabs | deepseek/deepseek-v4.1-flash-20261214",
+        "id": "8fca7b77-96b1-4123-9910-376c76bdcbbd",
+        "name": "Baidu | deepseek/deepseek-v4.1-flash-20261214",
         "context_length": 1048576,
         "model": {
           "slug": "deepseek/deepseek-v4.1-flash-1214",
@@ -18056,75 +18056,72 @@
         },
         "model_variant_slug": "deepseek/deepseek-v4.1-flash-1214",
         "model_variant_permaslug": "deepseek/deepseek-v4.1-flash-20261214",
-        "adapter_name": "OpenAIAdapter",
-        "provider_name": "PrimaLabs",
+        "adapter_name": "BaiduAdapter",
+        "provider_name": "Baidu",
         "provider_info": {
-          "name": "PrimaLabs",
-          "displayName": "PrimaLabs",
-          "slug": "primalabs",
-          "baseUrl": "https://api.primalabs.ai/v1",
+          "name": "Baidu",
+          "displayName": "Baidu Qianfan",
+          "slug": "baidu",
+          "baseUrl": "https://api.baiduqianfan.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": false,
+            "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.primalabs.ai/terms",
-            "privacyPolicyURL": "https://www.primalabs.ai/privacy",
+            "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+            "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
             "requiresUserIDs": false
           },
-          "headquarters": "US",
+          "headquarters": "CN",
+          "datacenters": [],
           "hasChatCompletions": true,
           "hasCompletions": false,
-          "isAbortable": false,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "OpenAIAdapter",
-          "statusPageUrl": "https://status.primalabs.ai/",
+          "adapterName": "BaiduAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
-            "treatment": "mono",
-            "url": "/images/icons/brands/primalabs.svg?v=90a0abef",
-            "monoUrl": "/images/icons/brands/primalabs.svg?v=90a0abef"
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://intl.cloud.baidu.com&size=256"
           },
           "sendClientIp": false,
-          "pricingStrategy": "openai_extended"
+          "pricingStrategy": "openai_chat_completions"
         },
-        "provider_permaslug": "primalabs",
-        "provider_display_name": "PrimaLabs",
-        "provider_slug": "primalabs/mxfp4",
+        "provider_permaslug": "baidu",
+        "provider_display_name": "Baidu Qianfan",
+        "provider_slug": "baidu",
         "derived_service_tier": null,
-        "provider_model_id": "primalabs-ai/DeepSeek-V4.1-Flash-1214-openrouter",
-        "quantization": "mxfp4",
+        "provider_model_id": "deepseek-v4.1-flash-1214",
+        "quantization": "unknown",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 1048576,
+        "max_completion_tokens": 393216,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
           "temperature",
           "top_p",
-          "frequency_penalty",
-          "presence_penalty",
-          "stop",
-          "seed",
           "max_tokens",
+          "reasoning_effort",
+          "stop",
           "response_format",
           "structured_outputs",
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs",
-          "parallel_tool_calls"
+          "top_logprobs"
         ],
         "excluded_parameters": [],
         "is_byok": false,
@@ -18132,37 +18129,37 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": false,
+          "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.primalabs.ai/terms",
-          "privacyPolicyURL": "https://www.primalabs.ai/privacy"
+          "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+          "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
         },
         "pricing": {
-          "prompt": "0.00000002",
-          "completion": "0.0000001",
-          "input_cache_read": "0.000000018",
-          "discount": 0,
+          "prompt": "0.000000015",
+          "completion": "0.00000006",
+          "input_cache_read": "0.0000000003",
+          "discount": 0.9,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000002",
+              "price": "0.000000015",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000001",
+              "price": "0.00000006",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000018",
+              "price": "0.0000000003",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -18173,21 +18170,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000002",
+            "price": "0.000000015",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000001",
+            "price": "0.00000006",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000018",
+            "price": "0.0000000003",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -18208,6 +18205,8 @@
         "has_completions": false,
         "has_chat_completions": true,
         "features": {
+          "supports_base64_image_input": true,
+          "supports_image_urls": true,
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
@@ -18223,10 +18222,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0,
+        "discount_to_user": 0.9,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-15T05:11:14.731Z",
+        "created_at": "2026-12-25T08:16:09.663Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -18487,15 +18486,15 @@
           "privacyPolicyURL": "https://morphllm.com/privacy"
         },
         "pricing": {
-          "prompt": "0.000000023",
+          "prompt": "0.000000038",
           "completion": "0.000000135",
-          "input_cache_read": "0.000000001",
+          "input_cache_read": "0.000000002",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000023",
+              "price": "0.000000038",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -18509,7 +18508,7 @@
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000001",
+              "price": "0.000000002",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -18520,7 +18519,7 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000023",
+            "price": "0.000000038",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -18534,7 +18533,7 @@
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000001",
+            "price": "0.000000002",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -22038,7 +22037,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-21T17:33:50.289Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -31613,7 +31612,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-30T22:36:07.113Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -54391,9 +54390,9 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "f3ffa6f6-7ad5-4e52-b474-180aa53e9c62",
-        "name": "PrimeIntellect | thinkingmachines/inkling-2-small-20261107",
-        "context_length": 1048576,
+        "id": "fa6e64a0-6b05-4808-933a-8db04d7da5dc",
+        "name": "Cerebras | thinkingmachines/inkling-2-small-20261107",
+        "context_length": 262144,
         "model": {
           "slug": "thinkingmachines/inkling-2-small",
           "hf_slug": "thinkingmachines/Inkling-2-Small",
@@ -54490,13 +54489,13 @@
         },
         "model_variant_slug": "thinkingmachines/inkling-2-small",
         "model_variant_permaslug": "thinkingmachines/inkling-2-small-20261107",
-        "adapter_name": "PrimeIntellectAdapter",
-        "provider_name": "PrimeIntellect",
+        "adapter_name": "CerebrasAdapter",
+        "provider_name": "Cerebras",
         "provider_info": {
-          "name": "PrimeIntellect",
-          "displayName": "Prime Intellect",
-          "slug": "primeintellect",
-          "baseUrl": "https://api.pinference.ai/api/v1",
+          "name": "Cerebras",
+          "displayName": "Cerebras",
+          "slug": "cerebras",
+          "baseUrl": "https://api.cerebras.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -54505,18 +54504,18 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.primeintellect.ai/terms-of-service",
-            "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy",
+            "termsOfServiceURL": "https://www.cerebras.ai/terms-of-service",
+            "privacyPolicyURL": "https://www.cerebras.ai/privacy-policy",
             "requiresUserIDs": false
           },
           "headquarters": "US",
           "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
+          "hasCompletions": true,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "PrimeIntellectAdapter",
-          "statusPageUrl": null,
+          "adapterName": "CerebrasAdapter",
+          "statusPageUrl": "https://status.cerebras.ai/",
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
@@ -54524,47 +54523,44 @@
           "icon": {
             "kind": "favicon",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.primeintellect.ai&size=256"
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.cerebras.ai&size=256"
           },
           "sendClientIp": false,
-          "pricingStrategy": "openai_extended"
+          "pricingStrategy": "openai_chat_completions"
         },
-        "provider_permaslug": "primeintellect",
-        "provider_display_name": "Prime Intellect",
-        "provider_slug": "primeintellect/fp4",
+        "provider_permaslug": "cerebras",
+        "provider_display_name": "Cerebras",
+        "provider_slug": "cerebras/fp16",
         "derived_service_tier": null,
-        "provider_model_id": "thinkingmachines/inkling-2-small",
-        "quantization": "fp4",
+        "provider_model_id": "inkling-2-small",
+        "quantization": "fp16",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 1048576,
+        "max_completion_tokens": 40960,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
-          "reasoning_effort",
           "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
-          "min_p",
           "stop",
           "seed",
           "frequency_penalty",
           "presence_penalty",
-          "repetition_penalty",
           "logit_bias",
           "response_format",
           "structured_outputs",
           "tools",
-          "logprobs",
-          "top_logprobs",
           "tool_choice",
           "parallel_tool_calls"
         ],
-        "excluded_parameters": [],
+        "excluded_parameters": [
+          "logprobs",
+          "top_logprobs"
+        ],
         "is_byok": false,
         "moderation_required": false,
         "data_policy": {
@@ -54574,33 +54570,25 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.primeintellect.ai/terms-of-service",
-          "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy"
+          "termsOfServiceURL": "https://www.cerebras.ai/terms-of-service",
+          "privacyPolicyURL": "https://www.cerebras.ai/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.00000015",
-          "completion": "0.0000005",
-          "input_cache_read": "0.00000003",
+          "prompt": "0.00000019",
+          "completion": "0.0000015",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000015",
+              "price": "0.00000019",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000005",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.00000003",
+              "price": "0.0000015",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -54611,21 +54599,14 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000015",
+            "price": "0.00000019",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000005",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.00000003",
+            "price": "0.0000015",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -54643,7 +54624,7 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
@@ -54664,7 +54645,7 @@
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-11-13T01:26:40.240Z",
+        "created_at": "2026-12-11T16:36:20.720Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -73642,8 +73623,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "c23050de-e072-4c61-81a5-df71513dd477",
-        "name": "ModelRun | minimax/minimax-m3.1-flash-20261019",
+        "id": "91436691-a227-435b-8af4-2d1484cf7952",
+        "name": "Doubleword | minimax/minimax-m3.1-flash-20261019",
         "context_length": 1048576,
         "model": {
           "slug": "minimax/minimax-m3.1-flash",
@@ -73729,13 +73710,13 @@
         },
         "model_variant_slug": "minimax/minimax-m3.1-flash",
         "model_variant_permaslug": "minimax/minimax-m3.1-flash-20261019",
-        "adapter_name": "ModelRunAdapter",
-        "provider_name": "ModelRun",
+        "adapter_name": "OpenAIAdapter",
+        "provider_name": "Doubleword",
         "provider_info": {
-          "name": "ModelRun",
-          "displayName": "ModelRun [by Modular]",
-          "slug": "modelrun",
-          "baseUrl": "https://api-global.modular.com/v1",
+          "name": "Doubleword",
+          "displayName": "Doubleword",
+          "slug": "doubleword",
+          "baseUrl": "https://api.doubleword.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -73744,60 +73725,82 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.modular.com/legal/terms",
-            "privacyPolicyURL": "https://www.modular.com/legal/privacy",
+            "termsOfServiceURL": "https://doubleword.ai/terms-of-service",
+            "privacyPolicyURL": "https://doubleword.ai/privacy",
             "requiresUserIDs": false
           },
-          "headquarters": "US",
+          "headquarters": "GB",
           "datacenters": [
-            "US"
+            "US",
+            "AU",
+            "JP",
+            "IN",
+            "DE",
+            "IL",
+            "GB",
+            "FR",
+            "FI",
+            "ES",
+            "IS",
+            "CA",
+            "IE",
+            "NL",
+            "SE",
+            "BE",
+            "IT",
+            "PL",
+            "SG",
+            "KR"
           ],
           "hasChatCompletions": true,
-          "hasCompletions": true,
-          "isAbortable": true,
+          "hasCompletions": false,
+          "isAbortable": false,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "ModelRunAdapter",
-          "statusPageUrl": null,
-          "byokEnabled": false,
+          "adapterName": "OpenAIAdapter",
+          "statusPageUrl": "https://status.doubleword.ai",
+          "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
-            "treatment": "mono",
-            "url": "/images/icons/brands/modular.svg?v=d0399d79",
-            "monoUrl": "/images/icons/brands/modular.svg?v=d0399d79"
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://doubleword.ai&size=256"
           },
           "sendClientIp": false,
-          "pricingStrategy": "openai_chat_completions"
+          "pricingStrategy": "openai_extended"
         },
-        "provider_permaslug": "modelrun",
-        "provider_display_name": "ModelRun [by Modular]",
-        "provider_slug": "modelrun/fp4",
+        "provider_permaslug": "doubleword",
+        "provider_display_name": "Doubleword",
+        "provider_slug": "doubleword/nvfp4",
         "derived_service_tier": null,
         "provider_model_id": "MiniMaxAI/MiniMax-M3.1-Flash",
-        "quantization": "fp4",
+        "quantization": "nvfp4",
         "variant": "standard",
         "is_free": false,
-        "can_abort": true,
+        "can_abort": false,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 1048576,
+        "max_completion_tokens": 524288,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
+          "frequency_penalty",
+          "logit_bias",
           "max_tokens",
-          "temperature",
+          "min_p",
           "presence_penalty",
           "repetition_penalty",
-          "frequency_penalty",
+          "seed",
           "stop",
+          "temperature",
+          "top_k",
           "top_p",
-          "structured_outputs",
+          "response_format",
           "tools",
           "tool_choice",
-          "response_format",
+          "structured_outputs",
           "parallel_tool_calls"
         ],
         "excluded_parameters": [],
@@ -73810,13 +73813,13 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.modular.com/legal/terms",
-          "privacyPolicyURL": "https://www.modular.com/legal/privacy"
+          "termsOfServiceURL": "https://doubleword.ai/terms-of-service",
+          "privacyPolicyURL": "https://doubleword.ai/privacy"
         },
         "pricing": {
           "prompt": "0.00000009",
-          "completion": "0.00000045",
-          "input_cache_read": "0.0000000075",
+          "completion": "0.00000038",
+          "input_cache_read": "0.000000009",
           "discount": 0,
           "display_pricing": [
             {
@@ -73829,14 +73832,14 @@
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000045",
+              "price": "0.00000038",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.0000000075",
+              "price": "0.000000009",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -73854,14 +73857,14 @@
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000045",
+            "price": "0.00000038",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.0000000075",
+            "price": "0.000000009",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -73879,9 +73882,11 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": true,
+        "has_completions": false,
         "has_chat_completions": true,
         "features": {
+          "supports_base64_image_input": true,
+          "supports_image_urls": true,
           "supports_base64_video_input": false,
           "supports_video_urls": false,
           "supports_tool_choice": {
@@ -73900,16 +73905,9 @@
         "declared_region": null,
         "deprecation_date": null,
         "discount_to_user": 0,
-        "allowed_passthrough_parameters": [
-          "frequency_penalty",
-          "presence_penalty",
-          "repetition_penalty",
-          "response_format",
-          "tool_choice",
-          "top_k"
-        ],
+        "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-10-23T02:56:45.304Z",
+        "created_at": "2026-12-09T17:51:17.661Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -75898,257 +75896,6 @@
       "variant_deprecation_date": null
     },
     {
-      "slug": "perplexity/pplx-decider-flash-v1.2",
-      "hf_slug": "perplexity-ai/pplx-decider-flash-v1.2",
-      "updated_at": "2026-11-04T22:04:41.714Z",
-      "created_at": "2026-10-16T20:44:56.038Z",
-      "hf_updated_at": null,
-      "name": "Perplexity: Decider Flash V1.2",
-      "short_name": "Decider Flash V1.2",
-      "author": "perplexity",
-      "author_display_name": "Perplexity",
-      "author_icon_uri": null,
-      "description": "Decider Flash V1.2 is a 4B-parameter decision model from Perplexity, a smaller, lower-cost sibling of [Decider V1.2](/perplexity/pplx-decider-v1.2) with the same API contract. Instead of generating text, it reads content passed as `state` (text, JSON, or images) and returns typed, probabilistic answers to one or more named questions in a single request: the probability of yes for a yes/no question (`noul`), a probability for every option plus the most likely one (`choice`, up to 255 options), or a probability for every level of an ordered rubric plus the expected score (`score`).\n\nIt suits high-volume classification, routing, and moderation where application code thresholds the returned numbers rather than parsing a chat reply.",
-      "model_version_group_id": "37df9426-6602-4bcf-9b65-c30adeb2c50e",
-      "context_length": 262144,
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "decisions"
-      ],
-      "has_text_output": false,
-      "group": "Other",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "perplexity/pplx-decider-flash-v1.2-20261016",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": "decisions",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "3d6bc989-310f-405e-9914-c61c48d53e12",
-        "name": "Perplexity | perplexity/pplx-decider-flash-v1.2-20261016",
-        "context_length": 262144,
-        "model": {
-          "slug": "perplexity/pplx-decider-flash-v1.2",
-          "hf_slug": "perplexity-ai/pplx-decider-flash-v1.2",
-          "updated_at": "2026-11-04T22:04:41.714907+00:00",
-          "created_at": "2026-10-16T20:44:56.038+00:00",
-          "hf_updated_at": null,
-          "name": "Perplexity: Decider Flash V1.2",
-          "short_name": "Decider Flash V1.2",
-          "author": "perplexity",
-          "author_display_name": "Perplexity",
-          "author_icon_uri": null,
-          "description": "Decider Flash V1.2 is a 4B-parameter decision model from Perplexity, a smaller, lower-cost sibling of [Decider V1.2](/perplexity/pplx-decider-v1.2) with the same API contract. Instead of generating text, it reads content passed as `state` (text, JSON, or images) and returns typed, probabilistic answers to one or more named questions in a single request: the probability of yes for a yes/no question (`noul`), a probability for every option plus the most likely one (`choice`, up to 255 options), or a probability for every level of an ordered rubric plus the expected score (`score`).\n\nIt suits high-volume classification, routing, and moderation where application code thresholds the returned numbers rather than parsing a chat reply.",
-          "model_version_group_id": "37df9426-6602-4bcf-9b65-c30adeb2c50e",
-          "context_length": 262144,
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "output_modalities": [
-            "decisions"
-          ],
-          "has_text_output": false,
-          "group": "Other",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "perplexity/pplx-decider-flash-v1.2-20261016",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": "decisions",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "perplexity/pplx-decider-flash-v1.2",
-        "model_variant_permaslug": "perplexity/pplx-decider-flash-v1.2-20261016",
-        "adapter_name": "PerplexityAdapter",
-        "provider_name": "Perplexity",
-        "provider_info": {
-          "name": "Perplexity",
-          "displayName": "Perplexity",
-          "slug": "perplexity",
-          "baseUrl": "https://api.perplexity.ai",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
-            "privacyPolicyURL": "https://www.perplexity.ai/hub/legal/privacy-policy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "PerplexityAdapter",
-          "statusPageUrl": "https://status.perplexity.ai/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "light-dark",
-            "url": "/images/icons/brands/perplexity.svg?v=bcfe1504",
-            "darkUrl": "/images/icons/brands/perplexity-dark.svg?v=8a26e697",
-            "monoUrl": "/images/icons/brands/perplexity-mono.svg?v=dac66052"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "perplexity"
-        },
-        "provider_permaslug": "perplexity",
-        "provider_display_name": "Perplexity",
-        "provider_slug": "perplexity",
-        "derived_service_tier": null,
-        "provider_model_id": "pplx-decider-flash-v1.2",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": null,
-        "max_tokens_per_image": null,
-        "supported_parameters": [],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
-          "privacyPolicyURL": "https://www.perplexity.ai/hub/legal/privacy-policy"
-        },
-        "pricing": {
-          "prompt": "0.00000001",
-          "completion": "0",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.00000001",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.00000001",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": false,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "max_choice_options": 255,
-          "max_score_levels": 10,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": "2026-12-28T13:00:00.000Z",
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-10-16T17:50:46.505Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": "2026-12-28T13:00:00.000Z"
-    },
-    {
       "slug": "perplexity/pplx-decider-v1.2",
       "hf_slug": "perplexity-ai/pplx-decider-v1.2",
       "updated_at": "2026-11-04T21:53:49.618Z",
@@ -76398,257 +76145,6 @@
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
-    },
-    {
-      "slug": "~perplexity/pplx-decider-flash-latest",
-      "hf_slug": null,
-      "updated_at": "2026-10-16T20:55:57.184Z",
-      "created_at": "2026-10-16T18:03:11.073Z",
-      "hf_updated_at": null,
-      "name": "Perplexity: Decider Flash Latest",
-      "short_name": "Decider Flash Latest",
-      "author": "perplexity",
-      "author_display_name": "Perplexity",
-      "author_icon_uri": null,
-      "description": "This model always redirects to the latest model in the Decider Flash family.",
-      "model_version_group_id": "37df9426-6602-4bcf-9b65-c30adeb2c50e",
-      "context_length": 262144,
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "decisions"
-      ],
-      "has_text_output": false,
-      "group": "Router",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "~perplexity/pplx-decider-flash-latest",
-      "supports_reasoning": false,
-      "reasoning_config": null,
-      "features": {},
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": "decisions",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "tilde-latest-~perplexity/pplx-decider-flash-latest",
-        "name": "Perplexity | perplexity/pplx-decider-flash-v1.2-20261016",
-        "context_length": 262144,
-        "model": {
-          "slug": "~perplexity/pplx-decider-flash-latest",
-          "hf_slug": null,
-          "updated_at": "2026-10-16T20:55:57.184Z",
-          "created_at": "2026-10-16T18:03:11.073Z",
-          "hf_updated_at": null,
-          "name": "Perplexity: Decider Flash Latest",
-          "short_name": "Decider Flash Latest",
-          "author": "perplexity",
-          "author_display_name": "Perplexity",
-          "author_icon_uri": null,
-          "description": "This model always redirects to the latest model in the Decider Flash family.",
-          "model_version_group_id": "37df9426-6602-4bcf-9b65-c30adeb2c50e",
-          "context_length": 262144,
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "output_modalities": [
-            "decisions"
-          ],
-          "has_text_output": false,
-          "group": "Router",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "~perplexity/pplx-decider-flash-latest",
-          "supports_reasoning": false,
-          "reasoning_config": null,
-          "features": {},
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": "decisions",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "~perplexity/pplx-decider-flash-latest",
-        "model_variant_permaslug": "~perplexity/pplx-decider-flash-latest",
-        "adapter_name": "PerplexityAdapter",
-        "provider_name": "Perplexity",
-        "provider_info": {
-          "name": "Perplexity",
-          "displayName": "Perplexity",
-          "slug": "perplexity",
-          "baseUrl": "https://api.perplexity.ai",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
-            "privacyPolicyURL": "https://www.perplexity.ai/hub/legal/privacy-policy",
-            "requiresUserIDs": false
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "PerplexityAdapter",
-          "statusPageUrl": "https://status.perplexity.ai/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "light-dark",
-            "url": "/images/icons/brands/perplexity.svg?v=bcfe1504",
-            "darkUrl": "/images/icons/brands/perplexity-dark.svg?v=8a26e697",
-            "monoUrl": "/images/icons/brands/perplexity-mono.svg?v=dac66052"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "perplexity"
-        },
-        "provider_permaslug": "perplexity",
-        "provider_display_name": "Perplexity",
-        "provider_slug": "perplexity",
-        "derived_service_tier": null,
-        "provider_model_id": "pplx-decider-flash-v1.2",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": null,
-        "max_tokens_per_image": null,
-        "supported_parameters": [],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
-          "privacyPolicyURL": "https://www.perplexity.ai/hub/legal/privacy-policy"
-        },
-        "pricing": {
-          "prompt": "0.00000001",
-          "completion": "0",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.00000001",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            }
-          ]
-        },
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.00000001",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": false,
-        "supports_reasoning": false,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "max_choice_options": 255,
-          "max_score_levels": 10,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": "2026-12-28T13:00:00.000Z",
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-10-16T17:50:46.505Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": "2026-12-28T13:00:00.000Z"
     },
     {
       "slug": "~perplexity/pplx-decider-flash-latest",
@@ -82763,7 +82259,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-28T18:14:20.936Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -83019,7 +82515,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-09-28T18:14:41.917Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -83269,7 +82765,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-28T18:15:02.752Z",
-        "status": -5
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -83616,7 +83112,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-21T17:33:48.606Z",
-        "status": -5
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -89965,7 +89461,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-12T19:23:44.571Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -108047,7 +107543,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-28T15:57:42.136Z",
-        "status": -2
+        "status": 0
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -111460,7 +110956,7 @@
       "limit_rpd": null,
       "endpoint": {
         "id": "tilde-latest-~deepseek/deepseek-flash-latest",
-        "name": "PrimaLabs | deepseek/deepseek-v4.1-flash-20261214",
+        "name": "Baidu | deepseek/deepseek-v4.1-flash-20261214",
         "context_length": 1048576,
         "model": {
           "slug": "~deepseek/deepseek-flash-latest",
@@ -111544,80 +111040,80 @@
         },
         "model_variant_slug": "~deepseek/deepseek-flash-latest",
         "model_variant_permaslug": "~deepseek/deepseek-flash-latest",
-        "adapter_name": "OpenAIAdapter",
-        "provider_name": "PrimaLabs",
+        "adapter_name": "BaiduAdapter",
+        "provider_name": "Baidu",
         "provider_info": {
-          "name": "PrimaLabs",
-          "displayName": "PrimaLabs",
-          "slug": "primalabs",
-          "baseUrl": "https://api.primalabs.ai/v1",
+          "name": "Baidu",
+          "displayName": "Baidu Qianfan",
+          "slug": "baidu",
+          "baseUrl": "https://api.baiduqianfan.ai/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
-            "retainsPrompts": false,
+            "retainsPrompts": true,
             "canPublish": false,
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.primalabs.ai/terms",
-            "privacyPolicyURL": "https://www.primalabs.ai/privacy",
+            "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+            "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
             "requiresUserIDs": false
           },
-          "headquarters": "US",
+          "headquarters": "CN",
+          "datacenters": [],
           "hasChatCompletions": true,
           "hasCompletions": false,
-          "isAbortable": false,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "OpenAIAdapter",
-          "statusPageUrl": "https://status.primalabs.ai/",
+          "adapterName": "BaiduAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "registry",
-            "treatment": "mono",
-            "url": "/images/icons/brands/primalabs.svg?v=90a0abef",
-            "monoUrl": "/images/icons/brands/primalabs.svg?v=90a0abef"
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://intl.cloud.baidu.com&size=256"
           },
           "sendClientIp": false,
-          "pricingStrategy": "openai_extended"
+          "pricingStrategy": "openai_chat_completions"
         },
-        "provider_permaslug": "primalabs",
-        "provider_display_name": "PrimaLabs",
-        "provider_slug": "primalabs/mxfp4",
+        "provider_permaslug": "baidu",
+        "provider_display_name": "Baidu Qianfan",
+        "provider_slug": "baidu",
         "derived_service_tier": null,
-        "provider_model_id": "primalabs-ai/DeepSeek-V4.1-Flash-1214-openrouter",
-        "quantization": "mxfp4",
+        "provider_model_id": "deepseek-v4.1-flash-1214",
+        "quantization": "unknown",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 1048576,
+        "max_completion_tokens": 393216,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
           "temperature",
           "top_p",
-          "frequency_penalty",
-          "presence_penalty",
-          "stop",
-          "seed",
           "max_tokens",
+          "reasoning_effort",
+          "stop",
           "response_format",
           "structured_outputs",
           "tools",
           "tool_choice",
           "logprobs",
           "top_logprobs",
-          "parallel_tool_calls",
-          "repetition_penalty",
+          "frequency_penalty",
           "logit_bias",
-          "top_k",
           "min_p",
-          "reasoning_effort",
+          "presence_penalty",
+          "repetition_penalty",
+          "seed",
+          "top_k",
+          "parallel_tool_calls",
           "strict_tool_schemas",
           "max_completion_tokens"
         ],
@@ -111627,37 +111123,37 @@
         "data_policy": {
           "training": false,
           "trainingOpenRouter": false,
-          "retainsPrompts": false,
+          "retainsPrompts": true,
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.primalabs.ai/terms",
-          "privacyPolicyURL": "https://www.primalabs.ai/privacy"
+          "termsOfServiceURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+          "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
         },
         "pricing": {
-          "prompt": "0.00000002",
-          "completion": "0.0000001",
-          "input_cache_read": "0.000000018",
-          "discount": 0,
+          "prompt": "0.000000015",
+          "completion": "0.00000006",
+          "input_cache_read": "0.0000000003",
+          "discount": 0.9,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.00000002",
+              "price": "0.000000015",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000001",
+              "price": "0.00000006",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000018",
+              "price": "0.0000000003",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -111668,21 +111164,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.00000002",
+            "price": "0.000000015",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000001",
+            "price": "0.00000006",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000018",
+            "price": "0.0000000003",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -111703,6 +111199,8 @@
         "has_completions": false,
         "has_chat_completions": true,
         "features": {
+          "supports_base64_image_input": true,
+          "supports_image_urls": true,
           "supports_tool_choice": {
             "literal_none": true,
             "literal_auto": true,
@@ -111718,10 +111216,10 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0,
+        "discount_to_user": 0.9,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-15T05:11:14.731Z",
+        "created_at": "2026-12-25T08:16:09.663Z",
         "status": 0
       },
       "display_required_attestation_types": [],
@@ -169611,7 +169109,7 @@
         ],
         "required_attestation_types": [],
         "created_at": "2026-06-18T03:41:22.084Z",
-        "status": 0
+        "status": -5
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -169867,29 +169365,29 @@
           "privacyPolicyURL": "https://www.wafer.ai/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.000000007",
-          "completion": "0.0000058",
-          "input_cache_read": "0.000000006",
+          "prompt": "0.000000065",
+          "completion": "0.0000052",
+          "input_cache_read": "0.000000055",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000007",
+              "price": "0.000000065",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000058",
+              "price": "0.0000052",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000006",
+              "price": "0.000000055",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -169900,21 +169398,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000007",
+            "price": "0.000000065",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000058",
+            "price": "0.0000052",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000006",
+            "price": "0.000000055",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -173768,7 +173266,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-09T19:49:13.171Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -202640,22 +202138,22 @@
           "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.000000085",
-          "completion": "0.000000142",
+          "prompt": "0.000000083",
+          "completion": "0.000000139",
           "input_cache_read": "0.000000042",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000085",
+              "price": "0.000000083",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000142",
+              "price": "0.000000139",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -202673,14 +202171,14 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000085",
+            "price": "0.000000083",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000142",
+            "price": "0.000000139",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -203059,7 +202557,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-07T17:12:02.647Z",
-        "status": 0
+        "status": -2
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
@@ -211664,441 +211162,6 @@
       "variant_deprecation_date": null
     },
     {
-      "slug": "google/gemini-3.1-flash-lite-preview",
-      "hf_slug": "",
-      "updated_at": "2026-03-03T16:32:04.999Z",
-      "created_at": "2026-03-03T04:37:53.564Z",
-      "hf_updated_at": null,
-      "name": "Google: Gemini 3.1 Flash Lite Preview",
-      "short_name": "Gemini 3.1 Flash Lite Preview",
-      "author": "google",
-      "author_display_name": "Google",
-      "author_icon_uri": null,
-      "description": "Gemini 3.1 Flash Lite Preview is Google's high-efficiency model optimized for high-volume use cases. It outperforms Gemini 2.5 Flash Lite on overall quality and approaches Gemini 2.5 Flash performance across key capabilities. Improvements span audio input/ASR, RAG snippet ranking, translation, data extraction, and code completion. Supports full thinking levels (minimal, low, medium, high) for fine-grained cost/performance trade-offs. Priced at half the cost of Gemini 3 Flash.",
-      "model_version_group_id": null,
-      "context_length": 1048576,
-      "input_modalities": [
-        "text",
-        "image",
-        "video",
-        "file",
-        "audio"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Gemini",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": "",
-      "promotion_message": "",
-      "routing_error_message": "",
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "google/gemini-3.1-flash-lite-preview-20260303",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "supports_reasoning_effort": true,
-        "supported_reasoning_efforts": [
-          "medium",
-          "minimal",
-          "low",
-          "high"
-        ],
-        "default_reasoning_effort": "minimal",
-        "default_reasoning_enabled": true
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "supports_reasoning_effort": true,
-          "supported_reasoning_efforts": [
-            "medium",
-            "minimal",
-            "low",
-            "high"
-          ],
-          "default_reasoning_effort": "minimal",
-          "default_reasoning_enabled": true
-        },
-        "chat_template_config": {}
-      },
-      "default_parameters": {
-        "temperature": null,
-        "top_p": null,
-        "top_k": null,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "default_order": [],
-      "quick_start_example_type": "reasoning",
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "e004ce39-eb0c-4474-93d5-55072e725970",
-        "name": "Google AI Studio | google/gemini-3.1-flash-lite-preview-20260303",
-        "context_length": 1048576,
-        "model": {
-          "slug": "google/gemini-3.1-flash-lite-preview",
-          "hf_slug": "",
-          "updated_at": "2026-03-03T16:32:04.999376+00:00",
-          "created_at": "2026-03-03T04:37:53.564789+00:00",
-          "hf_updated_at": null,
-          "name": "Google: Gemini 3.1 Flash Lite Preview",
-          "short_name": "Gemini 3.1 Flash Lite Preview",
-          "author": "google",
-          "author_display_name": "Google",
-          "author_icon_uri": null,
-          "description": "Gemini 3.1 Flash Lite Preview is Google's high-efficiency model optimized for high-volume use cases. It outperforms Gemini 2.5 Flash Lite on overall quality and approaches Gemini 2.5 Flash performance across key capabilities. Improvements span audio input/ASR, RAG snippet ranking, translation, data extraction, and code completion. Supports full thinking levels (minimal, low, medium, high) for fine-grained cost/performance trade-offs. Priced at half the cost of Gemini 3 Flash.",
-          "model_version_group_id": null,
-          "context_length": 1048576,
-          "input_modalities": [
-            "text",
-            "image",
-            "video",
-            "file",
-            "audio"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Gemini",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": "",
-          "promotion_message": "",
-          "routing_error_message": "",
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "google/gemini-3.1-flash-lite-preview-20260303",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "supports_reasoning_effort": true,
-            "supported_reasoning_efforts": [
-              "medium",
-              "minimal",
-              "low",
-              "high"
-            ],
-            "default_reasoning_effort": "minimal",
-            "default_reasoning_enabled": true
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "supports_reasoning_effort": true,
-              "supported_reasoning_efforts": [
-                "medium",
-                "minimal",
-                "low",
-                "high"
-              ],
-              "default_reasoning_effort": "minimal",
-              "default_reasoning_enabled": true
-            },
-            "chat_template_config": {}
-          },
-          "default_parameters": {
-            "temperature": null,
-            "top_p": null,
-            "top_k": null,
-            "frequency_penalty": null,
-            "presence_penalty": null,
-            "repetition_penalty": null
-          },
-          "default_order": [],
-          "quick_start_example_type": "reasoning",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "google/gemini-3.1-flash-lite-preview",
-        "model_variant_permaslug": "google/gemini-3.1-flash-lite-preview-20260303",
-        "adapter_name": "GoogleAIStudioGeminiAdapter",
-        "provider_name": "Google AI Studio",
-        "provider_info": {
-          "name": "Google AI Studio",
-          "displayName": "Google AI Studio",
-          "slug": "google-ai-studio",
-          "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": true,
-            "retentionDays": 55,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://cloud.google.com/terms/",
-            "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-            "requiresUserIDs": true
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "GoogleAIStudioGeminiAdapter",
-          "statusPageUrl": null,
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/google-ai-studio.svg?v=c79cbcc2",
-            "monoUrl": "/images/icons/brands/google-ai-studio-mono.svg?v=36f4faa0"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "gemini"
-        },
-        "provider_permaslug": "google-ai-studio",
-        "provider_display_name": "Google AI Studio",
-        "provider_slug": "google-ai-studio",
-        "derived_service_tier": null,
-        "provider_model_id": "gemini-3.1-flash-lite-preview",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 65536,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "seed",
-          "response_format",
-          "structured_outputs",
-          "tool_choice",
-          "tools"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": true,
-          "retentionDays": 55,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://cloud.google.com/terms/",
-          "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-          "requiresUserIDs": true
-        },
-        "pricing": {
-          "prompt": "0.00000025",
-          "completion": "0.0000015",
-          "image": "0.00000025",
-          "audio": "0.0000005",
-          "input_audio_cache": "0.00000005",
-          "input_cache_read": "0.000000025",
-          "input_cache_write": "0.00000008333333333333334",
-          "web_search": "0.014",
-          "internal_reasoning": "0.0000015",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.00000025",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.0000015",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "0.000000025",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Write",
-              "price": "8.333333333333334e-8",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Image Input",
-              "price": "0.00000025",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio",
-              "price": "0.0000005",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio Cache",
-              "price": "0.00000005",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "unit",
-              "sku_label": "Web Search",
-              "price": "0.014",
-              "displayMultiplier": 1000,
-              "unitLabel": "/1K calls",
-              "isServerTool": true
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.00000025",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.0000015",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "0.000000025",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Write",
-            "price": "8.333333333333334e-8",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Image Input",
-            "price": "0.00000025",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio",
-            "price": "0.0000005",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio Cache",
-            "price": "0.00000005",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "unit",
-            "sku_label": "Web Search",
-            "price": "0.014",
-            "displayMultiplier": 1000,
-            "unitLabel": "/1K calls",
-            "isServerTool": true
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": 450,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_native_web_search": true,
-          "supports_base64_video_input": true,
-          "supports_video_urls": true,
-          "supports_input_audio": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": "2026-12-28T13:00:00.000Z",
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-03-03T04:56:39.046Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": "2026-12-28T13:00:00.000Z"
-    },
-    {
       "slug": "bytedance-seed/seed-2.0-mini",
       "hf_slug": "",
       "updated_at": "2026-02-26T18:58:51.947Z",
@@ -212466,423 +211529,6 @@
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
-    },
-    {
-      "slug": "google/gemini-3.1-flash-image-preview",
-      "hf_slug": "",
-      "updated_at": "2026-12-03T12:04:24.002Z",
-      "created_at": "2026-02-26T15:25:58.367Z",
-      "hf_updated_at": null,
-      "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
-      "short_name": "Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
-      "author": "google",
-      "author_display_name": "Google",
-      "author_icon_uri": null,
-      "description": "Gemini 3.1 Flash Image Preview, a.k.a. \"Nano Banana 2,\" is Google’s latest state of the art image generation and editing model, delivering Pro-level visual quality at Flash speed. It combines advanced contextual understanding with fast, cost-efficient inference, making complex image generation and iterative edits significantly more accessible. Aspect ratios can be controlled with the [image_config API Parameter](https://openrouter.ai/docs/features/multimodal/image-generation#image-aspect-ratio-configuration)",
-      "model_version_group_id": null,
-      "context_length": 65536,
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "image",
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Gemini",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": "",
-      "promotion_message": "",
-      "routing_error_message": "",
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "google/gemini-3.1-flash-image-preview-20260226",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "is_mandatory_reasoning": false,
-        "supports_reasoning_effort": true,
-        "supported_reasoning_efforts": [
-          "minimal",
-          "high"
-        ],
-        "default_reasoning_effort": "minimal",
-        "default_reasoning_enabled": true
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "is_mandatory_reasoning": false,
-          "supports_reasoning_effort": true,
-          "supported_reasoning_efforts": [
-            "minimal",
-            "high"
-          ],
-          "default_reasoning_effort": "minimal",
-          "default_reasoning_enabled": true
-        },
-        "chat_template_config": {},
-        "model_traits": [
-          "text_to_image",
-          "image_edit"
-        ]
-      },
-      "default_parameters": {
-        "temperature": null,
-        "top_p": null,
-        "top_k": null,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "default_order": [],
-      "quick_start_example_type": "image_generation",
-      "previews_by_modality": {
-        "image": {
-          "url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3.1-flash-image-preview-20260226/6ceb3a98-3aa0-49c7-9ec1-c1a33a908852/original-0.jpg",
-          "thumbnail_url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3.1-flash-image-preview-20260226/6ceb3a98-3aa0-49c7-9ec1-c1a33a908852/thumb-0.webp"
-        }
-      },
-      "preview_thumbnail_url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3.1-flash-image-preview-20260226/6ceb3a98-3aa0-49c7-9ec1-c1a33a908852/thumb-0.webp",
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "2d3e3ef1-e1fb-4515-b5c8-6f0779b0e7aa",
-        "name": "Google AI Studio | google/gemini-3.1-flash-image-preview-20260226",
-        "context_length": 65536,
-        "model": {
-          "slug": "google/gemini-3.1-flash-image-preview",
-          "hf_slug": "",
-          "updated_at": "2026-12-03T12:04:24.002409+00:00",
-          "created_at": "2026-02-26T15:25:58.367817+00:00",
-          "hf_updated_at": null,
-          "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
-          "short_name": "Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
-          "author": "google",
-          "author_display_name": "Google",
-          "author_icon_uri": null,
-          "description": "Gemini 3.1 Flash Image Preview, a.k.a. \"Nano Banana 2,\" is Google’s latest state of the art image generation and editing model, delivering Pro-level visual quality at Flash speed. It combines advanced contextual understanding with fast, cost-efficient inference, making complex image generation and iterative edits significantly more accessible. Aspect ratios can be controlled with the [image_config API Parameter](https://openrouter.ai/docs/features/multimodal/image-generation#image-aspect-ratio-configuration)",
-          "model_version_group_id": null,
-          "context_length": 131072,
-          "input_modalities": [
-            "image",
-            "text"
-          ],
-          "output_modalities": [
-            "image",
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Gemini",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": "",
-          "promotion_message": "",
-          "routing_error_message": "",
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "google/gemini-3.1-flash-image-preview-20260226",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "is_mandatory_reasoning": false,
-            "supports_reasoning_effort": true,
-            "supported_reasoning_efforts": [
-              "minimal",
-              "high"
-            ],
-            "default_reasoning_effort": "minimal",
-            "default_reasoning_enabled": true
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "is_mandatory_reasoning": false,
-              "supports_reasoning_effort": true,
-              "supported_reasoning_efforts": [
-                "minimal",
-                "high"
-              ],
-              "default_reasoning_effort": "minimal",
-              "default_reasoning_enabled": true
-            },
-            "chat_template_config": {},
-            "model_traits": [
-              "text_to_image",
-              "image_edit"
-            ]
-          },
-          "default_parameters": {
-            "temperature": null,
-            "top_p": null,
-            "top_k": null,
-            "frequency_penalty": null,
-            "presence_penalty": null,
-            "repetition_penalty": null
-          },
-          "default_order": [],
-          "quick_start_example_type": "image_generation",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "google/gemini-3.1-flash-image-preview",
-        "model_variant_permaslug": "google/gemini-3.1-flash-image-preview-20260226",
-        "adapter_name": "GoogleAIStudioGeminiAdapter",
-        "provider_name": "Google AI Studio",
-        "provider_info": {
-          "name": "Google AI Studio",
-          "displayName": "Google AI Studio",
-          "slug": "google-ai-studio",
-          "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": true,
-            "retentionDays": 55,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://cloud.google.com/terms/",
-            "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-            "requiresUserIDs": true
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "GoogleAIStudioGeminiAdapter",
-          "statusPageUrl": null,
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/google-ai-studio.svg?v=c79cbcc2",
-            "monoUrl": "/images/icons/brands/google-ai-studio-mono.svg?v=36f4faa0"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "gemini"
-        },
-        "provider_permaslug": "google-ai-studio",
-        "provider_display_name": "Google AI Studio",
-        "provider_slug": "google-ai-studio",
-        "derived_service_tier": null,
-        "provider_model_id": "gemini-3.1-flash-image-preview",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 65536,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "seed",
-          "response_format",
-          "structured_outputs"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": true,
-          "retentionDays": 55,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://cloud.google.com/terms/",
-          "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-          "requiresUserIDs": true
-        },
-        "pricing": {
-          "prompt": "0.0000005",
-          "completion": "0.000003",
-          "image_output": "0.00006",
-          "web_search": "0.014",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.5e-6",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "3e-6",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Image Output",
-              "price": "60e-6",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "unit",
-              "sku_label": "Web Search",
-              "price": "0.014",
-              "displayMultiplier": 1000,
-              "unitLabel": "/1K calls",
-              "isServerTool": true
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.5e-6",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "3e-6",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Image Output",
-            "price": "60e-6",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "unit",
-            "sku_label": "Web Search",
-            "price": "0.014",
-            "displayMultiplier": 1000,
-            "unitLabel": "/1K calls",
-            "isServerTool": true
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": false,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": 80,
-        "limit_rpd": 3000,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_native_web_search": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          }
-        },
-        "supported_video_parameters": {
-          "supported_sizes": null,
-          "supported_frame_images": null,
-          "generate_audio": null,
-          "seed": null
-        },
-        "supported_image_parameters": {
-          "resolutions": [
-            "512",
-            "1K",
-            "2K",
-            "4K"
-          ],
-          "aspect_ratios": [
-            "1:1",
-            "1:4",
-            "1:8",
-            "2:3",
-            "3:2",
-            "3:4",
-            "4:1",
-            "4:3",
-            "4:5",
-            "5:4",
-            "8:1",
-            "9:16",
-            "16:9",
-            "21:9"
-          ],
-          "output_formats": null,
-          "qualities": null,
-          "backgrounds": null,
-          "n": {
-            "min": 1,
-            "max": 1
-          },
-          "input_references": {
-            "min": 0,
-            "max": 14
-          },
-          "output_compression": null,
-          "seed": null,
-          "input_image_role": "edit"
-        },
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": "2026-12-28T13:00:00.000Z",
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [
-          "cachedContent"
-        ],
-        "required_attestation_types": [],
-        "created_at": "2026-02-26T15:29:10.444Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": "2026-12-28T13:00:00.000Z"
     },
     {
       "slug": "qwen/qwen3.5-35b-a3b",
@@ -232007,482 +230653,6 @@
       "variant_deprecation_date": null
     },
     {
-      "slug": "google/gemini-3-pro-image-preview",
-      "hf_slug": "",
-      "updated_at": "2026-12-03T12:04:18.190Z",
-      "created_at": "2025-11-20T15:49:57.064Z",
-      "hf_updated_at": null,
-      "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
-      "short_name": "Nano Banana Pro (Gemini 3 Pro Image Preview)",
-      "author": "google",
-      "author_display_name": "Google",
-      "author_icon_uri": null,
-      "description": "Nano Banana Pro is Google’s most advanced image-generation and editing model, built on Gemini 3 Pro. It extends the original Nano Banana with significantly improved multimodal reasoning, real-world grounding, and high-fidelity visual synthesis. The model generates context-rich graphics, from infographics and diagrams to cinematic composites, and can incorporate real-time information via Search grounding.\n\nIt offers industry-leading text rendering in images (including long passages and multilingual layouts), consistent multi-image blending, and accurate identity preservation across up to five subjects. Nano Banana Pro adds fine-grained creative controls such as localized edits, lighting and focus adjustments, camera transformations, and support for 2K/4K outputs and flexible aspect ratios. It is designed for professional-grade design, product visualization, storyboarding, and complex multi-element compositions while remaining efficient for general image creation workflows.",
-      "model_version_group_id": null,
-      "context_length": 65536,
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "image",
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Gemini",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": "",
-      "promotion_message": "",
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "google/gemini-3-pro-image-preview-20251120",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "system_prompt": null,
-        "is_mandatory_reasoning": true,
-        "supports_reasoning_effort": false,
-        "supports_reasoning_max_tokens": null,
-        "supported_reasoning_efforts": [],
-        "default_reasoning_effort": null
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "system_prompt": null,
-          "is_mandatory_reasoning": true,
-          "supports_reasoning_effort": false,
-          "supports_reasoning_max_tokens": null,
-          "supported_reasoning_efforts": [],
-          "default_reasoning_effort": null
-        },
-        "chat_template_config": {
-          "should_hoist_and_merge_system_messages": null
-        },
-        "model_traits": [
-          "text_to_image",
-          "image_edit"
-        ]
-      },
-      "default_parameters": {
-        "temperature": null,
-        "top_p": null,
-        "frequency_penalty": null
-      },
-      "default_order": [],
-      "quick_start_example_type": "image_generation",
-      "previews_by_modality": {
-        "image": {
-          "url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3-pro-image-preview-20251120/bc87adde-38af-4ccf-88f7-ab872f3d20ec/original-0.jpg",
-          "thumbnail_url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3-pro-image-preview-20251120/bc87adde-38af-4ccf-88f7-ab872f3d20ec/thumb-0.webp"
-        }
-      },
-      "preview_thumbnail_url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3-pro-image-preview-20251120/bc87adde-38af-4ccf-88f7-ab872f3d20ec/thumb-0.webp",
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "f5a725e2-8f66-4754-9232-7550685ab3d0",
-        "name": "Google AI Studio | google/gemini-3-pro-image-preview-20251120",
-        "context_length": 65536,
-        "model": {
-          "slug": "google/gemini-3-pro-image-preview",
-          "hf_slug": "",
-          "updated_at": "2026-12-03T12:04:18.190277+00:00",
-          "created_at": "2025-11-20T15:49:57.064095+00:00",
-          "hf_updated_at": null,
-          "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
-          "short_name": "Nano Banana Pro (Gemini 3 Pro Image Preview)",
-          "author": "google",
-          "author_display_name": "Google",
-          "author_icon_uri": null,
-          "description": "Nano Banana Pro is Google’s most advanced image-generation and editing model, built on Gemini 3 Pro. It extends the original Nano Banana with significantly improved multimodal reasoning, real-world grounding, and high-fidelity visual synthesis. The model generates context-rich graphics, from infographics and diagrams to cinematic composites, and can incorporate real-time information via Search grounding.\n\nIt offers industry-leading text rendering in images (including long passages and multilingual layouts), consistent multi-image blending, and accurate identity preservation across up to five subjects. Nano Banana Pro adds fine-grained creative controls such as localized edits, lighting and focus adjustments, camera transformations, and support for 2K/4K outputs and flexible aspect ratios. It is designed for professional-grade design, product visualization, storyboarding, and complex multi-element compositions while remaining efficient for general image creation workflows.",
-          "model_version_group_id": null,
-          "context_length": 65536,
-          "input_modalities": [
-            "image",
-            "text"
-          ],
-          "output_modalities": [
-            "image",
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Gemini",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": "",
-          "promotion_message": "",
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "google/gemini-3-pro-image-preview-20251120",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "system_prompt": null,
-            "is_mandatory_reasoning": true,
-            "supports_reasoning_effort": false,
-            "supports_reasoning_max_tokens": null,
-            "supported_reasoning_efforts": [],
-            "default_reasoning_effort": null
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "system_prompt": null,
-              "is_mandatory_reasoning": true,
-              "supports_reasoning_effort": false,
-              "supports_reasoning_max_tokens": null,
-              "supported_reasoning_efforts": [],
-              "default_reasoning_effort": null
-            },
-            "chat_template_config": {
-              "should_hoist_and_merge_system_messages": null
-            },
-            "model_traits": [
-              "text_to_image",
-              "image_edit"
-            ]
-          },
-          "default_parameters": {
-            "temperature": null,
-            "top_p": null,
-            "frequency_penalty": null
-          },
-          "default_order": [],
-          "quick_start_example_type": "image_generation",
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": null,
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "google/gemini-3-pro-image-preview",
-        "model_variant_permaslug": "google/gemini-3-pro-image-preview-20251120",
-        "adapter_name": "GoogleAIStudioGeminiAdapter",
-        "provider_name": "Google AI Studio",
-        "provider_info": {
-          "name": "Google AI Studio",
-          "displayName": "Google AI Studio",
-          "slug": "google-ai-studio",
-          "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": true,
-            "retentionDays": 55,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://cloud.google.com/terms/",
-            "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-            "requiresUserIDs": true
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "GoogleAIStudioGeminiAdapter",
-          "statusPageUrl": null,
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/google-ai-studio.svg?v=c79cbcc2",
-            "monoUrl": "/images/icons/brands/google-ai-studio-mono.svg?v=36f4faa0"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "gemini"
-        },
-        "provider_permaslug": "google-ai-studio",
-        "provider_display_name": "Google AI Studio",
-        "provider_slug": "google-ai-studio/global",
-        "derived_service_tier": null,
-        "provider_model_id": "gemini-3-pro-image-preview",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 32768,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "seed",
-          "response_format",
-          "stop",
-          "structured_outputs"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": true,
-          "retentionDays": 55,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://cloud.google.com/terms/",
-          "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-          "requiresUserIDs": true
-        },
-        "pricing": {
-          "prompt": "0.000002",
-          "completion": "0.000012",
-          "image": "0.000002",
-          "image_output": "0.00012",
-          "audio": "0.000002",
-          "input_audio_cache": "0.0000002",
-          "input_cache_read": "0.0000002",
-          "input_cache_write": "0.000000375",
-          "web_search": "0.014",
-          "internal_reasoning": "0.000012",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.000012",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "2e-7",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Write",
-              "price": "3.75e-7",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Image Input",
-              "price": "0.000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Image Output",
-              "price": "0.00012",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio",
-              "price": "0.000002",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio Cache",
-              "price": "2e-7",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "unit",
-              "sku_label": "Web Search",
-              "price": "0.014",
-              "displayMultiplier": 1000,
-              "unitLabel": "/1K calls",
-              "isServerTool": true
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.000012",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "2e-7",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Write",
-            "price": "3.75e-7",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Image Input",
-            "price": "0.000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Image Output",
-            "price": "0.00012",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio",
-            "price": "0.000002",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio Cache",
-            "price": "2e-7",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "unit",
-            "sku_label": "Web Search",
-            "price": "0.014",
-            "displayMultiplier": 1000,
-            "unitLabel": "/1K calls",
-            "isServerTool": true
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": false,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": 250,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_native_web_search": true,
-          "supports_input_audio": false,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          },
-          "is_mandatory_reasoning": true
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": {
-          "resolutions": [
-            "1K",
-            "2K",
-            "4K"
-          ],
-          "aspect_ratios": [
-            "1:1",
-            "2:3",
-            "3:2",
-            "3:4",
-            "4:3",
-            "4:5",
-            "5:4",
-            "9:16",
-            "16:9",
-            "21:9"
-          ],
-          "output_formats": null,
-          "qualities": null,
-          "backgrounds": null,
-          "n": {
-            "min": 1,
-            "max": 1
-          },
-          "input_references": {
-            "min": 0,
-            "max": 14
-          },
-          "output_compression": null,
-          "seed": null,
-          "input_image_role": "edit"
-        },
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": "global",
-        "declared_region": null,
-        "deprecation_date": "2026-12-28T13:00:00.000Z",
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [
-          "cachedContent"
-        ],
-        "required_attestation_types": [],
-        "created_at": "2025-11-20T16:23:08.965Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": "2026-12-28T13:00:00.000Z"
-    },
-    {
       "slug": "thenlper/gte-base",
       "hf_slug": "thenlper/gte-base",
       "updated_at": "2025-11-18T16:27:19.105Z",
@@ -240608,11 +238778,11 @@
           "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
           "frequency_penalty",
           "presence_penalty",
-          "web_search_options",
-          "structured_outputs"
+          "structured_outputs",
+          "top_k",
+          "web_search_options"
         ],
         "excluded_parameters": [
           "tool_choice",
@@ -250006,383 +248176,6 @@
       "updated_at": "2026-08-28T22:18:19.028Z",
       "created_at": "2025-08-05T16:33:11.634Z",
       "hf_updated_at": null,
-      "name": "Anthropic: Claude Opus 4.1 (batch)",
-      "short_name": "Claude Opus 4.1 (batch)",
-      "author": "anthropic",
-      "author_display_name": "Anthropic",
-      "author_icon_uri": null,
-      "description": "Claude Opus 4.1 is an updated version of Anthropic’s flagship model, offering improved performance in coding, reasoning, and agentic tasks. It achieves 74.5% on SWE-bench Verified and shows notable gains in multi-file code refactoring, debugging precision, and detail-oriented reasoning. The model supports extended thinking up to 64K tokens and is optimized for tasks involving research, data analysis, and tool-assisted reasoning.",
-      "model_version_group_id": null,
-      "context_length": 200000,
-      "input_modalities": [
-        "image",
-        "text",
-        "file"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Claude",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": "",
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "anthropic/claude-4.1-opus-20250805",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "system_prompt": null
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "system_prompt": null
-        },
-        "chat_template_config": {}
-      },
-      "default_parameters": {
-        "temperature": null,
-        "top_p": null,
-        "top_k": null,
-        "frequency_penalty": null,
-        "presence_penalty": null,
-        "repetition_penalty": null
-      },
-      "default_order": [
-        "amazon-bedrock",
-        "anthropic",
-        "google-vertex"
-      ],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": "2025-01-31T00:00:00.000Z",
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "a4d7df36-7bdd-44cc-9c51-4625aedc52a0",
-        "name": "Anthropic | anthropic/claude-4.1-opus-20250805:batch",
-        "context_length": 200000,
-        "model": {
-          "slug": "anthropic/claude-opus-4.1",
-          "hf_slug": "",
-          "updated_at": "2026-08-28T22:18:19.02801+00:00",
-          "created_at": "2025-08-05T16:33:11.634562+00:00",
-          "hf_updated_at": null,
-          "name": "Anthropic: Claude Opus 4.1",
-          "short_name": "Claude Opus 4.1",
-          "author": "anthropic",
-          "author_display_name": "Anthropic",
-          "author_icon_uri": null,
-          "description": "Claude Opus 4.1 is an updated version of Anthropic’s flagship model, offering improved performance in coding, reasoning, and agentic tasks. It achieves 74.5% on SWE-bench Verified and shows notable gains in multi-file code refactoring, debugging precision, and detail-oriented reasoning. The model supports extended thinking up to 64K tokens and is optimized for tasks involving research, data analysis, and tool-assisted reasoning.",
-          "model_version_group_id": null,
-          "context_length": 200000,
-          "input_modalities": [
-            "image",
-            "text",
-            "file"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Claude",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": "",
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "anthropic/claude-4.1-opus-20250805",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "system_prompt": null
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "system_prompt": null
-            },
-            "chat_template_config": {}
-          },
-          "default_parameters": {
-            "temperature": null,
-            "top_p": null,
-            "top_k": null,
-            "frequency_penalty": null,
-            "presence_penalty": null,
-            "repetition_penalty": null
-          },
-          "default_order": [
-            "amazon-bedrock",
-            "anthropic",
-            "google-vertex"
-          ],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": "2025-01-31T00:00:00+00:00",
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "anthropic/claude-opus-4.1:batch",
-        "model_variant_permaslug": "anthropic/claude-4.1-opus-20250805:batch",
-        "adapter_name": "AnthropicBatchAdapter",
-        "provider_name": "Anthropic",
-        "provider_info": {
-          "name": "Anthropic",
-          "displayName": "Anthropic",
-          "slug": "anthropic",
-          "baseUrl": "https://api.anthropic.com/v1",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": true,
-            "retentionDays": 30,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": false,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://www.anthropic.com/legal/commercial-terms",
-            "privacyPolicyURL": "https://www.anthropic.com/legal/privacy",
-            "requiresUserIDs": true
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": true,
-          "isAbortable": true,
-          "moderationRequired": true,
-          "requiredAttestationTypes": [],
-          "adapterName": "AnthropicBatchAdapter",
-          "statusPageUrl": "https://status.anthropic.com/",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "mono",
-            "url": "/images/icons/brands/anthropic.svg?v=ba6f3802",
-            "monoUrl": "/images/icons/brands/anthropic.svg?v=ba6f3802"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "anthropic"
-        },
-        "provider_permaslug": "anthropic",
-        "provider_display_name": "Anthropic",
-        "provider_slug": "anthropic",
-        "derived_service_tier": null,
-        "provider_model_id": "claude-opus-4-1-20250805",
-        "quantization": "unknown",
-        "variant": "batch",
-        "is_free": false,
-        "can_abort": true,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 32000,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "max_tokens",
-          "temperature",
-          "stop",
-          "tools",
-          "tool_choice",
-          "structured_outputs",
-          "response_format"
-        ],
-        "excluded_parameters": [
-          "top_p",
-          "top_k"
-        ],
-        "is_byok": false,
-        "moderation_required": true,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": true,
-          "retentionDays": 30,
-          "canPublish": false,
-          "safetyRetention": false,
-          "verifiedZdr": false,
-          "termsOfServiceURL": "https://www.anthropic.com/legal/commercial-terms",
-          "privacyPolicyURL": "https://www.anthropic.com/legal/privacy",
-          "requiresUserIDs": true
-        },
-        "pricing": {
-          "prompt": "0.0000075",
-          "completion": "0.0000375",
-          "input_cache_read": "0.00000075",
-          "input_cache_write": "0.000009375",
-          "input_cache_write_1h": "0.000015",
-          "web_search": "0.01",
-          "discount": 0,
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.0000075",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.0000375",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "7.5e-7",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Write",
-              "price": "0.000009375",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Write (1h)",
-              "price": "0.000015",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "unit",
-              "sku_label": "Web Search",
-              "price": "0.01",
-              "displayMultiplier": 1000,
-              "unitLabel": "/1K calls",
-              "isServerTool": true
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.0000075",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.0000375",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "7.5e-7",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Write",
-            "price": "0.000009375",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Write (1h)",
-            "price": "0.000015",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "unit",
-            "sku_label": "Web Search",
-            "price": "0.01",
-            "displayMultiplier": 1000,
-            "unitLabel": "/1K calls",
-            "isServerTool": true
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": true,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_native_web_search": true,
-          "supports_input_audio": false,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          },
-          "supported_parameters": {}
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": null,
-        "declared_region": null,
-        "deprecation_date": "2026-12-28T13:00:00.000Z",
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2026-07-22T22:10:15.586Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": "2026-12-28T13:00:00.000Z"
-    },
-    {
-      "slug": "anthropic/claude-opus-4.1",
-      "hf_slug": "",
-      "updated_at": "2026-08-28T22:18:19.028Z",
-      "created_at": "2025-08-05T16:33:11.634Z",
-      "hf_updated_at": null,
       "name": "Anthropic: Claude Opus 4.1",
       "short_name": "Claude Opus 4.1",
       "author": "anthropic",
@@ -253973,21 +251766,21 @@
           "privacyPolicyURL": "https://venice.ai/legal/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.0000002",
-          "completion": "0.0000009",
+          "prompt": "0.0000001",
+          "completion": "0.00000045",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000002",
+              "price": "0.0000001",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000009",
+              "price": "0.00000045",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -253998,14 +251791,14 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000002",
+            "price": "0.0000001",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000009",
+            "price": "0.00000045",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -255512,489 +253305,6 @@
       },
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
-    },
-    {
-      "slug": "google/gemini-2.5-pro-preview",
-      "hf_slug": "",
-      "updated_at": "2026-03-24T19:43:16.801Z",
-      "created_at": "2025-06-05T15:27:37.538Z",
-      "hf_updated_at": null,
-      "name": "Google: Gemini 2.5 Pro Preview 06-05",
-      "short_name": "Gemini 2.5 Pro Preview 06-05",
-      "author": "google",
-      "author_display_name": "Google",
-      "author_icon_uri": null,
-      "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through responses with enhanced accuracy and nuanced context handling. Gemini 2.5 Pro achieves top-tier performance on multiple benchmarks, including first-place positioning on the LMArena leaderboard, reflecting superior human-preference alignment and complex problem-solving abilities.\n",
-      "model_version_group_id": null,
-      "context_length": 1048576,
-      "input_modalities": [
-        "file",
-        "image",
-        "text",
-        "audio"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Gemini",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "google/gemini-2.5-pro-preview-06-05",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "system_prompt": null,
-        "is_mandatory_reasoning": true
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "system_prompt": null,
-          "is_mandatory_reasoning": true
-        }
-      },
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": "2025-01-31T23:59:59.000Z",
-      "limit_rpm": null,
-      "limit_rpd": null,
-      "endpoint": {
-        "id": "018040ae-9cda-43cd-8813-d8ca83f6c7ed",
-        "name": "Google | google/gemini-2.5-pro-preview-06-05",
-        "context_length": 1048576,
-        "model": {
-          "slug": "google/gemini-2.5-pro-preview",
-          "hf_slug": "",
-          "updated_at": "2026-03-24T19:43:16.801719+00:00",
-          "created_at": "2025-06-05T15:27:37.538116+00:00",
-          "hf_updated_at": null,
-          "name": "Google: Gemini 2.5 Pro Preview 06-05",
-          "short_name": "Gemini 2.5 Pro Preview 06-05",
-          "author": "google",
-          "author_display_name": "Google",
-          "author_icon_uri": null,
-          "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through responses with enhanced accuracy and nuanced context handling. Gemini 2.5 Pro achieves top-tier performance on multiple benchmarks, including first-place positioning on the LMArena leaderboard, reflecting superior human-preference alignment and complex problem-solving abilities.\n",
-          "model_version_group_id": null,
-          "context_length": 1048576,
-          "input_modalities": [
-            "file",
-            "image",
-            "text",
-            "audio"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "has_text_output": true,
-          "group": "Gemini",
-          "instruct_type": null,
-          "default_system": null,
-          "default_stops": [],
-          "hidden": false,
-          "router": null,
-          "warning_message": null,
-          "promotion_message": null,
-          "routing_error_message": null,
-          "required_attestation_types": [],
-          "is_private": false,
-          "permaslug": "google/gemini-2.5-pro-preview-06-05",
-          "supports_reasoning": true,
-          "reasoning_config": {
-            "start_token": null,
-            "end_token": null,
-            "system_prompt": null,
-            "is_mandatory_reasoning": true
-          },
-          "features": {
-            "reasoning_config": {
-              "start_token": null,
-              "end_token": null,
-              "system_prompt": null,
-              "is_mandatory_reasoning": true
-            }
-          },
-          "default_parameters": {},
-          "default_order": [],
-          "quick_start_example_type": null,
-          "previews_by_modality": {},
-          "preview_thumbnail_url": null,
-          "preview_audio": null,
-          "author_flagship_modalities": [],
-          "is_trainable_text": null,
-          "is_trainable_image": null,
-          "knowledge_cutoff": "2025-01-31T23:59:59+00:00",
-          "limit_rpm": null,
-          "limit_rpd": null
-        },
-        "model_variant_slug": "google/gemini-2.5-pro-preview",
-        "model_variant_permaslug": "google/gemini-2.5-pro-preview-06-05",
-        "adapter_name": "GoogleVertexGeminiAdapter",
-        "provider_name": "Google",
-        "provider_info": {
-          "name": "Google",
-          "displayName": "Google Vertex",
-          "slug": "google-vertex",
-          "baseUrl": "not_used",
-          "dataPolicy": {
-            "training": false,
-            "trainingOpenRouter": false,
-            "retainsPrompts": false,
-            "canPublish": false,
-            "safetyRetention": false,
-            "verifiedZdr": true,
-            "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://cloud.google.com/terms/",
-            "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-            "requiresUserIDs": true
-          },
-          "headquarters": "US",
-          "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
-          "moderationRequired": false,
-          "requiredAttestationTypes": [],
-          "adapterName": "GoogleVertexGeminiAdapter",
-          "statusPageUrl": "https://status.cloud.google.com/products/sdXM79fz1FS6ekNpu37K/history",
-          "byokEnabled": true,
-          "isByokOnly": false,
-          "isPrivate": false,
-          "isProvisional": false,
-          "icon": {
-            "kind": "registry",
-            "treatment": "color",
-            "url": "/images/icons/brands/google-vertex.svg?v=6d7a5327",
-            "monoUrl": "/images/icons/brands/google-vertex-mono.svg?v=b8d73631"
-          },
-          "sendClientIp": false,
-          "pricingStrategy": "gemini"
-        },
-        "provider_permaslug": "google-vertex",
-        "provider_display_name": "Google Vertex",
-        "provider_slug": "google-vertex/global",
-        "derived_service_tier": null,
-        "provider_model_id": "gemini-2.5-pro-preview-06-05",
-        "quantization": "unknown",
-        "variant": "standard",
-        "is_free": false,
-        "can_abort": false,
-        "max_prompt_tokens": null,
-        "max_completion_tokens": 65536,
-        "max_tokens_per_image": null,
-        "supported_parameters": [
-          "reasoning",
-          "include_reasoning",
-          "structured_outputs",
-          "response_format",
-          "max_tokens",
-          "temperature",
-          "top_p",
-          "seed",
-          "tools",
-          "tool_choice",
-          "stop"
-        ],
-        "excluded_parameters": [],
-        "is_byok": false,
-        "moderation_required": false,
-        "data_policy": {
-          "training": false,
-          "trainingOpenRouter": false,
-          "retainsPrompts": false,
-          "canPublish": false,
-          "safetyRetention": true,
-          "verifiedZdr": true,
-          "termsOfServiceURL": "https://cloud.google.com/terms/",
-          "privacyPolicyURL": "https://cloud.google.com/terms/cloud-privacy-notice",
-          "requiresUserIDs": true
-        },
-        "pricing": {
-          "prompt": "0.00000125",
-          "completion": "0.00001",
-          "image": "0.00000125",
-          "audio": "0.00000125",
-          "input_audio_cache": "0.000000125",
-          "input_cache_read": "0.000000125",
-          "input_cache_write": "0.000000375",
-          "web_search": "0.014",
-          "internal_reasoning": "0.00001",
-          "discount": 0,
-          "overrides": [
-            {
-              "min_prompt_tokens": 200000,
-              "prompt": "0.0000025",
-              "completion": "0.000015",
-              "audio": "0.0000025",
-              "input_audio_cache": "0.00000025",
-              "input_cache_read": "0.00000025"
-            }
-          ],
-          "display_pricing": [
-            {
-              "kind": "token",
-              "sku_label": "Input Price",
-              "price": "0.00000125",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens",
-              "tiers": [
-                {
-                  "sku_label": "≤200K",
-                  "price": "0.00000125"
-                },
-                {
-                  "sku_label": ">200K",
-                  "price": "0.0000025"
-                }
-              ]
-            },
-            {
-              "kind": "token",
-              "sku_label": "Output Price",
-              "price": "0.00001",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens",
-              "tiers": [
-                {
-                  "sku_label": "≤200K",
-                  "price": "0.00001"
-                },
-                {
-                  "sku_label": ">200K",
-                  "price": "0.000015"
-                }
-              ]
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Read",
-              "price": "1.25e-7",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens",
-              "tiers": [
-                {
-                  "sku_label": "≤200K",
-                  "price": "1.25e-7"
-                },
-                {
-                  "sku_label": ">200K",
-                  "price": "2.5e-7"
-                }
-              ]
-            },
-            {
-              "kind": "token",
-              "sku_label": "Cache Write",
-              "price": "3.75e-7",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Image Input",
-              "price": "0.00000125",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens"
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio",
-              "price": "0.00000125",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens",
-              "tiers": [
-                {
-                  "sku_label": "≤200K",
-                  "price": "0.00000125"
-                },
-                {
-                  "sku_label": ">200K",
-                  "price": "0.0000025"
-                }
-              ]
-            },
-            {
-              "kind": "token",
-              "sku_label": "Input Audio Cache",
-              "price": "1.25e-7",
-              "displayMultiplier": 1000000,
-              "unitLabel": "/M tokens",
-              "tiers": [
-                {
-                  "sku_label": "≤200K",
-                  "price": "1.25e-7"
-                },
-                {
-                  "sku_label": ">200K",
-                  "price": "2.5e-7"
-                }
-              ]
-            }
-          ]
-        },
-        "server_tool_costs_discount_exempt": true,
-        "display_pricing": [
-          {
-            "kind": "token",
-            "sku_label": "Input Price",
-            "price": "0.00000125",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens",
-            "tiers": [
-              {
-                "sku_label": "≤200K",
-                "price": "0.00000125"
-              },
-              {
-                "sku_label": ">200K",
-                "price": "0.0000025"
-              }
-            ]
-          },
-          {
-            "kind": "token",
-            "sku_label": "Output Price",
-            "price": "0.00001",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens",
-            "tiers": [
-              {
-                "sku_label": "≤200K",
-                "price": "0.00001"
-              },
-              {
-                "sku_label": ">200K",
-                "price": "0.000015"
-              }
-            ]
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Read",
-            "price": "1.25e-7",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens",
-            "tiers": [
-              {
-                "sku_label": "≤200K",
-                "price": "1.25e-7"
-              },
-              {
-                "sku_label": ">200K",
-                "price": "2.5e-7"
-              }
-            ]
-          },
-          {
-            "kind": "token",
-            "sku_label": "Cache Write",
-            "price": "3.75e-7",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Image Input",
-            "price": "0.00000125",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens"
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio",
-            "price": "0.00000125",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens",
-            "tiers": [
-              {
-                "sku_label": "≤200K",
-                "price": "0.00000125"
-              },
-              {
-                "sku_label": ">200K",
-                "price": "0.0000025"
-              }
-            ]
-          },
-          {
-            "kind": "token",
-            "sku_label": "Input Audio Cache",
-            "price": "1.25e-7",
-            "displayMultiplier": 1000000,
-            "unitLabel": "/M tokens",
-            "tiers": [
-              {
-                "sku_label": "≤200K",
-                "price": "1.25e-7"
-              },
-              {
-                "sku_label": ">200K",
-                "price": "2.5e-7"
-              }
-            ]
-          }
-        ],
-        "is_pricing_unresolved": false,
-        "is_hidden": false,
-        "is_private": false,
-        "is_byok_only": false,
-        "is_provisional": false,
-        "is_deranked": false,
-        "is_disabled": false,
-        "is_hipaa_eligible": false,
-        "supports_tool_parameters": true,
-        "supports_reasoning": true,
-        "supports_multipart": true,
-        "limit_rpm": null,
-        "limit_rpd": null,
-        "has_completions": false,
-        "has_chat_completions": true,
-        "features": {
-          "supports_file_urls": true,
-          "supports_tool_choice": {
-            "literal_none": true,
-            "literal_auto": true,
-            "literal_required": true,
-            "type_function": true
-          },
-          "supported_parameters": {
-            "response_format": true,
-            "structured_outputs": true
-          },
-          "is_mandatory_reasoning": true
-        },
-        "supported_video_parameters": null,
-        "supported_image_parameters": null,
-        "supported_stt_parameters": null,
-        "supported_tts_output_parameters": null,
-        "supported_parameter_descriptors": null,
-        "provider_region": "global",
-        "declared_region": null,
-        "deprecation_date": "2026-12-28T13:00:00.000Z",
-        "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
-        "required_attestation_types": [],
-        "created_at": "2025-06-05T15:28:11.248Z",
-        "status": 0
-      },
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": "2026-12-28T13:00:00.000Z"
     },
     {
       "slug": "deepseek/deepseek-r1-0528",
@@ -261926,9 +259236,10 @@
           "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
           "frequency_penalty",
           "presence_penalty",
+          "structured_outputs",
+          "top_k",
           "web_search_options"
         ],
         "excluded_parameters": [],
@@ -262200,9 +259511,9 @@
           "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
           "frequency_penalty",
           "presence_penalty",
+          "top_k",
           "web_search_options"
         ],
         "excluded_parameters": [],
@@ -262501,9 +259812,10 @@
           "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
           "frequency_penalty",
           "presence_penalty",
+          "structured_outputs",
+          "top_k",
           "web_search_options"
         ],
         "excluded_parameters": [],
@@ -264018,9 +261330,10 @@
           "max_tokens",
           "temperature",
           "top_p",
-          "top_k",
           "frequency_penalty",
           "presence_penalty",
+          "structured_outputs",
+          "top_k",
           "web_search_options"
         ],
         "excluded_parameters": [],
@@ -272518,6 +269831,59 @@
       "variant_deprecation_date": null
     },
     {
+      "slug": "perplexity/pplx-decider-flash-v1.2",
+      "hf_slug": "perplexity-ai/pplx-decider-flash-v1.2",
+      "updated_at": "2026-11-04T22:04:41.714Z",
+      "created_at": "2026-10-16T20:44:56.038Z",
+      "hf_updated_at": null,
+      "name": "Perplexity: Decider Flash V1.2",
+      "short_name": "Decider Flash V1.2",
+      "author": "perplexity",
+      "author_display_name": "Perplexity",
+      "author_icon_uri": null,
+      "description": "Decider Flash V1.2 is a 4B-parameter decision model from Perplexity, a smaller, lower-cost sibling of [Decider V1.2](/perplexity/pplx-decider-v1.2) with the same API contract. Instead of generating text, it reads content passed as `state` (text, JSON, or images) and returns typed, probabilistic answers to one or more named questions in a single request: the probability of yes for a yes/no question (`noul`), a probability for every option plus the most likely one (`choice`, up to 255 options), or a probability for every level of an ordered rubric plus the expected score (`score`).\n\nIt suits high-volume classification, routing, and moderation where application code thresholds the returned numbers rather than parsing a chat reply.",
+      "model_version_group_id": "37df9426-6602-4bcf-9b65-c30adeb2c50e",
+      "context_length": 262144,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "decisions"
+      ],
+      "has_text_output": false,
+      "group": "Other",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "perplexity/pplx-decider-flash-v1.2-20261016",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": "decisions",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "xingchen-agi/xing4.0-29b-a4b",
       "hf_slug": "XingChen-AGI/Xing4.0-29B-A4B",
       "updated_at": "2026-10-16T19:16:03.660Z",
@@ -279433,6 +276799,191 @@
       "variant_deprecation_date": null
     },
     {
+      "slug": "google/gemini-3.1-flash-lite-preview",
+      "hf_slug": "",
+      "updated_at": "2026-03-03T16:32:04.999Z",
+      "created_at": "2026-03-03T04:37:53.564Z",
+      "hf_updated_at": null,
+      "name": "Google: Gemini 3.1 Flash Lite Preview",
+      "short_name": "Gemini 3.1 Flash Lite Preview",
+      "author": "google",
+      "author_display_name": "Google",
+      "author_icon_uri": null,
+      "description": "Gemini 3.1 Flash Lite Preview is Google's high-efficiency model optimized for high-volume use cases. It outperforms Gemini 2.5 Flash Lite on overall quality and approaches Gemini 2.5 Flash performance across key capabilities. Improvements span audio input/ASR, RAG snippet ranking, translation, data extraction, and code completion. Supports full thinking levels (minimal, low, medium, high) for fine-grained cost/performance trade-offs. Priced at half the cost of Gemini 3 Flash.",
+      "model_version_group_id": null,
+      "context_length": 1048576,
+      "input_modalities": [
+        "text",
+        "image",
+        "video",
+        "file",
+        "audio"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Gemini",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": "",
+      "promotion_message": "",
+      "routing_error_message": "",
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "google/gemini-3.1-flash-lite-preview-20260303",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "supports_reasoning_effort": true,
+        "supported_reasoning_efforts": [
+          "medium",
+          "minimal",
+          "low",
+          "high"
+        ],
+        "default_reasoning_effort": "minimal",
+        "default_reasoning_enabled": true
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "supports_reasoning_effort": true,
+          "supported_reasoning_efforts": [
+            "medium",
+            "minimal",
+            "low",
+            "high"
+          ],
+          "default_reasoning_effort": "minimal",
+          "default_reasoning_enabled": true
+        },
+        "chat_template_config": {}
+      },
+      "default_parameters": {
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "default_order": [],
+      "quick_start_example_type": "reasoning",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "google/gemini-3.1-flash-image-preview",
+      "hf_slug": "",
+      "updated_at": "2026-12-03T12:04:24.002Z",
+      "created_at": "2026-02-26T15:25:58.367Z",
+      "hf_updated_at": null,
+      "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
+      "short_name": "Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
+      "author": "google",
+      "author_display_name": "Google",
+      "author_icon_uri": null,
+      "description": "Gemini 3.1 Flash Image Preview, a.k.a. \"Nano Banana 2,\" is Google’s latest state of the art image generation and editing model, delivering Pro-level visual quality at Flash speed. It combines advanced contextual understanding with fast, cost-efficient inference, making complex image generation and iterative edits significantly more accessible. Aspect ratios can be controlled with the [image_config API Parameter](https://openrouter.ai/docs/features/multimodal/image-generation#image-aspect-ratio-configuration)",
+      "model_version_group_id": null,
+      "context_length": 131072,
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "image",
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Gemini",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": "",
+      "promotion_message": "",
+      "routing_error_message": "",
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "google/gemini-3.1-flash-image-preview-20260226",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "is_mandatory_reasoning": false,
+        "supports_reasoning_effort": true,
+        "supported_reasoning_efforts": [
+          "minimal",
+          "high"
+        ],
+        "default_reasoning_effort": "minimal",
+        "default_reasoning_enabled": true
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "is_mandatory_reasoning": false,
+          "supports_reasoning_effort": true,
+          "supported_reasoning_efforts": [
+            "minimal",
+            "high"
+          ],
+          "default_reasoning_effort": "minimal",
+          "default_reasoning_enabled": true
+        },
+        "chat_template_config": {},
+        "model_traits": [
+          "text_to_image",
+          "image_edit"
+        ]
+      },
+      "default_parameters": {
+        "temperature": null,
+        "top_p": null,
+        "top_k": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "repetition_penalty": null
+      },
+      "default_order": [],
+      "quick_start_example_type": "image_generation",
+      "previews_by_modality": {
+        "image": {
+          "url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3.1-flash-image-preview-20260226/6ceb3a98-3aa0-49c7-9ec1-c1a33a908852/original-0.jpg",
+          "thumbnail_url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3.1-flash-image-preview-20260226/6ceb3a98-3aa0-49c7-9ec1-c1a33a908852/thumb-0.webp"
+        }
+      },
+      "preview_thumbnail_url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3.1-flash-image-preview-20260226/6ceb3a98-3aa0-49c7-9ec1-c1a33a908852/thumb-0.webp",
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "liquid/lfm-2-24b-a2b",
       "hf_slug": "LiquidAI/LFM2-24B-A2B",
       "updated_at": "2026-02-27T20:41:09.601Z",
@@ -281801,6 +279352,96 @@
       "quick_start_example_type": "reasoning",
       "previews_by_modality": {},
       "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "google/gemini-3-pro-image-preview",
+      "hf_slug": "",
+      "updated_at": "2026-12-03T12:04:18.190Z",
+      "created_at": "2025-11-20T15:49:57.064Z",
+      "hf_updated_at": null,
+      "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
+      "short_name": "Nano Banana Pro (Gemini 3 Pro Image Preview)",
+      "author": "google",
+      "author_display_name": "Google",
+      "author_icon_uri": null,
+      "description": "Nano Banana Pro is Google’s most advanced image-generation and editing model, built on Gemini 3 Pro. It extends the original Nano Banana with significantly improved multimodal reasoning, real-world grounding, and high-fidelity visual synthesis. The model generates context-rich graphics, from infographics and diagrams to cinematic composites, and can incorporate real-time information via Search grounding.\n\nIt offers industry-leading text rendering in images (including long passages and multilingual layouts), consistent multi-image blending, and accurate identity preservation across up to five subjects. Nano Banana Pro adds fine-grained creative controls such as localized edits, lighting and focus adjustments, camera transformations, and support for 2K/4K outputs and flexible aspect ratios. It is designed for professional-grade design, product visualization, storyboarding, and complex multi-element compositions while remaining efficient for general image creation workflows.",
+      "model_version_group_id": null,
+      "context_length": 65536,
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "image",
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Gemini",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": "",
+      "promotion_message": "",
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "google/gemini-3-pro-image-preview-20251120",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "system_prompt": null,
+        "is_mandatory_reasoning": true,
+        "supports_reasoning_effort": false,
+        "supports_reasoning_max_tokens": null,
+        "supported_reasoning_efforts": [],
+        "default_reasoning_effort": null
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "system_prompt": null,
+          "is_mandatory_reasoning": true,
+          "supports_reasoning_effort": false,
+          "supports_reasoning_max_tokens": null,
+          "supported_reasoning_efforts": [],
+          "default_reasoning_effort": null
+        },
+        "chat_template_config": {
+          "should_hoist_and_merge_system_messages": null
+        },
+        "model_traits": [
+          "text_to_image",
+          "image_edit"
+        ]
+      },
+      "default_parameters": {
+        "temperature": null,
+        "top_p": null,
+        "frequency_penalty": null
+      },
+      "default_order": [],
+      "quick_start_example_type": "image_generation",
+      "previews_by_modality": {
+        "image": {
+          "url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3-pro-image-preview-20251120/bc87adde-38af-4ccf-88f7-ab872f3d20ec/original-0.jpg",
+          "thumbnail_url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3-pro-image-preview-20251120/bc87adde-38af-4ccf-88f7-ab872f3d20ec/thumb-0.webp"
+        }
+      },
+      "preview_thumbnail_url": "https://model-assets.openrouter.ai/model-examples/google/gemini-3-pro-image-preview-20251120/bc87adde-38af-4ccf-88f7-ab872f3d20ec/thumb-0.webp",
       "preview_audio": null,
       "author_flagship_modalities": [],
       "is_trainable_text": null,
@@ -287986,6 +285627,73 @@
       "is_trainable_text": true,
       "is_trainable_image": null,
       "knowledge_cutoff": "2025-03-31T23:59:59.000Z",
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": null,
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
+      "slug": "google/gemini-2.5-pro-preview",
+      "hf_slug": "",
+      "updated_at": "2026-03-24T19:43:16.801Z",
+      "created_at": "2025-06-05T15:27:37.538Z",
+      "hf_updated_at": null,
+      "name": "Google: Gemini 2.5 Pro Preview 06-05",
+      "short_name": "Gemini 2.5 Pro Preview 06-05",
+      "author": "google",
+      "author_display_name": "Google",
+      "author_icon_uri": null,
+      "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through responses with enhanced accuracy and nuanced context handling. Gemini 2.5 Pro achieves top-tier performance on multiple benchmarks, including first-place positioning on the LMArena leaderboard, reflecting superior human-preference alignment and complex problem-solving abilities.\n",
+      "model_version_group_id": null,
+      "context_length": 1048576,
+      "input_modalities": [
+        "file",
+        "image",
+        "text",
+        "audio"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Gemini",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "google/gemini-2.5-pro-preview-06-05",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "system_prompt": null,
+        "is_mandatory_reasoning": true
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "system_prompt": null,
+          "is_mandatory_reasoning": true
+        }
+      },
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": "2025-01-31T23:59:59.000Z",
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": null,
