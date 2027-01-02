@@ -1,6 +1,278 @@
 {
   "data": [
     {
+      "slug": "river/river-1-base",
+      "hf_slug": "riverai-org/River-1-Base",
+      "updated_at": "2027-01-01T15:36:44.337Z",
+      "created_at": "2027-01-01T13:53:18.373Z",
+      "hf_updated_at": null,
+      "name": "River: River-1 Base",
+      "short_name": "River-1 Base",
+      "author": "river",
+      "author_display_name": "River AI",
+      "author_icon_uri": "http://river.ai/favicon.ico",
+      "description": "River-1 Base is a pretrained base model, not a chat or instruction-tuned model. It predicts the continuation of raw text or code, so it won't reliably answer questions or follow system prompts sent in the usual chat format. Prompt it with the beginning of the document you want completed (for example a function signature, or a few worked examples), and set `max_tokens` or a `stop` sequence, because it rarely stops on its own.\n\nRiver-1 Base is a 2.66T-parameter Mixture-of-Experts model from River AI with 52.8B active parameters per token, a native 1M-token context window, trained on 15.42T tokens. Weights are open under the River Open Model License.",
+      "model_version_group_id": null,
+      "context_length": 1048576,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Other",
+      "instruct_type": "none",
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": "This is a base model, not a chat model. It continues raw text and does not follow instructions or chat messages. Write prompts as the start of a document to be completed.",
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "river/river-1-base-20261231",
+      "supports_reasoning": false,
+      "reasoning_config": null,
+      "features": {},
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": "completion",
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": {
+        "id": "57e93dd7-0456-49f8-9668-621fbdbdbca5",
+        "name": "River | river/river-1-base-20261231",
+        "context_length": 1048576,
+        "model": {
+          "slug": "river/river-1-base",
+          "hf_slug": "riverai-org/River-1-Base",
+          "updated_at": "2027-01-01T15:36:44.337738+00:00",
+          "created_at": "2027-01-01T13:53:18.373254+00:00",
+          "hf_updated_at": null,
+          "name": "River: River-1 Base",
+          "short_name": "River-1 Base",
+          "author": "river",
+          "author_display_name": "River AI",
+          "author_icon_uri": "http://river.ai/favicon.ico",
+          "description": "River-1 Base is a pretrained base model, not a chat or instruction-tuned model. It predicts the continuation of raw text or code, so it won't reliably answer questions or follow system prompts sent in the usual chat format. Prompt it with the beginning of the document you want completed (for example a function signature, or a few worked examples), and set `max_tokens` or a `stop` sequence, because it rarely stops on its own.\n\nRiver-1 Base is a 2.66T-parameter Mixture-of-Experts model from River AI with 52.8B active parameters per token, a native 1M-token context window, trained on 15.42T tokens. Weights are open under the River Open Model License.",
+          "model_version_group_id": null,
+          "context_length": 1048576,
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "has_text_output": true,
+          "group": "Other",
+          "instruct_type": "none",
+          "default_system": null,
+          "default_stops": [],
+          "hidden": false,
+          "router": null,
+          "warning_message": "This is a base model, not a chat model. It continues raw text and does not follow instructions or chat messages. Write prompts as the start of a document to be completed.",
+          "promotion_message": null,
+          "routing_error_message": null,
+          "required_attestation_types": [],
+          "is_private": false,
+          "permaslug": "river/river-1-base-20261231",
+          "supports_reasoning": false,
+          "reasoning_config": null,
+          "features": {},
+          "default_parameters": {},
+          "default_order": [],
+          "quick_start_example_type": "completion",
+          "previews_by_modality": {},
+          "preview_thumbnail_url": null,
+          "preview_audio": null,
+          "author_flagship_modalities": [],
+          "is_trainable_text": null,
+          "is_trainable_image": null,
+          "knowledge_cutoff": null,
+          "limit_rpm": null,
+          "limit_rpd": null
+        },
+        "model_variant_slug": "river/river-1-base",
+        "model_variant_permaslug": "river/river-1-base-20261231",
+        "adapter_name": "EncodedImageOpenAIAdapter",
+        "provider_name": "River",
+        "provider_permaslug": "river",
+        "provider_display_name": "River",
+        "provider_slug": "river",
+        "derived_service_tier": null,
+        "provider_model_id": "river/River-1-Base",
+        "quantization": "unknown",
+        "variant": "standard",
+        "is_free": false,
+        "can_abort": false,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 131072,
+        "max_tokens_per_image": null,
+        "supported_parameters": [
+          "temperature",
+          "top_p",
+          "top_k",
+          "seed",
+          "max_tokens",
+          "stop"
+        ],
+        "excluded_parameters": [],
+        "is_byok": false,
+        "moderation_required": false,
+        "data_policy": {
+          "training": false,
+          "trainingOpenRouter": false,
+          "retainsPrompts": false,
+          "canPublish": false,
+          "safetyRetention": false,
+          "verifiedZdr": false,
+          "termsOfServiceURL": "https://console.river.ai/terms",
+          "privacyPolicyURL": "https://river.ai/privacy-policy"
+        },
+        "pricing": {
+          "prompt": "0.0000005",
+          "completion": "0.0000025",
+          "input_cache_read": "0.00000005",
+          "discount": 0,
+          "display_pricing": [
+            {
+              "kind": "token",
+              "sku_label": "Input Price",
+              "price": "0.0000005",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.0000025",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.00000005",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            }
+          ]
+        },
+        "server_tool_costs_discount_exempt": true,
+        "display_pricing": [
+          {
+            "kind": "token",
+            "sku_label": "Input Price",
+            "price": "0.0000005",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.0000025",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.00000005",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          }
+        ],
+        "is_pricing_unresolved": false,
+        "is_hidden": false,
+        "is_private": false,
+        "is_byok_only": false,
+        "is_provisional": false,
+        "is_deranked": false,
+        "is_disabled": false,
+        "is_hipaa_eligible": false,
+        "supports_tool_parameters": false,
+        "supports_reasoning": false,
+        "supports_multipart": true,
+        "limit_rpm": null,
+        "limit_rpd": null,
+        "has_completions": true,
+        "has_chat_completions": false,
+        "features": {
+          "supports_tool_choice": {
+            "literal_none": true,
+            "literal_auto": true,
+            "literal_required": true,
+            "type_function": true
+          }
+        },
+        "supported_video_parameters": null,
+        "supported_image_parameters": null,
+        "supported_stt_parameters": null,
+        "supported_tts_output_parameters": null,
+        "supported_parameter_descriptors": null,
+        "provider_region": null,
+        "declared_region": null,
+        "deprecation_date": null,
+        "discount_to_user": 0,
+        "allowed_passthrough_parameters": [],
+        "required_attestation_types": [],
+        "created_at": "2027-01-01T13:55:05.686Z",
+        "status": 0,
+        "provider_info": {
+          "name": "River",
+          "displayName": "River",
+          "slug": "river",
+          "baseUrl": "https://openrouter.api.river.ai/v1",
+          "dataPolicy": {
+            "training": false,
+            "trainingOpenRouter": false,
+            "retainsPrompts": false,
+            "canPublish": false,
+            "safetyRetention": false,
+            "verifiedZdr": false,
+            "hasRecordedPolicy": true,
+            "termsOfServiceURL": "https://console.river.ai/terms",
+            "privacyPolicyURL": "https://river.ai/privacy-policy",
+            "requiresUserIDs": false
+          },
+          "headquarters": "US",
+          "datacenters": [
+            "FI",
+            "IS"
+          ],
+          "hasChatCompletions": true,
+          "hasCompletions": false,
+          "isAbortable": false,
+          "moderationRequired": false,
+          "requiredAttestationTypes": [],
+          "adapterName": "EncodedImageOpenAIAdapter",
+          "statusPageUrl": null,
+          "byokEnabled": true,
+          "isByokOnly": false,
+          "isPrivate": false,
+          "isProvisional": false,
+          "icon": {
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://river.ai&size=256"
+          },
+          "sendClientIp": false,
+          "pricingStrategy": "openai_chat_completions"
+        }
+      },
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "moonshotai/kimi-k3.2-flash",
       "hf_slug": null,
       "updated_at": "2026-12-25T14:35:16.741Z",
@@ -4377,7 +4649,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-16T18:00:36.549Z",
-        "status": -2,
+        "status": 0,
         "provider_info": {
           "name": "Subquadratic",
           "displayName": "Subquadratic",
@@ -10368,7 +10640,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-27T02:34:06.029Z",
-        "status": -5,
+        "status": 0,
         "provider_info": {
           "name": "Chutes",
           "displayName": "Chutes",
@@ -12455,7 +12727,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature"
@@ -12473,29 +12746,29 @@
           "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy"
         },
         "pricing": {
-          "prompt": "0.000000042",
-          "completion": "0.00000012",
-          "input_cache_read": "0.000000005",
-          "discount": 0.5,
+          "prompt": "0.000000084",
+          "completion": "0.00000024",
+          "input_cache_read": "0.00000001",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000042",
+              "price": "0.000000084",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000012",
+              "price": "0.00000024",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000005",
+              "price": "0.00000001",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -12505,21 +12778,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000042",
+            "price": "0.000000084",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000012",
+            "price": "0.00000024",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000005",
+            "price": "0.00000001",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -12556,7 +12829,7 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.5,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-17T17:17:18.511Z",
@@ -12794,7 +13067,8 @@
           "tools",
           "tool_choice",
           "logprobs",
-          "top_logprobs"
+          "top_logprobs",
+          "parallel_tool_calls"
         ],
         "excluded_parameters": [
           "temperature"
@@ -12812,29 +13086,29 @@
           "privacyPolicyURL": "https://mistral.ai/terms/#privacy-policy"
         },
         "pricing": {
-          "prompt": "0.000000084",
-          "completion": "0.00000024",
-          "input_cache_read": "0.00000001",
-          "discount": 0.5,
+          "prompt": "0.000000168",
+          "completion": "0.00000048",
+          "input_cache_read": "0.00000002",
+          "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000084",
+              "price": "0.000000168",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000024",
+              "price": "0.00000048",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000001",
+              "price": "0.00000002",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -12844,21 +13118,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000084",
+            "price": "0.000000168",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000024",
+            "price": "0.00000048",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000001",
+            "price": "0.00000002",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -12895,7 +13169,7 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.5,
+        "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-17T17:17:15.635Z",
@@ -14245,7 +14519,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-16T21:14:35.574Z",
-        "status": -2,
+        "status": 0,
         "provider_info": {
           "name": "Meta",
           "displayName": "Meta",
@@ -14693,7 +14967,7 @@
         "pricing": {
           "prompt": "0.000000001875",
           "completion": "0",
-          "request": "0.00075",
+          "request": "0.0005625",
           "discount": 0.25,
           "overrides": [
             {
@@ -14731,8 +15005,7 @@
               "sku_label": "Request",
               "displayMultiplier": 1,
               "unitLabel": "/request",
-              "price": "0.00075",
-              "isDiscountExempt": true
+              "price": "0.0005625"
             }
           ]
         },
@@ -14767,8 +15040,7 @@
             "sku_label": "Request",
             "displayMultiplier": 1,
             "unitLabel": "/request",
-            "price": "0.00075",
-            "isDiscountExempt": true
+            "price": "0.0005625"
           }
         ],
         "is_pricing_unresolved": false,
@@ -22029,7 +22301,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-21T17:33:50.289Z",
-        "status": -5,
+        "status": -2,
         "provider_info": {
           "name": "Azure",
           "displayName": "Azure",
@@ -25098,7 +25370,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-04T14:46:19.744Z",
-        "status": -2,
+        "status": 0,
         "provider_info": {
           "name": "Venice",
           "displayName": "Venice",
@@ -30910,8 +31182,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "b7a113d8-188a-4809-978f-87c4a14c2003",
-        "name": "Doubleword | amazon/ergo-1.0-20261201",
+        "id": "a343a86e-5ced-492c-a828-327c9361b964",
+        "name": "Morph | amazon/ergo-1.0-20261201",
         "context_length": 1048576,
         "model": {
           "slug": "amazon/ergo-1.0",
@@ -30977,38 +31249,40 @@
         },
         "model_variant_slug": "amazon/ergo-1.0",
         "model_variant_permaslug": "amazon/ergo-1.0-20261201",
-        "adapter_name": "OpenAIAdapter",
-        "provider_name": "Doubleword",
-        "provider_permaslug": "doubleword",
-        "provider_display_name": "Doubleword",
-        "provider_slug": "doubleword/mxfp4/eu",
+        "adapter_name": "MorphAdapter",
+        "provider_name": "Morph",
+        "provider_permaslug": "morph",
+        "provider_display_name": "Morph",
+        "provider_slug": "morph/fp4",
         "derived_service_tier": null,
-        "provider_model_id": "Amazon-FMR/Ergo",
-        "quantization": "mxfp4",
+        "provider_model_id": "morph-ergo",
+        "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
         "max_completion_tokens": 131072,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
-          "frequency_penalty",
-          "logit_bias",
           "max_tokens",
-          "min_p",
-          "presence_penalty",
-          "repetition_penalty",
-          "seed",
-          "stop",
           "temperature",
-          "top_k",
-          "top_p",
+          "stop",
+          "response_format",
           "structured_outputs",
           "tools",
           "tool_choice",
-          "response_format",
+          "logprobs",
+          "top_logprobs",
+          "top_p",
+          "top_k",
+          "min_p",
+          "frequency_penalty",
+          "presence_penalty",
+          "repetition_penalty",
+          "seed",
+          "logit_bias",
           "parallel_tool_calls"
         ],
         "excluded_parameters": [],
@@ -31021,26 +31295,26 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://doubleword.ai/terms-of-service",
-          "privacyPolicyURL": "https://doubleword.ai/privacy"
+          "termsOfServiceURL": "https://www.morphllm.com/privacy/tos",
+          "privacyPolicyURL": "https://morphllm.com/privacy"
         },
         "pricing": {
-          "prompt": "0.0000006",
-          "completion": "0.0000021",
+          "prompt": "0.000000818",
+          "completion": "0.000002452",
           "input_cache_read": "0.00000003",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.0000006",
+              "price": "0.000000818",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.0000021",
+              "price": "0.000002452",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
@@ -31058,14 +31332,14 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.0000006",
+            "price": "0.000000818",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.0000021",
+            "price": "0.000002452",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
@@ -31090,7 +31364,7 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
           "supports_tool_choice": {
@@ -31105,19 +31379,19 @@
         "supported_stt_parameters": null,
         "supported_tts_output_parameters": null,
         "supported_parameter_descriptors": null,
-        "provider_region": "eu",
+        "provider_region": "us",
         "declared_region": null,
         "deprecation_date": null,
         "discount_to_user": 0,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
-        "created_at": "2026-12-16T15:21:16.986Z",
+        "created_at": "2026-12-01T21:56:23.634Z",
         "status": 0,
         "provider_info": {
-          "name": "Doubleword",
-          "displayName": "Doubleword",
-          "slug": "doubleword",
-          "baseUrl": "https://api.eu.doubleword.ai/v1",
+          "name": "Morph",
+          "displayName": "Morph",
+          "slug": "morph",
+          "baseUrl": "https://us.api.morphllm.com/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -31126,51 +31400,33 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://doubleword.ai/terms-of-service",
-            "privacyPolicyURL": "https://doubleword.ai/privacy",
+            "termsOfServiceURL": "https://www.morphllm.com/privacy/tos",
+            "privacyPolicyURL": "https://morphllm.com/privacy",
             "requiresUserIDs": false
           },
-          "headquarters": "GB",
+          "headquarters": "US",
           "datacenters": [
-            "US",
-            "AU",
-            "JP",
-            "IN",
-            "DE",
-            "IL",
-            "GB",
-            "FR",
-            "FI",
-            "ES",
-            "IS",
-            "CA",
-            "IE",
-            "NL",
-            "SE",
-            "BE",
-            "IT",
-            "PL",
-            "SG",
-            "KR"
+            "US"
           ],
           "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
+          "hasCompletions": true,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "OpenAIAdapter",
-          "statusPageUrl": "https://status.doubleword.ai",
+          "adapterName": "MorphAdapter",
+          "statusPageUrl": null,
           "byokEnabled": true,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "favicon",
+            "kind": "registry",
             "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://doubleword.ai&size=256"
+            "url": "/images/icons/brands/morph.svg?v=7bffcc73",
+            "monoUrl": "/images/icons/brands/morph-mono.svg?v=f70fb877"
           },
           "sendClientIp": false,
-          "pricingStrategy": "openai_extended"
+          "pricingStrategy": "openai_chat_completions"
         }
       },
       "display_required_attestation_types": [],
@@ -31694,7 +31950,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-11-30T22:36:07.113Z",
-        "status": 0,
+        "status": -2,
         "provider_info": {
           "name": "ScaleDown",
           "displayName": "ScaleDown",
@@ -73492,8 +73748,8 @@
       "limit_rpm": null,
       "limit_rpd": null,
       "endpoint": {
-        "id": "91436691-a227-435b-8af4-2d1484cf7952",
-        "name": "Doubleword | minimax/minimax-m3.1-flash-20261019",
+        "id": "c23050de-e072-4c61-81a5-df71513dd477",
+        "name": "ModelRun | minimax/minimax-m3.1-flash-20261019",
         "context_length": 1048576,
         "model": {
           "slug": "minimax/minimax-m3.1-flash",
@@ -73579,38 +73835,34 @@
         },
         "model_variant_slug": "minimax/minimax-m3.1-flash",
         "model_variant_permaslug": "minimax/minimax-m3.1-flash-20261019",
-        "adapter_name": "OpenAIAdapter",
-        "provider_name": "Doubleword",
-        "provider_permaslug": "doubleword",
-        "provider_display_name": "Doubleword",
-        "provider_slug": "doubleword/nvfp4",
+        "adapter_name": "ModelRunAdapter",
+        "provider_name": "ModelRun",
+        "provider_permaslug": "modelrun",
+        "provider_display_name": "ModelRun [by Modular]",
+        "provider_slug": "modelrun/fp4",
         "derived_service_tier": null,
         "provider_model_id": "MiniMaxAI/MiniMax-M3.1-Flash",
-        "quantization": "nvfp4",
+        "quantization": "fp4",
         "variant": "standard",
         "is_free": false,
-        "can_abort": false,
+        "can_abort": true,
         "max_prompt_tokens": null,
-        "max_completion_tokens": 524288,
+        "max_completion_tokens": 1048576,
         "max_tokens_per_image": null,
         "supported_parameters": [
           "reasoning",
           "include_reasoning",
-          "frequency_penalty",
-          "logit_bias",
           "max_tokens",
-          "min_p",
+          "temperature",
           "presence_penalty",
           "repetition_penalty",
-          "seed",
+          "frequency_penalty",
           "stop",
-          "temperature",
-          "top_k",
           "top_p",
-          "response_format",
+          "structured_outputs",
           "tools",
           "tool_choice",
-          "structured_outputs",
+          "response_format",
           "parallel_tool_calls"
         ],
         "excluded_parameters": [],
@@ -73623,13 +73875,13 @@
           "canPublish": false,
           "safetyRetention": false,
           "verifiedZdr": false,
-          "termsOfServiceURL": "https://doubleword.ai/terms-of-service",
-          "privacyPolicyURL": "https://doubleword.ai/privacy"
+          "termsOfServiceURL": "https://www.modular.com/legal/terms",
+          "privacyPolicyURL": "https://www.modular.com/legal/privacy"
         },
         "pricing": {
           "prompt": "0.00000009",
-          "completion": "0.00000038",
-          "input_cache_read": "0.000000009",
+          "completion": "0.00000045",
+          "input_cache_read": "0.0000000075",
           "discount": 0,
           "display_pricing": [
             {
@@ -73642,14 +73894,14 @@
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000038",
+              "price": "0.00000045",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000009",
+              "price": "0.0000000075",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -73667,14 +73919,14 @@
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000038",
+            "price": "0.00000045",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000009",
+            "price": "0.0000000075",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -73692,11 +73944,9 @@
         "supports_multipart": true,
         "limit_rpm": null,
         "limit_rpd": null,
-        "has_completions": false,
+        "has_completions": true,
         "has_chat_completions": true,
         "features": {
-          "supports_base64_image_input": true,
-          "supports_image_urls": true,
           "supports_base64_video_input": false,
           "supports_video_urls": false,
           "supports_tool_choice": {
@@ -73715,15 +73965,22 @@
         "declared_region": null,
         "deprecation_date": null,
         "discount_to_user": 0,
-        "allowed_passthrough_parameters": [],
+        "allowed_passthrough_parameters": [
+          "frequency_penalty",
+          "presence_penalty",
+          "repetition_penalty",
+          "response_format",
+          "tool_choice",
+          "top_k"
+        ],
         "required_attestation_types": [],
-        "created_at": "2026-12-09T17:51:17.661Z",
+        "created_at": "2026-10-23T02:56:45.304Z",
         "status": 0,
         "provider_info": {
-          "name": "Doubleword",
-          "displayName": "Doubleword",
-          "slug": "doubleword",
-          "baseUrl": "https://api.doubleword.ai/v1",
+          "name": "ModelRun",
+          "displayName": "ModelRun [by Modular]",
+          "slug": "modelrun",
+          "baseUrl": "https://api-global.modular.com/v1",
           "dataPolicy": {
             "training": false,
             "trainingOpenRouter": false,
@@ -73732,51 +73989,33 @@
             "safetyRetention": false,
             "verifiedZdr": false,
             "hasRecordedPolicy": true,
-            "termsOfServiceURL": "https://doubleword.ai/terms-of-service",
-            "privacyPolicyURL": "https://doubleword.ai/privacy",
+            "termsOfServiceURL": "https://www.modular.com/legal/terms",
+            "privacyPolicyURL": "https://www.modular.com/legal/privacy",
             "requiresUserIDs": false
           },
-          "headquarters": "GB",
+          "headquarters": "US",
           "datacenters": [
-            "US",
-            "AU",
-            "JP",
-            "IN",
-            "DE",
-            "IL",
-            "GB",
-            "FR",
-            "FI",
-            "ES",
-            "IS",
-            "CA",
-            "IE",
-            "NL",
-            "SE",
-            "BE",
-            "IT",
-            "PL",
-            "SG",
-            "KR"
+            "US"
           ],
           "hasChatCompletions": true,
-          "hasCompletions": false,
-          "isAbortable": false,
+          "hasCompletions": true,
+          "isAbortable": true,
           "moderationRequired": false,
           "requiredAttestationTypes": [],
-          "adapterName": "OpenAIAdapter",
-          "statusPageUrl": "https://status.doubleword.ai",
-          "byokEnabled": true,
+          "adapterName": "ModelRunAdapter",
+          "statusPageUrl": null,
+          "byokEnabled": false,
           "isByokOnly": false,
           "isPrivate": false,
           "isProvisional": false,
           "icon": {
-            "kind": "favicon",
-            "treatment": "color",
-            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://doubleword.ai&size=256"
+            "kind": "registry",
+            "treatment": "mono",
+            "url": "/images/icons/brands/modular.svg?v=d0399d79",
+            "monoUrl": "/images/icons/brands/modular.svg?v=d0399d79"
           },
           "sendClientIp": false,
-          "pricingStrategy": "openai_extended"
+          "pricingStrategy": "openai_chat_completions"
         }
       },
       "display_required_attestation_types": [],
@@ -79045,7 +79284,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-10-21T00:56:17.755Z",
-        "status": -5,
+        "status": 0,
         "provider_info": {
           "name": "Darkbloom",
           "displayName": "Darkbloom",
@@ -82597,7 +82836,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-09-28T18:15:02.752Z",
-        "status": -5,
+        "status": -2,
         "provider_info": {
           "name": "ScaleDown",
           "displayName": "ScaleDown",
@@ -101464,6 +101703,338 @@
       "variant_deprecation_date": null
     },
     {
+      "slug": "upstage/solar-mini4",
+      "hf_slug": null,
+      "updated_at": "2026-10-15T21:16:17.223Z",
+      "created_at": "2026-09-23T10:45:58.044Z",
+      "hf_updated_at": null,
+      "name": "Upstage: Solar Mini 4",
+      "short_name": "Solar Mini 4",
+      "author": "upstage",
+      "author_display_name": "upstage",
+      "author_icon_uri": null,
+      "description": "Solar Mini 4 is Upstage's compact, cost-efficient language model, a 35B-parameter mixture-of-experts with 3B active parameters and a 524K context window. It is built for agentic use cases where response speed and cost matter, with fluent Korean alongside strong English and Japanese, and support for long-context workloads.\n\nWhen using BYOK with ZDR enforcement, the Console API key must belong to a ZDR-enabled Upstage organization. Contact Upstage to enable ZDR on your org.",
+      "model_version_group_id": null,
+      "context_length": 524288,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "has_text_output": true,
+      "group": "Other",
+      "instruct_type": null,
+      "default_system": null,
+      "default_stops": [],
+      "hidden": false,
+      "router": null,
+      "warning_message": null,
+      "promotion_message": null,
+      "routing_error_message": null,
+      "required_attestation_types": [],
+      "is_private": false,
+      "permaslug": "upstage/solar-mini4-20260922",
+      "supports_reasoning": true,
+      "reasoning_config": {
+        "start_token": null,
+        "end_token": null,
+        "supports_reasoning_effort": true,
+        "supported_reasoning_efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium",
+        "default_reasoning_enabled": false
+      },
+      "features": {
+        "reasoning_config": {
+          "start_token": null,
+          "end_token": null,
+          "supports_reasoning_effort": true,
+          "supported_reasoning_efforts": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default_reasoning_effort": "medium",
+          "default_reasoning_enabled": false
+        }
+      },
+      "default_parameters": {},
+      "default_order": [],
+      "quick_start_example_type": null,
+      "previews_by_modality": {},
+      "preview_thumbnail_url": null,
+      "preview_audio": null,
+      "author_flagship_modalities": [],
+      "is_trainable_text": null,
+      "is_trainable_image": null,
+      "knowledge_cutoff": null,
+      "limit_rpm": null,
+      "limit_rpd": null,
+      "endpoint": {
+        "id": "87b86ec1-4dc7-45a4-8ba3-c2d0a0f232ef",
+        "name": "Upstage | upstage/solar-mini4-20260922",
+        "context_length": 524288,
+        "model": {
+          "slug": "upstage/solar-mini4",
+          "hf_slug": null,
+          "updated_at": "2026-10-15T21:16:17.22397+00:00",
+          "created_at": "2026-09-23T10:45:58.044+00:00",
+          "hf_updated_at": null,
+          "name": "Upstage: Solar Mini 4",
+          "short_name": "Solar Mini 4",
+          "author": "upstage",
+          "author_display_name": "upstage",
+          "author_icon_uri": null,
+          "description": "Solar Mini 4 is Upstage's compact, cost-efficient language model, a 35B-parameter mixture-of-experts with 3B active parameters and a 524K context window. It is built for agentic use cases where response speed and cost matter, with fluent Korean alongside strong English and Japanese, and support for long-context workloads.\n\nWhen using BYOK with ZDR enforcement, the Console API key must belong to a ZDR-enabled Upstage organization. Contact Upstage to enable ZDR on your org.",
+          "model_version_group_id": null,
+          "context_length": 524288,
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "has_text_output": true,
+          "group": "Other",
+          "instruct_type": null,
+          "default_system": null,
+          "default_stops": [],
+          "hidden": false,
+          "router": null,
+          "warning_message": null,
+          "promotion_message": null,
+          "routing_error_message": null,
+          "required_attestation_types": [],
+          "is_private": false,
+          "permaslug": "upstage/solar-mini4-20260922",
+          "supports_reasoning": true,
+          "reasoning_config": {
+            "start_token": null,
+            "end_token": null,
+            "supports_reasoning_effort": true,
+            "supported_reasoning_efforts": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "default_reasoning_effort": "medium",
+            "default_reasoning_enabled": false
+          },
+          "features": {
+            "reasoning_config": {
+              "start_token": null,
+              "end_token": null,
+              "supports_reasoning_effort": true,
+              "supported_reasoning_efforts": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "default_reasoning_effort": "medium",
+              "default_reasoning_enabled": false
+            }
+          },
+          "default_parameters": {},
+          "default_order": [],
+          "quick_start_example_type": null,
+          "previews_by_modality": {},
+          "preview_thumbnail_url": null,
+          "preview_audio": null,
+          "author_flagship_modalities": [],
+          "is_trainable_text": null,
+          "is_trainable_image": null,
+          "knowledge_cutoff": null,
+          "limit_rpm": null,
+          "limit_rpd": null
+        },
+        "model_variant_slug": "upstage/solar-mini4",
+        "model_variant_permaslug": "upstage/solar-mini4-20260922",
+        "adapter_name": "UpstageAdapter",
+        "provider_name": "Upstage",
+        "provider_permaslug": "upstage",
+        "provider_display_name": "Upstage",
+        "provider_slug": "upstage",
+        "derived_service_tier": null,
+        "provider_model_id": "solar-mini4",
+        "quantization": "unknown",
+        "variant": "standard",
+        "is_free": false,
+        "can_abort": true,
+        "max_prompt_tokens": null,
+        "max_completion_tokens": 131072,
+        "max_tokens_per_image": null,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "temperature",
+          "max_tokens",
+          "top_p",
+          "frequency_penalty",
+          "presence_penalty",
+          "response_format",
+          "structured_outputs"
+        ],
+        "excluded_parameters": [],
+        "is_byok": false,
+        "moderation_required": false,
+        "data_policy": {
+          "training": false,
+          "trainingOpenRouter": false,
+          "retainsPrompts": true,
+          "canPublish": false,
+          "safetyRetention": false,
+          "verifiedZdr": false,
+          "termsOfServiceURL": "https://www.upstage.ai/terms-of-service",
+          "privacyPolicyURL": "https://www.upstage.ai/privacy-policy"
+        },
+        "pricing": {
+          "prompt": "0.00000005",
+          "completion": "0.0000002",
+          "input_cache_read": "0.000000005",
+          "discount": 0.5,
+          "display_pricing": [
+            {
+              "kind": "token",
+              "sku_label": "Input Price",
+              "price": "0.00000005",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Output Price",
+              "price": "0.0000002",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000005",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            }
+          ]
+        },
+        "server_tool_costs_discount_exempt": true,
+        "display_pricing": [
+          {
+            "kind": "token",
+            "sku_label": "Input Price",
+            "price": "0.00000005",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Output Price",
+            "price": "0.0000002",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000005",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          }
+        ],
+        "is_pricing_unresolved": false,
+        "is_hidden": false,
+        "is_private": false,
+        "is_byok_only": false,
+        "is_provisional": false,
+        "is_deranked": false,
+        "is_disabled": false,
+        "is_hipaa_eligible": false,
+        "supports_tool_parameters": false,
+        "supports_reasoning": true,
+        "supports_multipart": true,
+        "limit_rpm": null,
+        "limit_rpd": null,
+        "has_completions": true,
+        "has_chat_completions": true,
+        "features": {
+          "supports_tool_choice": {
+            "literal_none": true,
+            "literal_auto": true,
+            "literal_required": true,
+            "type_function": true
+          }
+        },
+        "supported_video_parameters": null,
+        "supported_image_parameters": null,
+        "supported_stt_parameters": null,
+        "supported_tts_output_parameters": null,
+        "supported_parameter_descriptors": null,
+        "provider_region": null,
+        "declared_region": null,
+        "deprecation_date": null,
+        "discount_to_user": 0.5,
+        "allowed_passthrough_parameters": [],
+        "required_attestation_types": [],
+        "created_at": "2027-01-02T05:06:22.628Z",
+        "status": 0,
+        "provider_info": {
+          "name": "Upstage",
+          "displayName": "Upstage",
+          "slug": "upstage",
+          "baseUrl": "https://api.upstage.ai/v1",
+          "dataPolicy": {
+            "training": false,
+            "trainingOpenRouter": false,
+            "retainsPrompts": true,
+            "canPublish": false,
+            "safetyRetention": false,
+            "verifiedZdr": false,
+            "hasRecordedPolicy": false,
+            "termsOfServiceURL": "https://www.upstage.ai/terms-of-service",
+            "privacyPolicyURL": "https://www.upstage.ai/privacy-policy",
+            "requiresUserIDs": false
+          },
+          "headquarters": "KR",
+          "datacenters": [],
+          "hasChatCompletions": true,
+          "hasCompletions": true,
+          "isAbortable": true,
+          "moderationRequired": false,
+          "requiredAttestationTypes": [],
+          "adapterName": "UpstageAdapter",
+          "statusPageUrl": null,
+          "byokEnabled": true,
+          "isByokOnly": false,
+          "isPrivate": false,
+          "isProvisional": false,
+          "icon": {
+            "kind": "favicon",
+            "treatment": "color",
+            "url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://upstage.ai&size=256"
+          },
+          "sendClientIp": false,
+          "pricingStrategy": "openai_chat_completions"
+        }
+      },
+      "display_required_attestation_types": [],
+      "variant_deprecation_date": null
+    },
+    {
       "slug": "cohere/command-a-plus",
       "hf_slug": "CohereLabs/command-a-plus-05-2026-bf16",
       "updated_at": "2026-11-11T07:01:15.263Z",
@@ -107560,10 +108131,10 @@
         "provider_name": "Inworld",
         "provider_permaslug": "inworld",
         "provider_display_name": "Inworld",
-        "provider_slug": "inworld/us",
+        "provider_slug": "inworld/fp8",
         "derived_service_tier": null,
         "provider_model_id": "inworld/models/mimo-v2.6-pro",
-        "quantization": "unknown",
+        "quantization": "fp8",
         "variant": "standard",
         "is_free": false,
         "can_abort": false,
@@ -124542,7 +125113,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": -5,
+        "status": 0,
         "provider_info": {
           "name": "Near AI",
           "displayName": "NEAR AI",
@@ -126281,7 +126852,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-02T15:39:29.999Z",
-        "status": -5,
+        "status": 0,
         "provider_info": {
           "name": "Near AI",
           "displayName": "NEAR AI",
@@ -129619,12 +130190,12 @@
           "logprobs",
           "top_logprobs",
           "parallel_tool_calls",
-          "frequency_penalty",
-          "presence_penalty",
           "top_k",
           "min_p",
-          "logit_bias",
+          "frequency_penalty",
+          "presence_penalty",
           "repetition_penalty",
+          "logit_bias",
           "strict_tool_schemas",
           "reasoning_effort"
         ],
@@ -183794,6 +184365,7 @@
         "pricing": {
           "prompt": "0.00000075",
           "completion": "0.00000375",
+          "input_cache_read": "0.000000075",
           "discount": 0,
           "display_pricing": [
             {
@@ -183807,6 +184379,13 @@
               "kind": "token",
               "sku_label": "Output Price",
               "price": "0.00000375",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.000000075",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -183824,6 +184403,13 @@
             "kind": "token",
             "sku_label": "Output Price",
             "price": "0.00000375",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.000000075",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -184116,6 +184702,7 @@
         "pricing": {
           "prompt": "0.0000015",
           "completion": "0.0000075",
+          "input_cache_read": "0.00000015",
           "discount": 0,
           "display_pricing": [
             {
@@ -184129,6 +184716,13 @@
               "kind": "token",
               "sku_label": "Output Price",
               "price": "0.0000075",
+              "displayMultiplier": 1000000,
+              "unitLabel": "/M tokens"
+            },
+            {
+              "kind": "token",
+              "sku_label": "Cache Read",
+              "price": "0.00000015",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -184146,6 +184740,13 @@
             "kind": "token",
             "sku_label": "Output Price",
             "price": "0.0000075",
+            "displayMultiplier": 1000000,
+            "unitLabel": "/M tokens"
+          },
+          {
+            "kind": "token",
+            "sku_label": "Cache Read",
+            "price": "0.00000015",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -189000,7 +189601,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-05-22T04:01:54.180Z",
-        "status": -5,
+        "status": 0,
         "provider_info": {
           "name": "SiliconFlow",
           "displayName": "SiliconFlow",
@@ -191277,29 +191878,29 @@
           "privacyPolicyURL": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
         },
         "pricing": {
-          "prompt": "0.000000845",
-          "completion": "0.00000169",
-          "input_cache_read": "0.00000007",
-          "discount": 0.5,
+          "prompt": "0.0000004225",
+          "completion": "0.000000845",
+          "input_cache_read": "0.000000035",
+          "discount": 0.75,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000845",
+              "price": "0.0000004225",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.00000169",
+              "price": "0.000000845",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.00000007",
+              "price": "0.000000035",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -191310,21 +191911,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000845",
+            "price": "0.0000004225",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.00000169",
+            "price": "0.000000845",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.00000007",
+            "price": "0.000000035",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -191360,7 +191961,7 @@
         "provider_region": null,
         "declared_region": null,
         "deprecation_date": null,
-        "discount_to_user": 0.5,
+        "discount_to_user": 0.75,
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-04-29T11:41:27.715Z",
@@ -200486,29 +201087,29 @@
           "privacyPolicyURL": "https://www.primeintellect.ai/privacy-policy"
         },
         "pricing": {
-          "prompt": "0.000000059",
-          "completion": "0.000000098",
-          "input_cache_read": "0.000000029",
+          "prompt": "0.000000079",
+          "completion": "0.000000132",
+          "input_cache_read": "0.000000039",
           "discount": 0,
           "display_pricing": [
             {
               "kind": "token",
               "sku_label": "Input Price",
-              "price": "0.000000059",
+              "price": "0.000000079",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Output Price",
-              "price": "0.000000098",
+              "price": "0.000000132",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             },
             {
               "kind": "token",
               "sku_label": "Cache Read",
-              "price": "0.000000029",
+              "price": "0.000000039",
               "displayMultiplier": 1000000,
               "unitLabel": "/M tokens"
             }
@@ -200519,21 +201120,21 @@
           {
             "kind": "token",
             "sku_label": "Input Price",
-            "price": "0.000000059",
+            "price": "0.000000079",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Output Price",
-            "price": "0.000000098",
+            "price": "0.000000132",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           },
           {
             "kind": "token",
             "sku_label": "Cache Read",
-            "price": "0.000000029",
+            "price": "0.000000039",
             "displayMultiplier": 1000000,
             "unitLabel": "/M tokens"
           }
@@ -247765,7 +248366,7 @@
         "allowed_passthrough_parameters": [],
         "required_attestation_types": [],
         "created_at": "2026-12-26T15:31:27.135Z",
-        "status": -5,
+        "status": 0,
         "provider_info": {
           "name": "Chutes",
           "displayName": "Chutes",
@@ -268667,88 +269268,6 @@
       "knowledge_cutoff": null,
       "limit_rpm": 0,
       "limit_rpd": 0,
-      "endpoint": null,
-      "display_required_attestation_types": [],
-      "variant_deprecation_date": null
-    },
-    {
-      "slug": "upstage/solar-mini4",
-      "hf_slug": null,
-      "updated_at": "2026-10-15T21:16:17.223Z",
-      "created_at": "2026-09-23T10:45:58.044Z",
-      "hf_updated_at": null,
-      "name": "Upstage: Solar Mini 4",
-      "short_name": "Solar Mini 4",
-      "author": "upstage",
-      "author_display_name": "upstage",
-      "author_icon_uri": null,
-      "description": "Solar Mini 4 is Upstage's compact, cost-efficient language model, a 35B-parameter mixture-of-experts with 3B active parameters and a 524K context window. It is built for agentic use cases where response speed and cost matter, with fluent Korean alongside strong English and Japanese, and support for long-context workloads.\n\nWhen using BYOK with ZDR enforcement, the Console API key must belong to a ZDR-enabled Upstage organization. Contact Upstage to enable ZDR on your org.",
-      "model_version_group_id": null,
-      "context_length": 524288,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "has_text_output": true,
-      "group": "Other",
-      "instruct_type": null,
-      "default_system": null,
-      "default_stops": [],
-      "hidden": false,
-      "router": null,
-      "warning_message": null,
-      "promotion_message": null,
-      "routing_error_message": null,
-      "required_attestation_types": [],
-      "is_private": false,
-      "permaslug": "upstage/solar-mini4-20260922",
-      "supports_reasoning": true,
-      "reasoning_config": {
-        "start_token": null,
-        "end_token": null,
-        "supports_reasoning_effort": true,
-        "supported_reasoning_efforts": [
-          "minimal",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "default_reasoning_effort": "medium",
-        "default_reasoning_enabled": false
-      },
-      "features": {
-        "reasoning_config": {
-          "start_token": null,
-          "end_token": null,
-          "supports_reasoning_effort": true,
-          "supported_reasoning_efforts": [
-            "minimal",
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ],
-          "default_reasoning_effort": "medium",
-          "default_reasoning_enabled": false
-        }
-      },
-      "default_parameters": {},
-      "default_order": [],
-      "quick_start_example_type": null,
-      "previews_by_modality": {},
-      "preview_thumbnail_url": null,
-      "preview_audio": null,
-      "author_flagship_modalities": [],
-      "is_trainable_text": null,
-      "is_trainable_image": null,
-      "knowledge_cutoff": null,
-      "limit_rpm": null,
-      "limit_rpd": null,
       "endpoint": null,
       "display_required_attestation_types": [],
       "variant_deprecation_date": null
